@@ -2,7 +2,7 @@
   "generator": "adaptive_engine.js v3.10.0",
   "golden.json": "3dd742149da4e9e3b9fb9a019f808e1b9f8e523af4459ec78a7df7f22bd00656",
   "reference": {
-    "SPEC-v2.md": "4ea99dbb740609ddb2acf3daa1942b3b4b60b37e41fab5eb43609cee9cf4708e",
+    "SPEC-v2.md": "24bf114f27de5f49efbed8f42446b3bfb1ff9db52efded0774a768c6246cfecd",
     "adaptive_engine.js": "18ff862b346196057f8ccfec7dbf927e313903721830d21812610728fef45552",
     "make_golden.js": "d3173780557f871127a03ee94e3915c98f1b29a5ed695488715d51c5de22f1f5",
     "verify2.js": "621eb239714c170663d8fbb24be967a41e0aba769d78301d0762c16f3f7fff2c"

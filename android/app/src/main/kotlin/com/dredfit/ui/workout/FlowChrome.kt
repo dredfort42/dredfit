@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,12 +35,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dredfit.ui.theme.InfoGlyph
 import com.dredfit.ui.theme.MinTarget
 import com.dredfit.ui.theme.Theme
@@ -48,26 +53,45 @@ import com.dredfit.ui.tr
 
 /**
  * The bar every timed phase wears: the way out on the left, what the screen
- * is in the middle, the per-exercise capsules under it. `steps` 0 hides the
+ * is in the middle, the plan on the right, the per-exercise capsules under
+ * them. `steps` 0 hides the
  * capsules (the warm-up is not an exercise yet); `doneIndex` is how many
  * exercises are BEHIND — `steps` itself on the cool-down, where none is under
- * way (FlowChrome.swift says why).
+ * way (FlowChrome.swift says why). `planEnabled` is false while a hold is
+ * under way: the plan stands down with the technique button, for the same
+ * reason.
  */
 @Composable
-fun FlowHeader(title: String, steps: Int, doneIndex: Int, minutesLeft: Int?, onExit: () -> Unit) {
+fun FlowHeader(title: String, steps: Int, doneIndex: Int, minutesLeft: Int?, planEnabled: Boolean,
+               onPlan: () -> Unit, onExit: () -> Unit) {
     val c = Theme.colors
+    val exit = tr("Exit")
+    val plan = tr("flow.plan")
     Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally,
            verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            ExitButton("workout-exit", visible = true, onExit)
+            EndButton(exit, balancing = plan, Alignment.CenterStart, "workout-exit", enabled = true, onExit)
+            // One line at any text size: "Short workout · 1 / 3" wrapped to
+            // three pushes the work screen's own buttons off it.
             Text(title, style = dredfitFont(13f, Weight.semibold, tracking = 0.5f), color = c.ink2,
-                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
-            // The title is centred by two equal ends, so the right one has to
-            // measure the same. Its own name, so a query cannot pick it.
-            ExitButton("workout-exit-spacer", visible = false) {}
+                 textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                 autoSize = TextAutoSize.StepBased(minFontSize = 4.5.sp, maxFontSize = 13.sp),
+                 modifier = Modifier.weight(1f).padding(horizontal = 4.dp))
+            EndButton(plan, balancing = exit, Alignment.CenterEnd, "workout-plan", enabled = planEnabled, onPlan)
         }
         if (steps > 0) {
-            Row(Modifier.width(200.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            // The bar IS the plan, so a tap on it opens the plan. 4 dp to the
+            // layout and 48 to the finger: Compose stretches a clickable's
+            // touch area to the platform's minimum, and nothing around the bar
+            // takes touches. Hidden from TalkBack, where the button above
+            // already does this and the capsules say nothing. Dimmed with the
+            // button it stands for; a tap on it then reaches `openPlan`,
+            // which turns it away.
+            Row(Modifier.width(200.dp)
+                    .alpha(if (planEnabled) 1f else 0.3f)
+                    .clickable(interactionSource = null, indication = null, onClick = onPlan)
+                    .semantics { hideFromAccessibility() },
+                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 for (i in 0 until steps) {
                     // Three states: done, under way, ahead — ahead in ink2,
                     // since hairline is not on the light screen at all.
@@ -88,20 +112,26 @@ fun FlowHeader(title: String, steps: Int, doneIndex: Int, minutesLeft: Int?, onE
     }
 }
 
-/** 44 dp: this is the control someone reaches for when a set has gone wrong. */
+/** One end of the top row. The title is centred by two equal ends, so each
+ *  lays the other's word out invisibly under its own and both come out as wide
+ *  as the wider of the two, in any language and at any text size. "Exit" is
+ *  the control someone reaches for when a set has gone wrong, hence the
+ *  floor. Dimmed AND disabled when it cannot act, as the adjuster's ends at a
+ *  bound: the place stays, the tap goes nowhere, TalkBack says "disabled". */
 @Composable
-private fun ExitButton(tag: String, visible: Boolean, onClick: () -> Unit) {
-    val c = Theme.colors
+private fun EndButton(title: String, balancing: String, alignment: Alignment, tag: String, enabled: Boolean,
+                      onClick: () -> Unit) {
     Box(
         Modifier
-            .heightIn(min = MinTarget)
-            .alpha(if (visible) 1f else 0f)
-            .then(if (visible) Modifier.clickable(role = Role.Button, onClick = onClick).testTag(tag)
-                  else Modifier.semantics { hideFromAccessibility() })
-            .padding(end = 4.dp),
-        contentAlignment = Alignment.CenterStart,
+            .defaultMinSize(minWidth = MinTarget, minHeight = MinTarget)
+            .alpha(if (enabled) 1f else 0.3f)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .testTag(tag),
+        contentAlignment = alignment,
     ) {
-        Text(tr("Exit"), style = dredfitFont(14f), color = c.ink2)
+        Text(title, style = dredfitFont(14f), color = Theme.colors.ink2, maxLines = 1)
+        Text(balancing, style = dredfitFont(14f), maxLines = 1,
+             modifier = Modifier.alpha(0f).clearAndSetSemantics {})
     }
 }
 

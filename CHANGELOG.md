@@ -1,5 +1,119 @@
 # Changelog
 
+## 2.7.0
+
+The short workout is back. 1.8.0 introduced it and 2.0.0 took it out, saying
+there was no smaller version coming; that sentence was wrong. People who have
+a short day asked for it, and a range on Today that says how short a workout
+can be is not the same as a way to start one. What comes back is the offer
+1.8.0 made: under Start, a quiet button reads "Short on time? Short version ·
+≈ N min" and runs three of the six movements, picked by the same rule. A fresh
+install reads about 20 minutes there (19.5 measured). Cut to the sets floor
+from inside the workout, the short version takes about 16 (16.0), and that is
+the new shortest workout the app can build: over the whole library (8 672
+cells) the full plan's minimum is 23.0 minutes and the short version's
+16.0. In 1.9 the figure was 20.5, on another library. The full plan's own
+floor does not move: a first workout is still about 31 minutes, about 23 cut
+to the floor, as in 2.6.1. This release also adds a plan inside the workout.
+The engine and the golden trace do not change (reference 3.10.0); one pure
+function was exposed (`Engine.rotationWindow`) and the app reads it. No new
+permission, no network.
+
+### The short workout (iOS and Android)
+
+- **Three of six, chosen so none is left out for good.** The pull slot, the
+  rotation's lead movement and, of the rest, the one with the least
+  progress. Over any eight short workouts in a row every movement comes
+  round at least once (measured). The warm-up and the cool-down are the full
+  ones.
+- **The other three wait.** They are recorded as skipped, so their plan does
+  not move and nothing is lost.
+- **Nothing is remembered.** The next time Today opens on the full plan. The
+  button is not offered on a rest day, nor beside "Continue the workout?".
+- **Killed and reopened, it continues as a short one**, "exercise N of 3";
+  "Start over" is the full workout.
+- **"Easy, could do more" stays dimmed after it**, because the plan was not
+  done in full.
+- **What did not come back:** the session handle on the plan, with its
+  preview of the minutes, and the choice of a length in minutes. The six rows
+  on Today stay as they are whichever way the workout is started.
+
+### The plan inside the workout
+
+- **A "Plan" button in the header, or a tap on the step bar**, on the
+  warm-up, work, rest and cool-down screens. It opens a read-only sheet:
+  every exercise in order with its variation and plan, marked done, now,
+  ahead or skipped, and the minutes to the end. In a short workout it shows
+  three rows and one line naming what is not in it.
+- **It holds still only what would start without you**, as the technique
+  sheet does: the rest of a hands-free hold run, which would otherwise start
+  the next hold by itself, and a warm-up or cool-down position. Both go on
+  when it closes, the rest with at least four seconds left so its 3-2-1 is
+  heard. Everything else goes on: an ordinary rest keeps counting, with its
+  sounds and haptics. The sheet changes nothing in the workout.
+- **Not during a hold.** While a hold counts in, runs or pauses to switch
+  sides, the button and the bar are dimmed and do nothing, as the technique
+  button is hidden then: a hold under the sheet would run to its end and be
+  recorded as fully held.
+
+### Smaller changes
+
+- **The question before "Skip exercise" no longer says "counts as not
+  trained".** It reads: "It waits for next time — its progress pauses,
+  nothing is lost. Sets already done and any number you entered for it are
+  not counted."
+- **"Tough workouts keep landing on …" no longer holds a "tough" against a
+  movement that workout skipped.** The question is about a movement somebody
+  did, and a short workout lists the three it left out.
+- **"How it works" says** that when time is short Today also offers a short
+  version, about 16 minutes at its shortest. Seven languages.
+
+### What this release does not touch
+
+The engine and the golden trace, the exercises and their ladders, the
+Health permissions and data types, the App Privacy answers, the network. The
+unfinished-workout snapshot gains one optional field, the list of the three
+movements. Nothing migrates. A build older than 2.7.0 that opens the
+snapshot of a short workout does not know the field: it would continue it as
+a full workout, counting the exercise number against all six.
+
+### Housekeeping
+
+- 1 094 → 1 135 automated tests: 121 → 125 core, 893 → 926 app units,
+  80 → 84 UI. Both floors are pinned: `ShortWorkoutTests` fails if the first
+  workout, with every movement on the sets floor, stops being 23 minutes in
+  full and 16 in the short version. `scripts/session_floor` sweeps the
+  whole library for the same two numbers.
+- The String Catalogs gain 9 keys net (506 in the app catalog, 841 in all
+  four), complete in the six shipping languages.
+
+## 2.7.0 (Android)
+
+The Android app follows iOS 2.7.0 in the same release, with the same
+behaviour: the short version of three of the six movements under Start, about
+20 minutes on a fresh install and about 16 at its shortest, the other three
+recorded as skipped and waiting with their plan unchanged, nothing remembered,
+not offered on a rest day or beside "Continue the workout?", continued as a
+short one if the app is closed mid-way, "Easy, could do more" dimmed after it.
+It also gets the plan inside the workout (a "Plan" button in the header, or a
+tap on the step bar), which holds still only the rest that would start the
+next hold and a warm-up or cool-down position and cannot be opened during
+a hold, the new wording of the
+question before "Skip exercise", and the repeated-"tough" question that no
+longer counts a movement the workout skipped. The full plan's floor stays
+about 23 minutes. The engine's Kotlin port stays on reference 3.10.0, held to
+the same golden trace. No new permission, no network permission. The Play
+version code moves from 4 to 5.
+
+### Housekeeping
+
+- 132 → 136 core and 1 027 → 1 060 app unit tests, and 101 on an
+  emulator.
+- The unfinished-workout snapshot carries the same optional field under the
+  same key as on iOS, and the cross-platform fixtures now hold a short
+  workout written by each side and read by the other. A build older than
+  2.7.0 ignores the field and would continue that workout as a full one.
+
 ## 2.6.1
 
 This release takes back one decision of 2.6.0. That release had the

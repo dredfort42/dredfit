@@ -9,6 +9,11 @@ import com.dredfit.core.LoadUnit
 import com.dredfit.core.Pattern
 import com.dredfit.workout.WorkoutSession.Phase
 
+/** Everything of the session this workout does not train: the movements
+ *  skipped on the way and the ones a short workout never had. To the engine,
+ *  the rating screen and the journal they are one kind of skip. */
+val WorkoutSession.notTrained: Set<Pattern> get() = skippedPatterns + omitted.map { it.pattern }
+
 /** Whether a skip still leaves a trained movement behind (`SetFacts.skipFits`). */
 fun WorkoutSession.skipsLeaveAMovement(count: Int): Boolean =
     SetFacts.skipFits(count, of = exercise.sets, alreadySkipped = setsSkipped[exercise.pattern] ?: 0)

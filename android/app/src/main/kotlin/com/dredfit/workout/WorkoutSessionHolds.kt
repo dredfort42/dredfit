@@ -27,7 +27,10 @@ val WorkoutSession.holdActivityDetail: Words
  * (The UI suite's `--uitest-hold-short/long` seeds are not ported.)
  */
 fun WorkoutSession.startHold(autoContinued: Boolean = false) {
-    if (phase != Phase.Work) return
+    // Nothing starts under the plan sheet, which in turn will not open over a
+    // hold (`openPlan`): between them they close the two-finger tap that
+    // lands on both at once, whichever runs first.
+    if (phase != Phase.Work || planOpen) return
     editing = null
     val planned = targetInForce
     // The SECOND side re-armed through here keeps what the first side ran.
@@ -218,6 +221,7 @@ fun WorkoutSession.playMilestone() = signals.milestone(store.settings.soundsEnab
 
 /** "Start exercise": one tap buys every set of the hold. */
 fun WorkoutSession.startHoldExercise() {
+    if (planOpen) return
     holdAutoRun = true
     startHold()
 }
@@ -237,7 +241,9 @@ val WorkoutSession.holdExerciseIntro: Boolean
     get() = current.unit == LoadUnit.hold && !current.isProbe && !holdAutoRun && setIndex == 0 && !holdSettled &&
         !holding && !holdCountingIn && !holdSwitchPausing
 
-/** The clock is on the person — named once, so four things stand down alike. */
+/** The clock is on the person — named once, so everything that stands down
+ *  for it reads the same three flags: four things on the work screen, hidden,
+ *  and the plan in the header, dimmed. */
 val WorkoutSession.holdUnderWay: Boolean get() = holding || holdCountingIn || holdSwitchPausing
 
 /** What a Stop right now would RECORD — null inside the mis-tap grace.

@@ -61,7 +61,7 @@ class WorkoutBeatTest : WorkoutSessionTestCase() {
         host.accepts = accepts
         val store = makeStore()
         val tile = OngoingWorkout(host) { clock }.also { ongoing = it }
-        val flow = WorkoutSession(session = session ?: store.nextSession, store = store, resume = null,
+        val flow = WorkoutSession(session = session ?: store.nextSession, store = store, resume = null, shortPlan = null,
                                   settleImmediately = false, liveActivity = tile, signals = signals, now = { clock })
         val beat = WorkoutBeat(flow, tile, timer) { change -> flow.change() }
         beat.screen(visible = true)

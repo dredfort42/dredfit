@@ -27,7 +27,9 @@ struct ResumeCard: View {
     @Binding var startOverConfirmShown: Bool
 
     var body: some View {
-        let total = store.nextSession.exercises.count
+        // Counted in the list the workout walks: a short one stopped at
+        // "2 of 3", never "2 of 6".
+        let total = ShortWorkout.exercises(of: store.nextSession, plan: snap.shortPlan).count
         let position = min(snap.exIndex + 1, total)
         // A workout that only wants its rating has nothing to restart: the
         // work is done and unrecorded, and "Start over" beside "Continue"

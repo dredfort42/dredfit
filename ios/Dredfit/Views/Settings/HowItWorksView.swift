@@ -2,8 +2,10 @@
 //  Every number here is a fact from DredfitCore, not a marketing round-up:
 //  ±1/+2 are EngineConfig.delta*, three shortfalls and −3 are failsToDeload
 //  and deloadDrop, "five times in eight workouts" falls out of 8 rotating
-//  patterns over 5 slots with a shift of 3. If the engine changes, this
-//  screen changes with it.
+//  patterns over 5 slots with a shift of 3, and "about 16 minutes" is the
+//  minimum scripts/session_floor finds for the short version with its three
+//  movements on the sets floor (ShortWorkoutTests pins it). If the engine
+//  changes, this screen changes with it.
 //
 
 import SwiftUI
@@ -93,8 +95,10 @@ struct HowItWorksView: View {
                     variation, or skip a set while you are doing it. Nothing \
                     has to be decided in advance — the plan says how long the \
                     full workout takes and how short it can get, and the rest \
-                    you settle set by set. Sharp pain is always a reason to \
-                    stop.
+                    you settle set by set. When it is time that is short, \
+                    Today also offers a short version: three of the six \
+                    movements, about 16 minutes at its shortest. Sharp pain \
+                    is always a reason to stop.
                     """)),
             Section(id: 9,
                     title: String(localized: "One set at a time"),

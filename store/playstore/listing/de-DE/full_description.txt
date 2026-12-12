@@ -22,7 +22,7 @@ Was drinsteckt
 • Jede Bewegung hat ihre eigene Leiter, dazu ein Diagramm über alle Trainings und einen Kalender.
 
 Die Länge entscheidest du
-• Vor dem Start zeigt „Heute“ eine Spanne: volles Training und kürzeste mögliche Version. Darin lässt sich, wo die Übung es zulässt, ein Satz überspringen oder der Rest einer Übung, und die verbleibenden Minuten sinken mit jeder Wahl. Die App wählt nie selbst, welche Bewegungen du auslässt.
+• Vor dem Start zeigt „Heute“ eine Spanne: volles Training und kürzeste mögliche Version. Darin lässt sich, wo die Übung es zulässt, ein Satz überspringen oder der Rest einer Übung, und die verbleibenden Minuten sinken mit jeder Wahl. Dazu bietet „Heute“ eine Kurzversion: drei der sechs Bewegungen, im kürzesten Fall etwa 16 Minuten.
 • Ein unterbrochenes Training lässt sich fortsetzen, auch wenn die App zwischendurch geschlossen wurde. Keine Zeit mehr? „Jetzt beenden“ speichert ehrlich, was du geschafft hast.
 • Nach einer Trainingspause holt dich der Plan tiefer ab – umso tiefer, je länger du weg warst – und er holt schnell auf, weil er dir folgt.
 • Ruhetage wählst du selbst, eine Erinnerung je Trainingstag, Ex- und Import des Verlaufs als reines JSON, und wenn du willst, landen Trainings in Health Connect – mit geschätzten Kalorien, sobald dein Gewicht bekannt ist.

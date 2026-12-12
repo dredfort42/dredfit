@@ -132,9 +132,10 @@ struct WorkoutDriver {
     }
 
     /// The warm-up opens on its offer screen, so getting past the block is one
-    /// tap on the offer's own skip rather than the footer's.
-    func startWorkout() {
-        app.buttons[AX.startWorkout].tap()
+    /// tap on the offer's own skip rather than the footer's. The short version
+    /// is the same walk behind another button.
+    func startWorkout(short: Bool = false) {
+        app.buttons[short ? AX.startShort : AX.startWorkout].tap()
         let skipWarmup = app.buttons[AX.warmupIntroSkip]
         if skipWarmup.waitForExistence(timeout: 3) { skipWarmup.tap() }
     }

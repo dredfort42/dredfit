@@ -20,12 +20,15 @@
 //  The reverse direction is checked against the same probe: the Android
 //  export this suite writes to build/cross-platform/android-backup.json
 //  decodes there with no flag raised (the probe's README has the command).
+//  So does a state file with a short workout in progress, which
+//  WorkoutSessionTestShort writes beside it (android-state-short.json).
 //
 
 package com.dredfit
 
 import com.dredfit.core.Engine
 import com.dredfit.core.Pattern
+import com.dredfit.core.generateSession
 import com.dredfit.reminders.NotificationScheduling
 import com.dredfit.store.AppData
 import com.dredfit.store.StateFile
@@ -107,6 +110,12 @@ class CrossPlatformBackupTest : AppStoreTestCase() {
         val pending = assertNotNull(data.pendingWorkout, "the snapshot must survive the decode")
         assertNotNull(pending.holdMeasuredSec)
         assertNotNull(pending.restEndDate)
+        // Named here because `normal` sorts arrays of strings, and this one's
+        // order is the session's.
+        val session = Engine.generateSession(data.engineState)
+        val short = listOf(0, 1, 3).map { session.exercises[it].pattern }
+        assertEquals(short, pending.shortPlan)
+        assertEquals(JsonArray(short.map { JsonPrimitive(it.rawValue) }), pending.toJson()["shortPlan"])
         val swiftRoundTrip = Json.parseToJsonElement(resource("ios-state-pending.swift-roundtrip.json"))
         assertEquals(normal(swiftRoundTrip), normal(data.toJson()))
     }

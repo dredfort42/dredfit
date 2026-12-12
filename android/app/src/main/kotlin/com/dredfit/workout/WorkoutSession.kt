@@ -35,6 +35,8 @@ class WorkoutSession(
     val store: AppStore,
     /** The snapshot this flow picks up from, read once by `appear`. */
     private val resume: WorkoutSnapshot?,
+    /** The movements of the short version, when that is what was started. */
+    shortPlan: List<Pattern>?,
     /** Open straight on the rating, cataloguing whatever is unfinished — the
      *  answer to "keep this workout?" on Today. */
     private val settleImmediately: Boolean,
@@ -81,6 +83,20 @@ class WorkoutSession(
         data class SummaryCard(val index: Int) : EditTarget
     }
 
+    // A workout picked up goes on as it was started, whoever opened it.
+    private val plan: List<Pattern>? = if (resume == null) shortPlan else resume.shortPlan
+
+    /** The movements this workout walks: the session's own, or the three of
+     *  the short version. Every position in the flow (indices, "N / M", the
+     *  capsules, restore clamping) counts in this. */
+    val exercises: List<SessionExercise> = ShortWorkout.exercises(session, plan)
+
+    /** What the short version leaves out; empty in a full workout. Kept apart
+     *  from `skippedPatterns` until the engine is told (`notTrained`): nobody
+     *  has skipped anything yet, and counted as skips they would make
+     *  `hasProgress` true before the first set. */
+    val omitted: List<SessionExercise> = ShortWorkout.omitted(session, plan)
+
     var exIndex: Int = 0
     var setIndex: Int = 0          // 0-based
     var phase: Phase = Phase.WarmupIntro
@@ -96,6 +112,13 @@ class WorkoutSession(
     var blockPause: BlockPause.State = BlockPause.State()
 
     var restClock: Countdown = Countdown()
+
+    /** The plan sheet is up — the flow's, not the screen's, so `openPlan`
+     *  decides whether it opens at all (never over a hold under way) and what
+     *  it holds still, and a recreated activity puts the sheet back over what
+     *  it froze. Not in the snapshot: a relaunch comes back with no sheet
+     *  over it. */
+    var planOpen: Boolean = false
 
     /** What this transition planned — the extension cap is twice it. */
     var restPlanned: Int = 0
@@ -191,8 +214,6 @@ class WorkoutSession(
      *  back with its own start button — a restored flag would arm a countdown
      *  for someone holding a cold phone. */
     var holdAutoRun: Boolean = false
-
-    val exercises: List<SessionExercise> get() = session.exercises
 
     val exercise: SessionExercise get() = exercises[exIndex]
 
@@ -344,7 +365,7 @@ class WorkoutSession(
             session = session, result = result,
             overrides = overrides,
             setActuals = actuals,
-            skipped = skippedPatterns,
+            skipped = notTrained,
             setsSkipped = setsSkipped,
             skippedSets = skippedSetIndices,
             skippedWithNumber = skippedWithNumber,

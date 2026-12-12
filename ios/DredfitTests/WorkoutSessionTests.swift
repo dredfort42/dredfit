@@ -51,9 +51,10 @@ final class WorkoutSessionTests: AppStoreTestCase {
     /// A flow already on screen, on `session` or on the one the store would
     /// hand out next.
     func makeFlow(_ store: AppStore, session: Session? = nil,
-                  resume: WorkoutSnapshot? = nil, settle: Bool = false) -> WorkoutSession {
+                  resume: WorkoutSnapshot? = nil, short: [Pattern]? = nil,
+                  settle: Bool = false) -> WorkoutSession {
         let flow = WorkoutSession(session: session ?? store.nextSession, store: store,
-                                  resume: resume, settleImmediately: settle,
+                                  resume: resume, shortPlan: short, settleImmediately: settle,
                                   liveActivity: tile, signals: signals,
                                   now: { [unowned self] in self.clock })
         flow.appear()

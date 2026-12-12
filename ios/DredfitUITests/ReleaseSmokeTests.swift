@@ -70,10 +70,10 @@ final class ReleaseSmokeTests: XCTestCase {
             XCTAssertEqual(planLine.label, "about 23 to 31 minutes · 6 exercises",
                            "S1: the plan line must read ≈ 23–31 min · 6 exercises")
             XCTAssertTrue(app.buttons[AX.startWorkout].exists, "S1: Start is missing")
-            // One Start, and nothing beside it to agree to first — no short
-            // version, no session handle.
-            XCTAssertFalse(app.buttons["start-short"].exists,
-                           "S1: the short-version offer is back on the plan")
+            // The second published number: 19.5 by the engine's arithmetic
+            // (scripts/session_floor), the one every store text rounds to.
+            XCTAssertEqual(app.buttons[AX.startShort].label, "Short on time? Short version · ≈ 20 min",
+                           "S1: the short version must offer itself under Start")
         }
     }
 

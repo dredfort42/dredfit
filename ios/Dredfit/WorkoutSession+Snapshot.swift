@@ -76,7 +76,8 @@ extension WorkoutSession {
             // stays nil, because how much of it ran is not known.
             cooldownSec: phase == .cooldownIntro ? 0 : cooldownSec,
             awaySec: awaySec == 0 ? nil : awaySec,
-            raisedSteps: raisedSteps.isEmpty ? nil : raisedSteps))
+            raisedSteps: raisedSteps.isEmpty ? nil : raisedSteps,
+            shortPlan: omitted.isEmpty ? nil : exercises.map(\.pattern)))
     }
 
     /// A rest still running resumes inside it; one that ran out lands on the

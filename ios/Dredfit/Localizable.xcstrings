@@ -7894,6 +7894,53 @@
         }
       }
     },
+    "flow.plan": {
+      "comment": "Button in the workout's header: the list of its exercises. One short word, like “Exit” opposite.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plano"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "План"
+          }
+        }
+      }
+    },
     "Get ready": {
       "comment": "Kicker over the name of the position about to start, and the same word over the count-in in the rest chrome. Two call sites, both narrow: keep it short.",
       "localizations": {
@@ -8589,6 +8636,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все в порядке"
+          }
+        }
+      }
+    },
+    "It waits for next time — its progress pauses, nothing is lost. Sets already done and any number you entered for it are not counted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie wartet bis zum nächsten Mal – ihr Plan bleibt, wie er ist, und nichts geht verloren. Schon gemachte Sätze und Zahlen, die du dafür eingegeben hast, zählen nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a la próxima vez: su plan se queda como está y no se pierde nada. Las series ya hechas y los números que hayas introducido para él no cuentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il attend la prochaine fois : son plan reste tel quel, rien n’est perdu. Les séries déjà faites et les nombres saisis pour lui ne comptent pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspetta la prossima volta: il suo piano resta com’è e non si perde nulla. Le serie già fatte e i numeri che hai inserito per questo esercizio non contano."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ele espera a próxima vez: o plano dele fica como está e nada se perde. As séries já feitas e os números que você inseriu para ele não contam."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оно подождет до следующего раза — план по нему остается как есть, ничего не потеряно. Уже сделанные подходы и введенные по нему числа не засчитываются."
           }
         }
       }
@@ -9393,48 +9480,48 @@
         }
       }
     },
-    "Muscles giving out and a joint hurting are different things, and the app does not ask which. When a movement is too much today, you answer with the plan and not with a diagnosis: take the same movement in an easier variation, or skip a set while you are doing it. Nothing has to be decided in advance — the plan says how long the full workout takes and how short it can get, and the rest you settle set by set. Sharp pain is always a reason to stop.": {
+    "Muscles giving out and a joint hurting are different things, and the app does not ask which. When a movement is too much today, you answer with the plan and not with a diagnosis: take the same movement in an easier variation, or skip a set while you are doing it. Nothing has to be decided in advance — the plan says how long the full workout takes and how short it can get, and the rest you settle set by set. When it is time that is short, Today also offers a short version: three of the six movements, about 16 minutes at its shortest. Sharp pain is always a reason to stop.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn die Muskeln aufgeben, ist das etwas anderes, als wenn ein Gelenk wehtut – und die App fragt nicht, was davon. Ist eine Bewegung heute zu viel, antwortest du mit dem Plan und nicht mit einer Diagnose: dieselbe Bewegung in einer leichteren Variante, oder ein Satz weniger mitten im Training. Nichts muss vorher entschieden werden – der Plan sagt, wie lange das ganze Training dauert und wie kurz es werden kann, den Rest klärst du Satz für Satz. Stechender Schmerz heißt immer: aufhören."
+            "value": "Wenn die Muskeln aufgeben, ist das etwas anderes, als wenn ein Gelenk wehtut – und die App fragt nicht, was davon. Ist eine Bewegung heute zu viel, antwortest du mit dem Plan und nicht mit einer Diagnose: dieselbe Bewegung in einer leichteren Variante, oder ein Satz weniger mitten im Training. Nichts muss vorher entschieden werden – der Plan sagt, wie lange das ganze Training dauert und wie kurz es werden kann, den Rest klärst du Satz für Satz. Wenn die Zeit knapp ist, gibt es unter „Heute“ auch eine Kurzversion: drei der sechs Bewegungen, im kürzesten Fall etwa 16 Minuten. Stechender Schmerz heißt immer: aufhören."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muscles giving out and a joint hurting are different things, and the app does not ask which. When a movement is too much today, you answer with the plan and not with a diagnosis: take the same movement in an easier variation, or skip a set while you are doing it. Nothing has to be decided in advance — the plan says how long the full workout takes and how short it can get, and the rest you settle set by set. Sharp pain is always a reason to stop."
+            "value": "Muscles giving out and a joint hurting are different things, and the app does not ask which. When a movement is too much today, you answer with the plan and not with a diagnosis: take the same movement in an easier variation, or skip a set while you are doing it. Nothing has to be decided in advance — the plan says how long the full workout takes and how short it can get, and the rest you settle set by set. When it is time that is short, Today also offers a short version: three of the six movements, about 16 minutes at its shortest. Sharp pain is always a reason to stop."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Que los músculos se agoten y que duela una articulación son cosas distintas, y la app no pregunta cuál de las dos es. Si hoy un movimiento es demasiado, respondes con el plan y no con un diagnóstico: el mismo movimiento en una variación más fácil, o una serie omitida mientras entrenas. No hay que decidir nada de antemano: el plan dice cuánto dura el entrenamiento completo y hasta dónde puede acortarse, y el resto lo resuelves serie a serie. Un dolor agudo siempre significa parar."
+            "value": "Que los músculos se agoten y que duela una articulación son cosas distintas, y la app no pregunta cuál de las dos es. Si hoy un movimiento es demasiado, respondes con el plan y no con un diagnóstico: el mismo movimiento en una variación más fácil, o una serie omitida mientras entrenas. No hay que decidir nada de antemano: el plan dice cuánto dura el entrenamiento completo y hasta dónde puede acortarse, y el resto lo resuelves serie a serie. Si lo que falta es tiempo, Hoy también ofrece una versión corta: tres de los seis movimientos, unos 16 minutos como mínimo. Un dolor agudo siempre significa parar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Des muscles qui lâchent et une articulation qui fait mal, ce n’est pas la même chose — et l’app ne demande pas laquelle des deux. Si un mouvement est trop dur aujourd’hui, tu réponds par le plan et non par un diagnostic : prendre le même mouvement dans une variante plus facile, ou passer une série en cours d’exercice. Rien ne se décide à l’avance : le plan dit combien de temps prend la séance complète et jusqu’où elle peut être raccourcie, le reste se règle série après série. Une douleur vive, c’est toujours une raison de s’arrêter."
+            "value": "Des muscles qui lâchent et une articulation qui fait mal, ce n’est pas la même chose — et l’app ne demande pas laquelle des deux. Si un mouvement est trop dur aujourd’hui, tu réponds par le plan et non par un diagnostic : prendre le même mouvement dans une variante plus facile, ou passer une série en cours d’exercice. Rien ne se décide à l’avance : le plan dit combien de temps prend la séance complète et jusqu’où elle peut être raccourcie, le reste se règle série après série. Si c’est le temps qui manque, Aujourd’hui propose aussi une version courte : trois des six mouvements, environ 16 minutes au plus court. Une douleur vive, c’est toujours une raison de s’arrêter."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muscoli che cedono e un’articolazione che fa male sono cose diverse, e l’app non chiede quale delle due sia. Se oggi un movimento è troppo, rispondi con il piano e non con una diagnosi: lo stesso movimento in una variante più leggera, oppure una serie saltata mentre ti alleni. Non c’è niente da decidere prima: il piano dice quanto dura l’allenamento completo e quanto può accorciarsi, il resto lo sistemi serie dopo serie. Un dolore acuto è sempre un motivo per fermarsi."
+            "value": "Muscoli che cedono e un’articolazione che fa male sono cose diverse, e l’app non chiede quale delle due sia. Se oggi un movimento è troppo, rispondi con il piano e non con una diagnosi: lo stesso movimento in una variante più leggera, oppure una serie saltata mentre ti alleni. Non c’è niente da decidere prima: il piano dice quanto dura l’allenamento completo e quanto può accorciarsi, il resto lo sistemi serie dopo serie. Se è il tempo a mancare, Oggi propone anche una versione breve: tre dei sei movimenti, circa 16 minuti al minimo. Un dolore acuto è sempre un motivo per fermarsi."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Músculo que falha e articulação que dói são coisas diferentes, e o app não pergunta qual das duas é. Se um movimento está demais hoje, você responde com o plano e não com um diagnóstico: o mesmo movimento em uma variação mais leve, ou uma série pulada durante o treino. Nada precisa ser decidido antes — o plano diz quanto tempo leva o treino completo e o quanto ele pode encurtar, e o resto você resolve série a série. Dor aguda sempre significa parar."
+            "value": "Músculo que falha e articulação que dói são coisas diferentes, e o app não pergunta qual das duas é. Se um movimento está demais hoje, você responde com o plano e não com um diagnóstico: o mesmo movimento em uma variação mais leve, ou uma série pulada durante o treino. Nada precisa ser decidido antes — o plano diz quanto tempo leva o treino completo e o quanto ele pode encurtar, e o resto você resolve série a série. Se o que falta é tempo, o Hoje também oferece uma versão curta: três dos seis movimentos, cerca de 16 minutos no mínimo. Dor aguda sempre significa parar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Мышцы кончились» и «болит сустав» — разные вещи, и приложение не спрашивает, что именно. Если движение сегодня дается слишком тяжело, ты отвечаешь планом, а не диагнозом: то же движение в вариации полегче или пропущенный подход прямо по ходу. Решать заранее ничего не нужно — план говорит, сколько занимает тренировка целиком и насколько ее можно укоротить, а остальное ты решаешь от подхода к подходу. Острая боль — всегда повод остановиться."
+            "value": "«Мышцы кончились» и «болит сустав» — разные вещи, и приложение не спрашивает, что именно. Если движение сегодня дается слишком тяжело, ты отвечаешь планом, а не диагнозом: то же движение в вариации полегче или пропущенный подход прямо по ходу. Решать заранее ничего не нужно — план говорит, сколько занимает тренировка целиком и насколько ее можно укоротить, а остальное ты решаешь от подхода к подходу. Если не хватает времени, на экране «Сегодня» есть и короткая версия: три движения из шести, около 16 минут в самом коротком виде. Острая боль — всегда повод остановиться."
           }
         }
       }
@@ -9835,6 +9922,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "не завершено"
+          }
+        }
+      }
+    },
+    "Not in today's short workout: %@": {
+      "comment": "Under the plan of a short workout; the argument is a list of exercises. A plain fact, no reproach.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute nicht im kurzen Training: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy fuera del entrenamiento corto: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors de la séance courte d’aujourd’hui : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non nell’allenamento breve di oggi: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora do treino curto de hoje: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вошло в сегодняшнюю короткую тренировку: %@"
           }
         }
       }
@@ -10589,6 +10717,194 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ сек%2$@"
+          }
+        }
+      }
+    },
+    "plan.status.ahead": {
+      "comment": "Status of one exercise in the plan of the workout under way: not started yet.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahead"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À venir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da fare"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A seguir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Впереди"
+          }
+        }
+      }
+    },
+    "plan.status.done": {
+      "comment": "Status of one exercise in the plan of the workout under way: all its sets are behind. Not a button.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erledigt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feito"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        }
+      }
+    },
+    "plan.status.now": {
+      "comment": "Status of one exercise in the plan of the workout under way: the one being done.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас"
+          }
+        }
+      }
+    },
+    "plan.status.skipped": {
+      "comment": "Status of one exercise in the plan of the workout under way: left by “Skip exercise”.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltato"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропущено"
           }
         }
       }
@@ -12783,6 +13099,128 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поделиться прогрессом"
+          }
+        }
+      }
+    },
+    "Short on time? Short version · ≈ %lld min": {
+      "comment": "Quiet button under “Start”: the same workout with three exercises of the six. An offer, not a lesser choice.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenig Zeit? Kurzversion · ≈ %lld min"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Poco tiempo? Versión corta · ≈ %lld min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peu de temps ? Version courte · ≈ %lld min"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poco tempo? Versione breve · ≈ %lld min"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com pouco tempo? Versão curta · ≈ %lld min"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мало времени? Короткая версия · ≈ %lld мин"
+          }
+        }
+      }
+    },
+    "Short workout": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzes Training"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrenamiento corto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séance courte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allenamento breve"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treino curto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Короткая тренировка"
+          }
+        }
+      }
+    },
+    "Short workout · %lld / %lld": {
+      "comment": "Work screen title: which exercise of how many. It stands between two buttons, so keep it short.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzes Training · %1$lld / %2$lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión corta · %1$lld / %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séance courte · %1$lld / %2$lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione breve · %1$lld / %2$lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treino curto · %1$lld / %2$lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Короткая версия · %1$lld / %2$lld"
           }
         }
       }
@@ -21794,46 +22232,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Из них около %lld мин — разминка и заминка."
-          }
-        }
-      }
-    },
-    "It counts as not trained, and any number you entered for it is not kept. Its plan stays exactly as it is.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das gilt als nicht trainiert, und eingegebene Zahlen dazu werden nicht behalten. Der Plan dafür bleibt genau so, wie er ist."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuenta como no entrenado y no se guarda ningún número que hayas introducido para él. Su plan se queda exactamente igual."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il compte comme non entraîné, et aucun nombre saisi pour lui n’est conservé. Son plan reste exactement tel quel."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conta come non allenato e i numeri che hai inserito per questo esercizio non vengono conservati. Il suo piano resta esattamente com’è."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conta como não treinado, e nenhum número que você tenha inserido para ele é guardado. O plano dele fica exatamente como está."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Считается несделанным, и введенные по нему числа не сохранятся. План по нему останется ровно таким же."
           }
         }
       }

@@ -69,6 +69,28 @@ fun CheckGlyph(color: Color, size: Dp = 44.dp) {
     }
 }
 
+/** "checkmark.circle.fill": the check in `check`, cut out of the fill. */
+@Composable
+fun CheckCircleGlyph(color: Color, check: Color, size: Dp = 15.dp) {
+    Canvas(Modifier.size(size)) {
+        val w = this.size.minDimension
+        drawCircle(color)
+        val p = Path().apply { moveTo(w * 0.28f, w * 0.52f); lineTo(w * 0.44f, w * 0.68f); lineTo(w * 0.72f, w * 0.34f) }
+        drawPath(p, check, style = Stroke(w * 0.1f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+/** "circle", or "minus.circle" with the bar. */
+@Composable
+fun CircleGlyph(color: Color, minus: Boolean, size: Dp = 15.dp) {
+    Canvas(Modifier.size(size)) {
+        val w = this.size.minDimension
+        val line = w * 0.09f
+        drawCircle(color, radius = w / 2 - line / 2, style = Stroke(line))
+        if (minus) drawLine(color, Offset(w * 0.3f, w / 2), Offset(w * 0.7f, w / 2), line, StrokeCap.Round)
+    }
+}
+
 /** "gearshape" — the eight teeth as short rays around a ring. */
 @Composable
 fun GearGlyph(color: Color, size: Dp = 19.dp) {
