@@ -406,6 +406,14 @@ struct WorkoutSnapshot: Codable, Equatable {
     /// Optional with a nil default, like every field added to a persisted
     /// type.
     var raisedSteps: [Pattern: Int]?
+    /// The movements a SHORT workout walks, in the session's order; nil in a
+    /// full one, and in a snapshot from a build without the short version.
+    /// `exIndex` counts in this list, so whoever reads the index reads it
+    /// through `ShortWorkout.exercises(of:plan:)`, which is also where the
+    /// list is sanitized. Not part of the fingerprint: the session is the same
+    /// one either way. Optional with a nil default, like every field added to
+    /// a persisted type.
+    var shortPlan: [Pattern]?
 
     /// What the flow restores into. A snapshot from before this shape kept
     /// one number per exercise, and that number was in force from the first

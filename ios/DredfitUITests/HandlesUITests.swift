@@ -66,14 +66,15 @@ final class HandlesUITests: XCTestCase {
                       "the row must open the sheet the handle moved into")
     }
 
-    /// And nothing beside it asks how long today will be. Not a style
+    /// And nothing on it has to be set before starting. Not a style
     /// preference: such a handle asks the person to predict, before the first
     /// set, how much of the session they have in them — a question the work
-    /// screen asks instead, where the answer is known.
+    /// screen asks instead, where the answer is known. The short version is
+    /// not one: it is a second way to start, and it sets nothing.
     func testThePlanNoLongerAsksHowLongTodayWillBe() {
         app.launch()
         XCTAssertTrue(app.buttons[AX.startWorkout].waitForExistence(timeout: 5))
-        for gone in ["session-shorter", "session-full", "start-short", "start-full"] {
+        for gone in ["session-shorter", "session-full", "start-full"] {
             XCTAssertFalse(app.buttons[gone].exists,
                            "\(gone) is still on the plan — it was removed when the decision moved to the work screen")
         }

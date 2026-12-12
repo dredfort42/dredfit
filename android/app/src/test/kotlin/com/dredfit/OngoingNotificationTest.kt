@@ -216,7 +216,8 @@ class OngoingNotificationTest : WorkoutSessionTestCase() {
 
     private fun flowOn(host: OngoingHost, settle: Boolean = false): WorkoutSession {
         val store = makeStore()
-        val flow = WorkoutSession(session = store.nextSession, store = store, resume = null, settleImmediately = settle,
+        val flow = WorkoutSession(session = store.nextSession, store = store, resume = null, shortPlan = null,
+                                  settleImmediately = settle,
                                   liveActivity = OngoingWorkout(host) { clock }, signals = signals, now = { clock })
         flow.appear()
         return flow

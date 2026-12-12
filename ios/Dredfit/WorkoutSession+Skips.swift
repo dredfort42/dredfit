@@ -8,6 +8,11 @@ import DredfitCore
 
 extension WorkoutSession {
 
+    /// Everything of the session this workout does not train: the movements
+    /// skipped on the way and the ones a short workout never had. To the
+    /// engine, the rating screen and the journal they are one kind of skip.
+    var notTrained: Set<Pattern> { skippedPatterns.union(omitted.map(\.pattern)) }
+
     /// Whether a skip still leaves a trained movement behind, asked of the
     /// plan in front of us — the arithmetic itself is `SetFacts.skipFits`,
     /// where it can be tested without a screen.

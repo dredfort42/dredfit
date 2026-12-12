@@ -38,7 +38,11 @@ import com.dredfit.workout.TechniqueTarget
  *  the engine before the flow closes, and a live read would flip the rating
  *  screen to the NEXT session. */
 data class WorkoutRequest(val session: Session, val resume: WorkoutSnapshot? = null,
-                          val settleImmediately: Boolean = false)
+                          val settleImmediately: Boolean = false,
+                          /** The movements of the short version, when that is
+                           *  what was started. A workout picked up reads its
+                           *  own off the snapshot. */
+                          val shortPlan: List<Pattern>? = null)
 
 /** The movement the suspect question is about and the name of what sits
  *  below it — the alert has to NAME the movement. */

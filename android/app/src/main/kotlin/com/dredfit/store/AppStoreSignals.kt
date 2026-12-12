@@ -133,7 +133,13 @@ fun AppStore.unnamedLessSuspect(): Pattern? {
             val exercises = record.exercises ?: break
             if (exercises.none { it.pattern == pattern }) continue
             seen += 1
-            if (record.result == FeedbackResult.less && namesNothing(record)) hits += 1
+            // A short workout lists the three it left out too, and a "tough"
+            // cannot be about a movement nobody did. The appearance still
+            // counts: passed over, it would hold old "tough"s in the window,
+            // and the question would come back after workout upon workout
+            // without the movement.
+            val trained = record.skipped?.contains(pattern) != true
+            if (trained && record.result == FeedbackResult.less && namesNothing(record)) hits += 1
             if (seen == EngineConfig.chronicWindow) break
         }
         if (seen != EngineConfig.chronicWindow || hits < EngineConfig.chronicHits) continue

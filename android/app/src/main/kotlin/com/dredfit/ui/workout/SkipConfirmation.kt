@@ -59,7 +59,7 @@ class SkipConfirmation(val kind: Kind, val cancel: () -> Unit = {}, val perform:
             // to the first under a running clock.
             // One literal, because the literal is the catalog key.
             Kind.exercise -> Words.of(
-                "It counts as not trained, and any number you entered for it is not kept. Its plan stays exactly as it is.")
+                "It waits for next time — its progress pauses, nothing is lost. Sets already done and any number you entered for it are not counted.")
             // What a block's escape loses is the block itself, and the
             // cool-down's sentence says the one thing nobody can see from the
             // button: there is no way back into it from the rating.

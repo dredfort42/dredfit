@@ -263,17 +263,26 @@ extension Engine {
                             load: Dose.grid(nUnit).min, perSide: Library.sides(p, nv) == 2)
     }
 
+    /// The rotating patterns of the session at `counter`, in the window's own
+    /// order: the first is the one the rotation starts from, and over any
+    /// eight sessions in a row it visits all eight of them. The session itself
+    /// lists its movements in `Pattern.ordered`, so this order cannot be read
+    /// back off a plan — the app's short workout needs it and must not keep a
+    /// copy of the formula.
+    ///
+    /// Clamped like every public entry: the product below traps near `Int.max`.
+    public static func rotationWindow(counter: Int) -> [Pattern] {
+        let n = rotating.count
+        let start = (EngineState.clamped(counter, 0, EngineConfig.countMax) * EngineConfig.rotationStep) % n
+        return (0..<(EngineConfig.patternsPerSession - 1)).map { rotating[(start + $0) % n] }
+    }
+
     /// A pure function: the only input is the state.
     public static func generateSession(_ dirty: EngineState) -> Session {
         // Every public entry heals its input first, as the reference does on
         // every build. Identity on the valid domain.
         let state = dirty.sanitized()
-        let n = rotating.count
-        // Nonnegative modulo: Swift's % is a remainder and goes negative with
-        // a negative counter, which would index out of bounds below.
-        let start = (((state.counter * EngineConfig.rotationStep) % n) + n) % n
-        let five = (0..<(EngineConfig.patternsPerSession - 1)).map { rotating[(start + $0) % n] }
-        let chosen = Set([Pattern.pull] + five)
+        let chosen = Set([Pattern.pull] + rotationWindow(counter: state.counter))
         let useBar = state.hasBar && state.counter % 2 == 1
         let patterns = Pattern.ordered.filter { chosen.contains($0) }
             .map { $0 == .pull && useBar ? Pattern.pullBar : $0 }

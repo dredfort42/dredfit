@@ -11,6 +11,9 @@ import DredfitCore
 /// and a live read would flip the rating screen to the NEXT session's data.
 struct ActiveWorkout: Identifiable {
     let session: Session
+    /// The movements of the short version, when that is what was started. A
+    /// workout picked up reads its own off the snapshot.
+    var shortPlan: [Pattern]?
     var resume: WorkoutSnapshot?
     /// Straight to the rating: the card's answer to "keep this workout?".
     var settleImmediately = false
@@ -88,6 +91,7 @@ struct TodayView: View {
         .saveFailureBanner(store, trailingClearance: 44)
         .fullScreenCover(item: $activeWorkout) { active in
             WorkoutFlowView(session: active.session, resume: active.resume,
+                            shortPlan: active.shortPlan,
                             settleImmediately: active.settleImmediately, store: store)
         }
         .sheet(item: $destination) { destination in

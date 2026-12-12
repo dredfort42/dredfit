@@ -95,9 +95,9 @@ abstract class WorkoutSessionTestCase : AppStoreTestCase() {
     /** A flow already on screen, on `session` or on the one the store hands
      *  out next. */
     fun makeFlow(store: AppStore, session: Session? = null, resume: WorkoutSnapshot? = null,
-                 settle: Boolean = false): WorkoutSession {
+                 short: List<Pattern>? = null, settle: Boolean = false): WorkoutSession {
         val flow = WorkoutSession(session = session ?: store.nextSession, store = store, resume = resume,
-                                  settleImmediately = settle, liveActivity = tile, signals = signals,
+                                  shortPlan = short, settleImmediately = settle, liveActivity = tile, signals = signals,
                                   now = { clock })
         flow.appear()
         return flow

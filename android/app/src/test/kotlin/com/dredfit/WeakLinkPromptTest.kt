@@ -21,6 +21,7 @@ import com.dredfit.store.unnamedLessSuspect
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -31,7 +32,8 @@ class WeakLinkPromptTest : AppStoreTestCase() {
      *  and "on plan" otherwise — seeded UP THE SCALE on purpose: the prompt
      *  routes into the easier-variation handle and stays silent where that
      *  handle could do nothing (`aMovementWithNoHandleLeftIsNotSuggested`). */
-    private fun naiveStore(sessions: Int, culprit: Pattern = Pattern.pushV, variation: Int = 3): AppStore {
+    private fun naiveStore(sessions: Int, culprit: Pattern = Pattern.pushV, variation: Int = 3,
+                           leftOut: Boolean = false): AppStore {
         fun at(p: Pattern) = minOf(variation, Library.count(p))
         // The journal of what was shown: the handle lands under it, and a
         // persona without one would find an easier variation that offers 3×4.
@@ -50,9 +52,30 @@ class WeakLinkPromptTest : AppStoreTestCase() {
         repeat(sessions) {
             val session = store.nextSession
             val carries = session.exercises.any { it.pattern == culprit }
-            store.completeWorkout(session = session, result = if (carries) FeedbackResult.less else FeedbackResult.plan)
+            store.completeWorkout(session = session, result = if (carries) FeedbackResult.less else FeedbackResult.plan,
+                                  skipped = if (leftOut && carries) setOf(culprit) else emptySet())
         }
         return store
+    }
+
+    /** A short workout lists the movements it left out, and a "tough" after it
+     *  is not about them: the question would name a movement nobody did. */
+    @Test
+    fun aMovementLeftOutOfToughWorkoutsIsNotTheSuspect() {
+        assertNotEquals(Pattern.pushV, naiveStore(sessions = 12, leftOut = true).unnamedLessSuspect())
+    }
+
+    /** Workouts without the movement let the question go: it is asked about
+     *  what has been happening lately, not until the movement is done again. */
+    @Test
+    fun workoutsThatLeaveTheSuspectOutLetTheQuestionGo() {
+        val store = naiveStore(sessions = 12)
+        assertEquals(Pattern.pushV, store.unnamedLessSuspect(), "the premise")
+        repeat(8) {
+            store.completeWorkout(session = store.nextSession, result = FeedbackResult.plan,
+                                  skipped = setOf(Pattern.pushV))
+        }
+        assertNull(store.unnamedLessSuspect())
     }
 
     @Test

@@ -10,9 +10,9 @@
 import SwiftUI
 
 /// The bar every timed phase wears: the way out on the left, what the screen
-/// is in the middle, and the per-exercise capsules underneath. The rating and
-/// milestone screens carry no header at all, so this view never knows about
-/// them.
+/// is in the middle, the plan on the right, and the per-exercise capsules
+/// underneath. The rating and milestone screens carry no header at all, so
+/// this view never knows about them.
 struct FlowHeader: View {
     let title: String
     /// 0 hides the capsule row — the warm-up is not an exercise yet.
@@ -32,25 +32,37 @@ struct FlowHeader: View {
     /// taken inside it, so the number has to follow the decision: it drops
     /// the moment a set is skipped.
     var minutesLeft: Int?
+    /// False while a hold is under way (`holdUnderWay`): the plan stands down
+    /// with the technique button, for the same reason — a sheet over a clock
+    /// that is on the person would let the hold run out under it and be
+    /// credited in full.
+    let planEnabled: Bool
+    var onPlan: () -> Void
     var onExit: () -> Void
 
     var body: some View {
+        let exit = String(localized: "Exit")
+        let plan = String(localized: "flow.plan", defaultValue: "Plan",
+                          comment: "Button in the workout's header: the list of its exercises. One short word, like “Exit” opposite.")
         VStack(spacing: 10) {
             HStack {
-                exitButton(identifier: "workout-exit", action: onExit)
+                endButton(exit, balancing: plan, alignment: .leading,
+                          identifier: "workout-exit", enabled: true, action: onExit)
                 Spacer()
                 Text(title)
                     .dredfitFont(13, weight: .semibold)
                     .kerning(0.5)
                     // ink2, not ink3: this is information, not decoration.
                     .foregroundStyle(Theme.ink2)
+                    // One line at any text size: "Short workout · 1 / 3"
+                    // wrapped to three pushes the work screen's own buttons
+                    // off it. Shrunk this far it is still no smaller than at
+                    // the default size.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.35)
                 Spacer()
-                // Symmetry: the title is centred by two equal ends, so the
-                // right one has to measure the same — including the 44 pt.
-                // Its OWN identifier, because it is a second control reading
-                // "Exit": a name is a stronger guard than `.firstMatch` and an
-                // ordering assumption.
-                exitButton(identifier: "workout-exit-spacer", action: { }).hidden()
+                endButton(plan, balancing: exit, alignment: .trailing,
+                          identifier: "workout-plan", enabled: planEnabled, action: onPlan)
             }
             if steps > 0 {
                 HStack(spacing: 5) {
@@ -78,6 +90,20 @@ struct FlowHeader: View {
                     }
                 }
                 .frame(width: 200)
+                // Dimmed with the button it stands for; a tap on it then
+                // reaches `openPlan`, which turns it away.
+                .opacity(planEnabled ? 1 : 0.3)
+                // The bar IS the plan, so a tap on it opens the plan. 44 pt to
+                // the finger and 4 to the layout: the padding is taken back,
+                // and `zIndex` keeps the reach over the texts beside it.
+                // Hidden from VoiceOver, where the button above already does
+                // this and the capsules say nothing.
+                .padding(.vertical, 20)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onPlan)
+                .padding(.vertical, -20)
+                .zIndex(1)
+                .accessibilityHidden(true)
             }
             if let minutesLeft {
                 // ink2 and 12 pt: an answer to "how much longer", not a
@@ -94,22 +120,33 @@ struct FlowHeader: View {
         .padding(.top, 12)
     }
 
-    /// The way out of a workout in progress, and the hidden twin that keeps
-    /// the title centred. 44 pt: a bare 14 pt label is about 17, and this is
-    /// the control someone reaches for when a set has gone wrong.
-    private func exitButton(identifier: String, action: @escaping () -> Void) -> some View {
+    /// One end of the top row. The title is centred by two equal ends, so each
+    /// lays the other's word out invisibly under its own and both come out as
+    /// wide as the wider of the two, in any language and at any text size.
+    /// 44 pt: a bare 14 pt label is about 17, and "Exit" is the control
+    /// someone reaches for when a set has gone wrong.
+    private func endButton(_ title: String, balancing other: String, // swiftlint:disable:this function_parameter_count
+                           alignment: Alignment, identifier: String, enabled: Bool,
+                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
+            ZStack(alignment: alignment) {
+                Text(title)
+                Text(other).hidden().accessibilityHidden(true)
+            }
+            .dredfitFont(14)
             // ink2, not ink3: ink3 (~2.4:1) fails contrast for
             // interactive text.
-            Text("Exit")
-                .dredfitFont(14)
-                .foregroundStyle(Theme.ink2)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+            .foregroundStyle(Theme.ink2)
+            .frame(minWidth: 44, minHeight: 44, alignment: alignment)
+            .contentShape(Rectangle())
         }
-        // No default: both call sites are one screen apart and one of them is
-        // a placeholder, so an omitted argument would silently give the two
-        // the same name.
+        // Dimmed AND disabled, as the adjuster's ends at a bound: the place
+        // stays, the tap goes nowhere, and VoiceOver hears "dimmed".
+        .opacity(enabled ? 1 : 0.3)
+        .disabled(!enabled)
+        // Ahead of the title, which shrinks to one line: at the largest text
+        // sizes the ends were narrowed first and "Exit" broke mid-word.
+        .layoutPriority(1)
         .accessibilityIdentifier(identifier)
     }
 }

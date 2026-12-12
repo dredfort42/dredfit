@@ -14,6 +14,7 @@ package com.dredfit
 object AX {
     // Today
     const val startWorkout = "start-workout"
+    const val startShort = "start-short"
     const val trainAnyway = "train-anyway"
     const val planLength = "plan-length"
     const val settings = "settings"
@@ -35,6 +36,8 @@ object AX {
 
     // Work screen
     const val workoutExit = "workout-exit"
+    /** The other end of the header, on every screen that carries one. */
+    const val workoutPlan = "workout-plan"
     const val exerciseDone = "exercise-done"
     const val holdStartExercise = "hold-start-exercise"
     const val holdStart = "hold-start"
@@ -65,6 +68,12 @@ object AX {
     const val adjustMinus = "minus"
     const val adjustPlus = "plus"
     const val adjustConfirm = "adjust-confirm"
+
+    // The plan, opened from inside the workout
+    const val workoutPlanRowPrefix = "workout-plan-row-"
+    const val workoutPlanTimeLeft = "workout-plan-time-left"
+    const val workoutPlanOmitted = "workout-plan-omitted"
+    const val workoutPlanDone = "workout-plan-done"
 
     // Rest
     const val skipRest = "skip-rest"

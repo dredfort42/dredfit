@@ -162,7 +162,8 @@ fun RootScreen(observedStore: Observed<AppStore>, holder: FlowHolder, signals: (
                                     // Not for a flow that opens on the rating: no tile is drawn there.
                                     askToNotify(request.settleImmediately || request.resume?.atFeedback == true)
                                     holder.active = ActiveWorkout.start(request.session, store, signals(), holder.ongoing,
-                                                                        request.resume, request.settleImmediately)
+                                                                        request.resume, request.settleImmediately,
+                                                                        request.shortPlan)
                                 })
                                 RootTab.calendar -> CalendarScreen(observedStore)
                                 RootTab.progress -> ProgressScreen(observedStore)

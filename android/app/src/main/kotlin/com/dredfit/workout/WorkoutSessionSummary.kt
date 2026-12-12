@@ -87,7 +87,7 @@ fun WorkoutSession.nextPlan(withAdditions: Int): SessionExercise? {
     if (withAdditions > 0) raised[exercise.pattern] = withAdditions else raised.remove(exercise.pattern)
     return store.previewPlan(after = session, pattern = exercise.pattern,
                              overrides = SetFacts.overrides(actuals, skipping = leftOutSets, exercises = exercises),
-                             skipped = skippedPatterns, setsSkipped = setsSkipped,
+                             skipped = notTrained, setsSkipped = setsSkipped,
                              probes = probeActuals, raised = raised)
 }
 

@@ -46,11 +46,12 @@ struct WorkoutFlowView: View {
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     /// `settleImmediately` opens straight on the rating — see `WorkoutSession`.
-    init(session: Session, resume: WorkoutSnapshot?, settleImmediately: Bool, store: AppStore) {
+    init(session: Session, resume: WorkoutSnapshot?, shortPlan: [Pattern]?,
+         settleImmediately: Bool, store: AppStore) {
         self.session = session
         _flow = State(initialValue: WorkoutSession(
             session: session, store: store,
-            resume: resume, settleImmediately: settleImmediately,
+            resume: resume, shortPlan: shortPlan, settleImmediately: settleImmediately,
             liveActivity: WorkoutActivityController(),
             signals: DeviceSignals(),
             now: { .now }))
@@ -96,7 +97,7 @@ struct WorkoutFlowView: View {
                              overrides: flow.overrides,
                              actualSets: flow.actualSets,
                              setsSkipped: flow.setsSkipped,
-                             skipped: flow.skippedPatterns,
+                             skipped: flow.notTrained,
                              raised: flow.raisedSteps,
                              interrupted: flow.interruptedPattern) { result in
                     let earned = flow.rate(result)
@@ -186,6 +187,11 @@ struct WorkoutFlowView: View {
         }
         .sheet(item: $positionTechnique, onDismiss: flow.resumePositionCountdown) { technique in
             PositionTechniqueSheet(technique: technique)
+        }
+        // The flow holds whether the plan is up (`planOpen`): whether it
+        // opens, and what it freezes, are the flow's business.
+        .sheet(isPresented: $flow.planOpen, onDismiss: flow.closePlan) {
+            WorkoutPlanSheet(flow: flow)
         }
         .alert(String(localized: "Leave the workout?"),
                isPresented: $exitConfirmShown) {
@@ -281,20 +287,27 @@ struct WorkoutFlowView: View {
                        // bar could never say the work was done.
                        doneIndex: flow.phase == .cooldown || flow.phase == .cooldownIntro
                            ? flow.exercises.count : flow.exIndex,
-                       minutesLeft: flow.minutesLeft) {
+                       minutesLeft: flow.minutesLeft,
+                       planEnabled: !flow.holdUnderWay,
+                       onPlan: flow.openPlan,
+                       onExit: {
                 if flow.hasProgress {
                     exitConfirmShown = true
                 } else {
                     discardWorkout()
                 }
-            }
+            })
         }
     }
 
     private var headerTitle: String {
         switch flow.phase {
         case .work, .exerciseSummary:
-            return String(localized: "\(flow.exIndex + 1) / \(flow.exercises.count)")
+            let (number, count) = (flow.exIndex + 1, flow.exercises.count)
+            return flow.omitted.isEmpty
+                ? String(localized: "\(number) / \(count)")
+                : String(localized: "Short workout · \(number) / \(count)",
+                         comment: "Work screen title: which exercise of how many. It stands between two buttons, so keep it short.")
         case .warmup, .warmupIntro: return String(localized: "WARM-UP")
         case .cooldownIntro, .cooldown: return String(localized: "COOL-DOWN")
         default:        return String(localized: "REST")

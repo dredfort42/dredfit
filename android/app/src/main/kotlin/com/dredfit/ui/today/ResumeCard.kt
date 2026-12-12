@@ -34,6 +34,7 @@ import com.dredfit.ui.theme.Theme
 import com.dredfit.ui.theme.Weight
 import com.dredfit.ui.theme.dredfitFont
 import com.dredfit.ui.tr
+import com.dredfit.workout.ShortWorkout
 import java.time.Duration
 import java.time.Instant
 
@@ -55,7 +56,9 @@ fun ResumeCard(observedStore: Observed<AppStore>, card: PendingWorkoutCard, star
     val store by observedStore
     val c = Theme.colors
     val snap = card.snapshot
-    val total = store.nextSession.exercises.size
+    // Counted in the list the workout walks: a short one stopped at "2 of 3",
+    // never "2 of 6".
+    val total = ShortWorkout.exercises(store.nextSession, snap.shortPlan).size
     val position = minOf(snap.exIndex + 1, total)
     // A workout that only wants its rating has nothing to restart: "Start
     // over" beside "Continue" would read as "replay" while it means "throw

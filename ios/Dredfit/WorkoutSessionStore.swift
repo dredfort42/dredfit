@@ -66,7 +66,8 @@ enum WorkoutSessionStore {
     /// arithmetic.
     static func settlement(of snap: WorkoutSnapshot, in session: Session) -> Settlement {
         let settled = SetFacts.settlement(
-            in: session.exercises,
+            // The list `exIndex` counts in: the three of a short workout.
+            in: ShortWorkout.exercises(of: session, plan: snap.shortPlan),
             exIndex: snap.exIndex,
             // In rest the set that just ended is still `setIndex`.
             // Capped before the `+ 1`: the index comes off disk, and Int.max
@@ -74,7 +75,8 @@ enum WorkoutSessionStore {
             setsBehind: snap.restEndDate != nil ? min(snap.setIndex, Int.max - 1) + 1 : snap.setIndex,
             currentIsDone: snap.atFeedback == true || snap.atExerciseSummary == true,
             alreadySkipped: snap.skips)
-        let skipped = settled.skipped.union(snap.skipped)
+        let omitted = ShortWorkout.omitted(from: session, plan: snap.shortPlan).map(\.pattern)
+        let skipped = settled.skipped.union(snap.skipped).union(omitted)
         var facts = snap.facts
         var probes = snap.probeFacts
         var skippedSets = snap.skippedSets

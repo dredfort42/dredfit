@@ -71,8 +71,9 @@ struct SkipConfirmation: Identifiable {
             // the answer says "it" rather than hand the reader a second noun
             // to sew to the first under a running clock.
             return String(localized: """
-                It counts as not trained, and any number you entered for it \
-                is not kept. Its plan stays exactly as it is.
+                It waits for next time — its progress pauses, nothing is \
+                lost. Sets already done and any number you entered for it are \
+                not counted.
                 """)
         // What a block's escape loses is the block itself, and the cool-down's
         // sentence says the one thing nobody can see from the button: there

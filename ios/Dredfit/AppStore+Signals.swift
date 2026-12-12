@@ -200,7 +200,13 @@ extension AppStore {
                 guard let exercises = record.exercises else { break }
                 guard exercises.contains(where: { $0.pattern == pattern }) else { continue }
                 seen += 1
-                if record.result == .less && Self.namesNothing(record) { hits += 1 }
+                // A short workout lists the three it left out too, and a
+                // "tough" cannot be about a movement nobody did. The
+                // appearance still counts: passed over, it would hold old
+                // "tough"s in the window, and the question would come back
+                // after workout upon workout without the movement.
+                let trained = record.skipped?.contains(pattern) != true
+                if trained && record.result == .less && Self.namesNothing(record) { hits += 1 }
                 if seen == EngineConfig.chronicWindow { break }
             }
             guard seen == EngineConfig.chronicWindow, hits >= EngineConfig.chronicHits else { continue }

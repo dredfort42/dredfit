@@ -104,7 +104,8 @@ struct RhythmSection: SettingsGroup {
     // asks how much of the workout the person has in them BEFORE they have
     // done any of it. The engine announces the range a session can land in,
     // and the shortening happens on the work screen, one skipped set at a
-    // time, where the answer is known.
+    // time, where the answer is known. Today's "Short version" is not such a
+    // setting either: it answers for one day and is forgotten after it.
 
     // MARK: - Reminder
 

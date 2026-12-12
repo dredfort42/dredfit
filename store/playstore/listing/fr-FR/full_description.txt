@@ -22,7 +22,7 @@ Ce qu’elle contient
 • Chaque mouvement a sa propre échelle, plus un graphique et un calendrier.
 
 Tu décides de la durée
-• Avant de commencer, Aujourd’hui affiche une fourchette : la séance complète, et la plus courte possible. Pendant la séance, tu peux passer une série si l’exercice le permet, l’exercice entier ou le reste d’un exercice long, et les minutes restantes diminuent aussitôt. L’app ne choisit jamais quels mouvements tu laisses de côté.
+• Avant de commencer, Aujourd’hui affiche une fourchette : la séance complète, et la plus courte possible. Pendant la séance, tu peux passer une série ou le reste d’un exercice, et les minutes restantes diminuent aussitôt. Aujourd’hui propose aussi une version courte : trois des six mouvements, environ 16 minutes au plus court.
 • Une séance interrompue se reprend, même app fermée entre-temps. Plus le temps ? « Terminer maintenant » garde ce que tu as fait et l’enregistre honnêtement.
 • Après une coupure, le plan te retrouve plus bas — d’autant plus bas que la pause est longue — et rattrape vite, car il suit tes chiffres.
 • Jours de repos à ton choix, rappel les jours d’entraînement, historique en JSON exporté et importé, et, si tu l’actives, séances enregistrées dans Santé Connect (Health Connect), avec une estimation de l’énergie dès que ton poids est connu.

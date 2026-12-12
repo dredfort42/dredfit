@@ -10,11 +10,6 @@ extension DredfitUITests {
 
     /// One set logged and the dialog open over it — the arrange of the four
     /// tests below, which differ only in which answer they take.
-    ///
-    /// No `.firstMatch` on the exit tap, deliberately: the header carries a
-    /// second control reading "Exit" — a hidden twin balancing the title — so
-    /// both are named (`workout-exit`, `workout-exit-spacer`) and the tap asks
-    /// for the real one by name, not by tree order.
     private func exitDialogOverOneLoggedSet() {
         app.launch()
         startWorkout()

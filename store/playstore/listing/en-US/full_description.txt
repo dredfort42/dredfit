@@ -22,7 +22,7 @@ What's inside
 • Every movement has its own ladder, plus a chart and a calendar.
 
 You decide how long it takes
-• Before you start, Today shows a range: the full workout, and the shortest that session can be made. Inside it you can drop a set while enough of the exercise still stands, leave the exercise, or drop all that is left of a longer one; the minutes fall as you go. The app never picks which movements you leave out.
+• Before you start, Today shows a range: the full workout, and the shortest that session can be made. Inside it you can drop a set while enough of the exercise still stands, leave the exercise, or drop all that is left of a longer one; the minutes fall as you go. Today also offers a short version: three of the six movements, about 16 minutes at its shortest.
 • An interrupted workout can be continued, even if the app was closed mid-way. Out of time? "Finish now" records honestly what you did.
 • Coming back after a break, the plan offers to meet you lower — further down the longer you were away — and catches up quickly, because it follows what you show.
 • Rest days you choose, a reminder on training days, export and import of your history as plain JSON, and, if you turn it on, workouts saved to Health Connect, with an energy estimate once your body weight is known.

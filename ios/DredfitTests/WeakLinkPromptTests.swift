@@ -28,7 +28,7 @@ final class WeakLinkPromptTests: AppStoreTestCase {
     /// Someone whose shoulder keeps failing is somewhere up the scale, with
     /// the handle still live, and that is who is seeded here.
     private func naiveStore(sessions count: Int, culprit: Pattern = .pushV,
-                            variation: Int = 3) -> AppStore {
+                            variation: Int = 3, leftOut: Bool = false) -> AppStore {
         func at(_ p: Pattern) -> Int { min(variation, Library.count(p)) }
         let vars = Pattern.allCases
             .map { "\"\($0.rawValue)\",\(at($0))" }.joined(separator: ",")
@@ -56,9 +56,27 @@ final class WeakLinkPromptTests: AppStoreTestCase {
         for _ in 0..<count {
             let session = store.nextSession
             let carries = session.exercises.contains { $0.pattern == culprit }
-            _ = store.completeWorkout(session: session, result: carries ? .less : .plan)
+            _ = store.completeWorkout(session: session, result: carries ? .less : .plan,
+                                      skipped: leftOut && carries ? [culprit] : [])
         }
         return store
+    }
+
+    /// A short workout lists the movements it left out, and a "tough" after it
+    /// is not about them: the question would name a movement nobody did.
+    func testAMovementLeftOutOfToughWorkoutsIsNotTheSuspect() {
+        XCTAssertNotEqual(naiveStore(sessions: 12, leftOut: true).unnamedLessSuspect(), .pushV)
+    }
+
+    /// Workouts without the movement let the question go: it is asked about
+    /// what has been happening lately, not until the movement is done again.
+    func testWorkoutsThatLeaveTheSuspectOutLetTheQuestionGo() {
+        let store = naiveStore(sessions: 12)
+        XCTAssertEqual(store.unnamedLessSuspect(), .pushV, "the premise")
+        for _ in 0..<8 {
+            _ = store.completeWorkout(session: store.nextSession, result: .plan, skipped: [.pushV])
+        }
+        XCTAssertNil(store.unnamedLessSuspect())
     }
 
     func testThePromptNamesTheMovementThatKeepsLandingUnderTough() {

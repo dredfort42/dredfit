@@ -35,6 +35,17 @@ final class WorkoutSession {
     /// themselves; nothing is rated on their behalf inside the day.
     private let settleImmediately: Bool
 
+    /// The movements this workout walks: the session's own, or the three of
+    /// the short version. Every position in the flow (indices, "N / M", the
+    /// capsules, restore clamping) counts in this.
+    let exercises: [SessionExercise]
+
+    /// What the short version leaves out; empty in a full workout. Kept apart
+    /// from `skippedPatterns` until the engine is told (`notTrained`): nobody
+    /// has skipped anything yet, and counted as skips they would make
+    /// `hasProgress` true before the first set.
+    let omitted: [SessionExercise]
+
     /// The motions the flow asks for. The view turns them into animations;
     /// with Reduce Motion on, none is asked for at all.
     enum Motion {
@@ -55,6 +66,7 @@ final class WorkoutSession {
     init(session: Session,
          store: AppStore,
          resume: WorkoutSnapshot?,
+         shortPlan: [Pattern]?,
          settleImmediately: Bool,
          liveActivity: any WorkoutActivityDriving,
          signals: any WorkoutSignalling,
@@ -66,6 +78,10 @@ final class WorkoutSession {
         self.liveActivity = liveActivity
         self.signals = signals
         self.now = now
+        // A workout picked up goes on as it was started, whoever opened it.
+        let plan = resume == nil ? shortPlan : resume?.shortPlan
+        exercises = ShortWorkout.exercises(of: session, plan: plan)
+        omitted = ShortWorkout.omitted(from: session, plan: plan)
     }
 
     enum Phase: Equatable {
@@ -133,6 +149,12 @@ final class WorkoutSession {
     var blockPause = BlockPause.State()
 
     var restClock = Countdown()
+
+    /// The plan sheet is up — the flow's, not the view's, so `openPlan`
+    /// decides whether it opens at all (never over a hold under way) and what
+    /// it holds still. Not in the snapshot: a relaunch comes back with no
+    /// sheet over it.
+    var planOpen = false
 
     /// What this transition planned, kept because the phase carries the
     /// current total and the extension cap is twice the PLANNED one.
@@ -330,10 +352,6 @@ final class WorkoutSession {
     /// start button, and one tap buys the sets that are left. A restored flag
     /// would arm a countdown for someone who is holding a cold phone.
     var holdAutoRun = false
-
-    /// The session's own list: every position in the flow (indices, "N / M",
-    /// the capsules, restore clamping) counts in this.
-    var exercises: [SessionExercise] { session.exercises }
 
     var exercise: SessionExercise { exercises[exIndex] }
 
@@ -539,7 +557,7 @@ final class WorkoutSession {
             setActuals: actuals,
             // Skips like any other: the position stays put, counter and
             // rotation still advance.
-            skipped: skippedPatterns,
+            skipped: notTrained,
             // The sets skipped along the way. The engine settles them
             // against the rating — after it, never before.
             setsSkipped: setsSkipped,
