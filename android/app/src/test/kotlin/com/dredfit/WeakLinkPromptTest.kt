@@ -9,6 +9,7 @@ package com.dredfit
 
 import com.dredfit.core.Dose
 import com.dredfit.core.Engine
+import com.dredfit.core.EngineConfig
 import com.dredfit.core.FeedbackResult
 import com.dredfit.core.Library
 import com.dredfit.core.Pattern
@@ -65,17 +66,37 @@ class WeakLinkPromptTest : AppStoreTestCase() {
         assertNotEquals(Pattern.pushV, naiveStore(sessions = 12, leftOut = true).unnamedLessSuspect())
     }
 
-    /** Workouts without the movement let the question go: it is asked about
-     *  what has been happening lately, not until the movement is done again. */
+    /** The question reads the movement's appearances as the engine does: a
+     *  workout that skipped it is not one, so skipping it keeps the question
+     *  for as long as the engine reads the movement as failing, and doing it
+     *  "on plan" lets the question go on the same workout the engine lets go. */
     @Test
-    fun workoutsThatLeaveTheSuspectOutLetTheQuestionGo() {
+    fun theQuestionGoesWithTheEngineNotWithSkippedWorkouts() {
         val store = naiveStore(sessions = 12)
         assertEquals(Pattern.pushV, store.unnamedLessSuspect(), "the premise")
+        fun engineFires() =
+            (store.engineState.lessHist[Pattern.pushV] ?: 0).countOneBits() >= EngineConfig.chronicHits
         repeat(8) {
             store.completeWorkout(session = store.nextSession, result = FeedbackResult.plan,
                                   skipped = setOf(Pattern.pushV))
         }
-        assertNull(store.unnamedLessSuspect())
+        assertTrue(engineFires(), "skipped, the movement is still failing to the engine")
+        assertEquals(Pattern.pushV, store.unnamedLessSuspect())
+
+        // Done "on plan": one appearance leaves 3 "tough"s of the last 4,
+        // the second leaves 2.
+        for (expected in listOf(true, false)) {
+            var done = false
+            repeat(EngineConfig.chronicWindow * 4) {
+                if (done) return@repeat
+                val session = store.nextSession
+                done = session.exercises.any { it.pattern == Pattern.pushV }
+                store.completeWorkout(session = session, result = FeedbackResult.plan)
+            }
+            assertTrue(done, "the rotation brings the movement back")
+            assertEquals(expected, engineFires())
+            assertEquals(if (expected) Pattern.pushV else null, store.unnamedLessSuspect())
+        }
     }
 
     @Test

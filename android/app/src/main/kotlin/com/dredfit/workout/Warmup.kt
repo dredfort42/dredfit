@@ -5,8 +5,8 @@
 //  groups and the reserve is there; `BlockReserveTest` computes the figures
 //  from these constants and is what actually fails.
 //
-//  Six SLOTS, each drawn from its own group, the last chosen by the session's
-//  first exercise (`leadIn`). A circle REVERSES halfway and the clock does
+//  Six SLOTS, each drawn from its own group, the last chosen by the first
+//  exercise the workout walks (`leadIn`). A circle REVERSES halfway and the clock does
 //  not stop for it: a tone marks the midpoint. A side switch keeps its
 //  counted pause (`WarmupHalves.pausesAtTheSwitch`).
 //
@@ -15,6 +15,7 @@ package com.dredfit.workout
 
 import com.dredfit.core.Pattern
 import com.dredfit.core.Session
+import com.dredfit.core.SessionExercise
 import kotlin.math.ceil
 
 /** What the two halves of a split position are.
@@ -163,7 +164,7 @@ object Warmup {
         Group(listOf("torso-rotations", "side-bends", "hip-circles", "standing-cat-cow"), 1),
     )
 
-    /** The last slot: the move that prepares the session's first exercise.
+    /** The last slot: the move that prepares the first exercise the workout walks.
      *  Total over `Pattern`, with no default: a new pattern is a compile error
      *  here rather than a session that silently opens without a lead-in. */
     fun leadIn(pattern: Pattern): String = when (pattern) {
@@ -227,10 +228,12 @@ object Warmup {
         return whole.map { it.id }.filter { it in hidden }.take(affordable).toSet()
     }
 
-    /** The composition of the session in front of the person. No default for
-     *  `hiding`, deliberately. */
-    fun moves(session: Session, hiding: Set<String>): List<WarmupMove> =
-        moves(sessionNumber = session.sessionNumber, opening = session.exercises.firstOrNull()?.pattern, hiding = hiding)
+    /** The composition of the workout in front of the person. The lead-in
+     *  prepares the first movement the workout WALKS, not the session's: a
+     *  short workout can leave that one out (Warmup.swift says more). No
+     *  default for `hiding`, deliberately. */
+    fun moves(session: Session, walking: List<SessionExercise>, hiding: Set<String>): List<WarmupMove> =
+        moves(sessionNumber = session.sessionNumber, opening = walking.firstOrNull()?.pattern, hiding = hiding)
 
     /** The name behind an id; null for an id from the cool-down's pool, and
      *  for a move an earlier build had and this one does not. */

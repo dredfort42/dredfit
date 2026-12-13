@@ -406,7 +406,7 @@
     <string name="app_share_progress_e6d7f35b">Compartir el progreso</string>
     <string name="app_short_on_time_short_version_lld_min_a09db652">¿Poco tiempo? Versión corta · ≈ %d min</string>
     <string name="app_short_workout_a0a1ae5e">Entrenamiento corto</string>
-    <string name="app_short_workout_lld_lld_6f9f7f0a">Versión corta · %1$d / %2$d</string>
+    <string name="app_short_workout_lld_lld_6f9f7f0a">Entrenamiento corto · %1$d / %2$d</string>
     <string name="app_show_all_50a279de">Mostrar todo</string>
     <string name="app_side_bends_ac48d84b">Inclinaciones laterales</string>
     <string name="app_side_d5265d9a">\u0020/lado</string>

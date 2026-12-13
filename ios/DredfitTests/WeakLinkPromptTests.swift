@@ -68,15 +68,35 @@ final class WeakLinkPromptTests: AppStoreTestCase {
         XCTAssertNotEqual(naiveStore(sessions: 12, leftOut: true).unnamedLessSuspect(), .pushV)
     }
 
-    /// Workouts without the movement let the question go: it is asked about
-    /// what has been happening lately, not until the movement is done again.
-    func testWorkoutsThatLeaveTheSuspectOutLetTheQuestionGo() {
+    /// The question reads the movement's appearances as the engine does: a
+    /// workout that skipped it is not one, so skipping it keeps the question
+    /// for as long as the engine reads the movement as failing, and doing it
+    /// "on plan" lets the question go on the same workout the engine lets go.
+    func testTheQuestionGoesWithTheEngineNotWithSkippedWorkouts() {
         let store = naiveStore(sessions: 12)
         XCTAssertEqual(store.unnamedLessSuspect(), .pushV, "the premise")
+        func engineFires() -> Bool {
+            (store.engineState.lessHist[.pushV] ?? 0).nonzeroBitCount >= EngineConfig.chronicHits
+        }
         for _ in 0..<8 {
             _ = store.completeWorkout(session: store.nextSession, result: .plan, skipped: [.pushV])
         }
-        XCTAssertNil(store.unnamedLessSuspect())
+        XCTAssertTrue(engineFires(), "skipped, the movement is still failing to the engine")
+        XCTAssertEqual(store.unnamedLessSuspect(), .pushV)
+
+        // Done "on plan": one appearance leaves 3 "tough"s of the last 4,
+        // the second leaves 2.
+        for expected in [true, false] {
+            var done = false
+            for _ in 0..<EngineConfig.chronicWindow * 4 where !done {
+                let session = store.nextSession
+                done = session.exercises.contains { $0.pattern == .pushV }
+                _ = store.completeWorkout(session: session, result: .plan)
+            }
+            XCTAssertTrue(done, "the rotation brings the movement back")
+            XCTAssertEqual(engineFires(), expected)
+            XCTAssertEqual(store.unnamedLessSuspect(), expected ? .pushV : nil)
+        }
     }
 
     func testThePromptNamesTheMovementThatKeepsLandingUnderTough() {

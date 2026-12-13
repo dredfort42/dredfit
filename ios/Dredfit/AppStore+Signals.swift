@@ -198,15 +198,16 @@ extension AppStore {
             var hits = 0, seen = 0
             for record in records.reversed() {
                 guard let exercises = record.exercises else { break }
-                guard exercises.contains(where: { $0.pattern == pattern }) else { continue }
+                // A skipped movement is not an appearance, as in the engine's
+                // own window: a "tough" cannot be about a movement nobody did,
+                // and a workout without it does not push its "tough"s out. Read
+                // as an appearance rated "on plan", it let the question go while
+                // the engine still read the movement as failing, ready to take it
+                // down two steps on the next unnamed "tough".
+                guard exercises.contains(where: { $0.pattern == pattern }),
+                      record.skipped?.contains(pattern) != true else { continue }
                 seen += 1
-                // A short workout lists the three it left out too, and a
-                // "tough" cannot be about a movement nobody did. The
-                // appearance still counts: passed over, it would hold old
-                // "tough"s in the window, and the question would come back
-                // after workout upon workout without the movement.
-                let trained = record.skipped?.contains(pattern) != true
-                if trained && record.result == .less && Self.namesNothing(record) { hits += 1 }
+                if record.result == .less && Self.namesNothing(record) { hits += 1 }
                 if seen == EngineConfig.chronicWindow { break }
             }
             guard seen == EngineConfig.chronicWindow, hits >= EngineConfig.chronicHits else { continue }
