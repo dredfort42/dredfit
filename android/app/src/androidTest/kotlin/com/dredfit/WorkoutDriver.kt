@@ -15,6 +15,7 @@ package com.dredfit
 import android.util.Log
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 
 class WorkoutDriver(private val test: DredfitUITest) {
 
@@ -32,6 +33,10 @@ class WorkoutDriver(private val test: DredfitUITest) {
         val nodes = test.compose.onAllNodesWithTag(tag)
         if (nodes.fetchSemanticsNodes().isEmpty()) return false
         Log.i(LOG, "tap $tag")
+        // At the largest text size a screen scrolls, and a control below its
+        // fold is tapped where it is laid out — under the navigation bar —
+        // unless it is scrolled to first. One outside any scroll stays put.
+        runCatching { nodes[0].performScrollTo() }
         nodes[0].performClick()
         return runCatching { test.compose.waitUntil(timeoutMs) { gone() } }.isSuccess
     }

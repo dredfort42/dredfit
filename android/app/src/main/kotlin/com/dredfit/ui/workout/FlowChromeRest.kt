@@ -14,10 +14,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.dredfit.ui.theme.Kicker
@@ -65,16 +67,21 @@ fun WorkStatusCaption(secondSide: Boolean, actual: Int?, setIndex: Int, sets: In
 fun RestRing(remaining: Int, fraction: Float, nextLabel: String, canExtend: Boolean, paused: Boolean,
              onPauseToggle: (() -> Unit)?, onTechnique: () -> Unit, onExtend: () -> Unit, onSkip: () -> Unit) {
     val c = Theme.colors
-    // 240 relative to the large title, capped to fit the narrowest screen.
+    // 240 relative to the large title, capped to fit the narrowest screen —
+    // and never wider than the column, square: a 330 dp box on the 312 dp
+    // column of a 360 dp phone was squeezed to the column and drew an oval.
     val ring = minOf(240.dp * LocalDensity.current.fontScale, 330.dp)
     val shown by animateFloatAsState(fraction, tween(1000, easing = LinearEasing), label = "rest")
     val spoken = tr("%lld seconds of rest left", remaining)
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    ScrollsWhenTall {
         Spacer(Modifier.weight(1f))
         // No live region: a figure that moves every second must not make the
         // reader talk over itself (iOS's `.updatesFrequently` announces
         // nothing on its own either) — it is there to be asked for.
-        Box(Modifier.size(ring).clearAndSetSemantics { contentDescription = spoken },
+        Box(Modifier.widthIn(max = ring).aspectRatio(1f).clearAndSetSemantics {
+                contentDescription = spoken
+                testTag = "rest-ring"
+            },
             contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 val line = 7.dp.toPx()
