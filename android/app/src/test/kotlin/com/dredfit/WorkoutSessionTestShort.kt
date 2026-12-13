@@ -16,6 +16,7 @@ import com.dredfit.store.resumableWorkout
 import com.dredfit.store.settleAbandonedWorkout
 import com.dredfit.workout.SessionAhead
 import com.dredfit.workout.ShortWorkout
+import com.dredfit.workout.Warmup
 import com.dredfit.workout.WorkoutSession
 import com.dredfit.workout.WorkoutSession.Phase
 import com.dredfit.workout.WorkoutSessionStore
@@ -31,6 +32,7 @@ import com.dredfit.workout.notTrained
 import com.dredfit.workout.planMinutesLeft
 import com.dredfit.workout.skipRest
 import com.dredfit.workout.skipSet
+import com.dredfit.workout.warmupMoves
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
@@ -69,6 +71,19 @@ class WorkoutSessionTestShort : WorkoutSessionTestCase() {
 
     private fun positions(store: AppStore, patterns: Collection<Pattern>): Map<Pattern, Position> =
         patterns.associateWith { store.engineState.position(it) }
+
+    /** The warm-up's last move prepares the first movement the workout walks,
+     *  which a short workout can make another than the session's. */
+    @Test
+    fun theWarmUpLeadsIntoTheFirstMovementWalked() {
+        val store = makeStore()
+        val patterns = store.nextSession.exercises.map { it.pattern }
+        val opening = assertNotNull(patterns.firstOrNull { Warmup.leadIn(it) != Warmup.leadIn(patterns[0]) },
+                                    "the premise: a movement of the session with a lead-in of its own")
+        val flow = makeFlow(store, short = patterns.dropWhile { it != opening })
+        assertEquals(opening, flow.exercises.first().pattern)
+        assertEquals(Warmup.leadIn(opening), flow.warmupMoves.last().id)
+    }
 
     @Test
     fun aShortWorkoutWalksThreeAndHandsTheOthersOverAsSkips() {

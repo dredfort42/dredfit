@@ -60,6 +60,19 @@ extension WorkoutSessionTests {
                           "and the rotation moves on")
     }
 
+    /// The warm-up's last move prepares the first movement the workout walks.
+    /// A short workout can leave the session's first movement out, and a
+    /// lead-in for a movement left out would prepare nothing that follows.
+    func testTheWarmUpLeadsIntoTheFirstMovementWalked() throws {
+        let store = makeStore()
+        let patterns = store.nextSession.exercises.map(\.pattern)
+        let opening = try XCTUnwrap(patterns.first { Warmup.leadIn(for: $0) != Warmup.leadIn(for: patterns[0]) },
+                                    "the premise: a movement of the session with a lead-in of its own")
+        let flow = makeFlow(store, short: Array(patterns.drop { $0 != opening }))
+        XCTAssertEqual(flow.exercises.first?.pattern, opening)
+        XCTAssertEqual(flow.warmupMoves.last?.id, Warmup.leadIn(for: opening))
+    }
+
     /// A set and a movement skipped inside the short workout are the skips
     /// they always are, beside the three that were never in it.
     func testSkipsInsideAShortWorkoutLandBesideTheOmitted() throws {

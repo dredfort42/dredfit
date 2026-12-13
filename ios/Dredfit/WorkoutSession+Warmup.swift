@@ -9,8 +9,8 @@ import DredfitCore
 extension WorkoutSession {
 
     /// The six moves of THIS session (fourteen in the pool, six on screen).
-    /// A pure function of the session — its number and its first exercise —
-    /// and of what the athlete has set aside, so a restored snapshot
+    /// A pure function of the session — its number and the first exercise
+    /// this workout walks — and of what the athlete has set aside, so a restored snapshot
     /// recomputes the same list rather than carrying it.
     ///
     /// The hidden set is read LIVE, which the cool-down's twin is not — its
@@ -19,7 +19,7 @@ extension WorkoutSession {
     /// screen changes this list under a countdown that is still standing on
     /// the old one.
     var warmupMoves: [WarmupMove] {
-        Warmup.moves(for: session, hiding: store.settings.hiddenBlockMoveIDs)
+        Warmup.moves(for: session, walking: exercises, hiding: store.settings.hiddenBlockMoveIDs)
     }
 
     /// What the offer screen promises for THIS session's composition.

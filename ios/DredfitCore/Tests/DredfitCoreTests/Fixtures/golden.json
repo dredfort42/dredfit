@@ -1,5 +1,5 @@
 {
- "generator": "adaptive_engine.js v3.10.0",
+ "generator": "adaptive_engine.js v3.11.0",
  "patternOrder": [
   "squat",
   "push_h",
@@ -15626,7 +15626,6 @@
       "squat": 1,
       "push_h": 1,
       "hinge": 1,
-      "pull": 1,
       "core_rot": 1,
       "calf": 1
      },
@@ -15931,8 +15930,7 @@
      "lessHistAfter": {
       "squat": 1,
       "push_h": 2,
-      "hinge": 2,
-      "pull": 2,
+      "hinge": 1,
       "core_rot": 1,
       "calf": 1
      },
@@ -16243,10 +16241,10 @@
      "lessHistAfter": {
       "squat": 3,
       "push_h": 2,
-      "hinge": 2,
-      "pull": 5,
+      "hinge": 1,
       "core_rot": 3,
       "calf": 3,
+      "pull": 1,
       "lunge": 1,
       "core_anti_ext": 1
      },
@@ -16549,8 +16547,8 @@
      "lessHistAfter": {
       "squat": 7,
       "push_h": 5,
-      "hinge": 5,
-      "pull": 11,
+      "hinge": 3,
+      "pull": 1,
       "lunge": 1,
       "core_anti_ext": 1,
       "core_rot": 3,
@@ -16864,8 +16862,8 @@
      "lessHistAfter": {
       "squat": 7,
       "push_h": 5,
-      "hinge": 11,
-      "pull": 7,
+      "hinge": 7,
+      "pull": 3,
       "push_v": 3,
       "lunge": 3,
       "core_anti_ext": 3,
@@ -17176,14 +17174,14 @@
      "lessRunAfter": 0,
      "lessHistAfter": {
       "squat": 14,
-      "push_h": 10,
-      "hinge": 11,
-      "pull": 14,
+      "push_h": 5,
+      "hinge": 7,
+      "pull": 6,
       "push_v": 3,
       "lunge": 3,
       "core_anti_ext": 6,
       "core_rot": 14,
-      "calf": 14
+      "calf": 7
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -17480,15 +17478,15 @@
      "counterAfter": 9,
      "lessRunAfter": 0,
      "lessHistAfter": {
-      "squat": 12,
-      "push_h": 4,
-      "hinge": 6,
-      "pull": 12,
-      "push_v": 6,
-      "lunge": 6,
+      "squat": 14,
+      "push_h": 5,
+      "hinge": 7,
+      "pull": 6,
+      "push_v": 3,
+      "lunge": 3,
       "core_anti_ext": 6,
       "core_rot": 14,
-      "calf": 14
+      "calf": 7
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -17785,15 +17783,15 @@
      "counterAfter": 10,
      "lessRunAfter": 0,
      "lessHistAfter": {
-      "squat": 12,
-      "push_h": 4,
-      "hinge": 6,
-      "pull": 8,
-      "push_v": 12,
-      "lunge": 12,
+      "squat": 14,
+      "push_h": 5,
+      "hinge": 7,
+      "pull": 12,
+      "push_v": 6,
+      "lunge": 6,
       "core_anti_ext": 12,
       "core_rot": 12,
-      "calf": 12
+      "calf": 14
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -37953,7 +37951,7 @@
       "core_anti_ext": 5,
       "core_rot": 5,
       "calf": 7,
-      "pull_bar": 3
+      "pull_bar": 1
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -38269,7 +38267,7 @@
       "core_anti_ext": 5,
       "core_rot": 5,
       "calf": 7,
-      "pull_bar": 3
+      "pull_bar": 1
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -38595,7 +38593,7 @@
       "core_anti_ext": 10,
       "core_rot": 10,
       "calf": 14,
-      "pull_bar": 6
+      "pull_bar": 2
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -38906,7 +38904,7 @@
       "core_anti_ext": 10,
       "core_rot": 4,
       "calf": 12,
-      "pull_bar": 6
+      "pull_bar": 2
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -39208,7 +39206,7 @@
       "core_anti_ext": 4,
       "core_rot": 4,
       "calf": 12,
-      "pull_bar": 6
+      "pull_bar": 2
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -39520,7 +39518,7 @@
       "core_anti_ext": 8,
       "core_rot": 8,
       "calf": 8,
-      "pull_bar": 6
+      "pull_bar": 2
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -39842,7 +39840,7 @@
      "lessHistAfter": {
       "core_anti_ext": 8,
       "core_rot": 8,
-      "pull_bar": 12
+      "pull_bar": 4
      },
      "returnRunAfter": 0,
      "creditPausedAfter": [
@@ -145378,6 +145376,1836 @@
      "push_h": 236,
      "push_v": 265
     }
+   }
+  },
+  {
+   "name": "short_tough",
+   "steps": [
+    {
+     "sessionNumber": 1,
+     "estimatedTotalMin": 32.4,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "squat",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "push_h",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "hinge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "push_v",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "lunge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      }
+     ],
+     "result": "less",
+     "overrides": {},
+     "skipped": [
+      "squat",
+      "hinge",
+      "push_v"
+     ],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      9,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "push_h": {
+       "2": 9
+      },
+      "pull": {
+       "3": 9
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      }
+     },
+     "lastHardAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      12,
+      27,
+      12,
+      27,
+      27,
+      24,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOrdAfter": [
+      0,
+      49,
+      0,
+      83,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weekAgeDaysAfter": 2.3333333333333335,
+     "failStreakAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 1,
+     "lessRunAfter": 1,
+     "lessHistAfter": {
+      "push_h": 1,
+      "pull": 1,
+      "lunge": 1
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    },
+    {
+     "sessionNumber": 2,
+     "estimatedTotalMin": 33,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 8,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        9,
+        9,
+        8
+       ]
+      },
+      {
+       "pattern": "push_v",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "lunge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "core_anti_ext",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "core_rot",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "calf",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      }
+     ],
+     "result": "less",
+     "overrides": {},
+     "skipped": [
+      "push_v",
+      "core_rot",
+      "calf"
+     ],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      9,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "push_h": {
+       "2": 9
+      },
+      "pull": {
+       "3": 9
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      },
+      "core_anti_ext": {
+       "1": 15
+      }
+     },
+     "lastHardAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      12,
+      27,
+      12,
+      26,
+      27,
+      24,
+      45,
+      90,
+      12,
+      0
+     ],
+     "shownOrdAfter": [
+      0,
+      49,
+      0,
+      82,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weekAgeDaysAfter": 4.666666666666667,
+     "failStreakAfter": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 2,
+     "lessRunAfter": 2,
+     "lessHistAfter": {
+      "push_h": 1,
+      "pull": 3,
+      "lunge": 3,
+      "core_anti_ext": 1
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    },
+    {
+     "sessionNumber": 3,
+     "estimatedTotalMin": 32.2,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "squat",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "push_h",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "hinge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 8,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        9,
+        8,
+        8
+       ]
+      },
+      {
+       "pattern": "core_rot",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "calf",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      }
+     ],
+     "result": "plan",
+     "overrides": {},
+     "skipped": [
+      "squat",
+      "hinge",
+      "core_rot"
+     ],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      9,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "push_h": {
+       "2": 9
+      },
+      "pull": {
+       "3": 9
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      },
+      "core_anti_ext": {
+       "1": 15
+      },
+      "calf": {
+       "1": 4
+      }
+     },
+     "lastHardAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      12,
+      27,
+      12,
+      25,
+      27,
+      24,
+      45,
+      90,
+      12,
+      0
+     ],
+     "shownOrdAfter": [
+      0,
+      49,
+      0,
+      81,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weekAgeDaysAfter": 0,
+     "failStreakAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 3,
+     "lessRunAfter": 0,
+     "lessHistAfter": {
+      "push_h": 2,
+      "pull": 6,
+      "lunge": 3,
+      "core_anti_ext": 1
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    },
+    {
+     "sessionNumber": 4,
+     "estimatedTotalMin": 32.6,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "push_h",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        10,
+        9,
+        9
+       ]
+      },
+      {
+       "pattern": "hinge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 8,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        9,
+        9,
+        8
+       ]
+      },
+      {
+       "pattern": "push_v",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "lunge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "core_anti_ext",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      }
+     ],
+     "result": "less",
+     "overrides": {},
+     "skipped": [
+      "hinge",
+      "push_v",
+      "lunge"
+     ],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      9,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "push_h": {
+       "2": 10
+      },
+      "pull": {
+       "3": 9
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      },
+      "core_anti_ext": {
+       "1": 15
+      },
+      "calf": {
+       "1": 4
+      }
+     },
+     "lastHardAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      12,
+      28,
+      12,
+      26,
+      27,
+      24,
+      45,
+      90,
+      12,
+      0
+     ],
+     "shownOrdAfter": [
+      0,
+      50,
+      0,
+      82,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weekAgeDaysAfter": 2.3333333333333335,
+     "failStreakAfter": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 4,
+     "lessRunAfter": 1,
+     "lessHistAfter": {
+      "push_h": 5,
+      "pull": 13,
+      "lunge": 3,
+      "core_anti_ext": 3
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    },
+    {
+     "sessionNumber": 5,
+     "estimatedTotalMin": 32.3,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "squat",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 8,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "lunge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "core_anti_ext",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "core_rot",
+       "variation": 1,
+       "unit": "hold",
+       "load": 15,
+       "perSide": true,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "calf",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        5,
+        4,
+        4
+       ]
+      }
+     ],
+     "result": "plan",
+     "overrides": {},
+     "skipped": [],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      9,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "squat": {
+       "1": 4
+      },
+      "push_h": {
+       "2": 10
+      },
+      "pull": {
+       "3": 8
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      },
+      "core_anti_ext": {
+       "1": 15
+      },
+      "core_rot": {
+       "1": 15
+      },
+      "calf": {
+       "1": 5
+      }
+     },
+     "lastHardAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      12,
+      28,
+      12,
+      24,
+      27,
+      24,
+      45,
+      90,
+      13,
+      0
+     ],
+     "shownOrdAfter": [
+      0,
+      50,
+      0,
+      80,
+      49,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      1,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0
+     ],
+     "weekAgeDaysAfter": 4.666666666666667,
+     "failStreakAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 5,
+     "lessRunAfter": 0,
+     "lessHistAfter": {
+      "push_h": 5,
+      "pull": 10,
+      "lunge": 6,
+      "core_anti_ext": 6
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    },
+    {
+     "sessionNumber": 6,
+     "estimatedTotalMin": 32,
+     "warmupMin": 4,
+     "cooldownMin": 5,
+     "exercises": [
+      {
+       "pattern": "squat",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        5,
+        4,
+        4
+       ]
+      },
+      {
+       "pattern": "push_h",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        10,
+        9,
+        9
+       ]
+      },
+      {
+       "pattern": "hinge",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "pull",
+       "variation": 3,
+       "unit": "reps",
+       "load": 8,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        9,
+        8,
+        8
+       ]
+      },
+      {
+       "pattern": "push_v",
+       "variation": 2,
+       "unit": "reps",
+       "load": 9,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60
+      },
+      {
+       "pattern": "calf",
+       "variation": 1,
+       "unit": "reps",
+       "load": 4,
+       "perSide": false,
+       "sets": 3,
+       "restSetSec": 60,
+       "restExerciseSec": 60,
+       "loads": [
+        5,
+        5,
+        4
+       ]
+      }
+     ],
+     "result": "less",
+     "overrides": {},
+     "skipped": [],
+     "hasBar": false,
+     "gapDays": 2.3333333333333335,
+     "varsAfter": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "setsAfter": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "dosesAfter": [
+      4,
+      8,
+      4,
+      8,
+      9,
+      4,
+      15,
+      15,
+      4,
+      15
+     ],
+     "subAfter": [
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0
+     ],
+     "cutAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownAfter": {
+      "squat": {
+       "1": 5
+      },
+      "push_h": {
+       "2": 10
+      },
+      "hinge": {
+       "1": 4
+      },
+      "pull": {
+       "3": 9
+      },
+      "push_v": {
+       "2": 9
+      },
+      "lunge": {
+       "1": 4
+      },
+      "core_anti_ext": {
+       "1": 15
+      },
+      "core_rot": {
+       "1": 15
+      },
+      "calf": {
+       "1": 5
+      }
+     },
+     "lastHardAfter": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "setsHoldAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownWorkAfter": [
+      13,
+      28,
+      12,
+      25,
+      27,
+      24,
+      45,
+      90,
+      14,
+      0
+     ],
+     "shownOrdAfter": [
+      1,
+      50,
+      0,
+      81,
+      49,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "shownCapAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownOwnAfter": [
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "shownSkipAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rampWindowAfter": 0,
+     "weekGainAfter": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weekAgeDaysAfter": 0,
+     "failStreakAfter": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "counterAfter": 6,
+     "lessRunAfter": 1,
+     "lessHistAfter": {
+      "push_h": 11,
+      "pull": 5,
+      "lunge": 6,
+      "core_anti_ext": 6,
+      "squat": 1,
+      "hinge": 1,
+      "push_v": 1,
+      "calf": 1
+     },
+     "returnRunAfter": 0,
+     "creditPausedAfter": [
+      0,
+      0
+     ]
+    }
+   ],
+   "seed": {
+    "counter": 0,
+    "hasBar": false,
+    "vars": [
+     1,
+     2,
+     1,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sets": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "doses": [
+     4,
+     9,
+     4,
+     9,
+     9,
+     4,
+     15,
+     15,
+     4,
+     15
+    ],
+    "sub": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "shown": {
+     "push_h": {
+      "2": 9
+     },
+     "pull": {
+      "3": 9
+     },
+     "push_v": {
+      "2": 9
+     }
+    },
+    "failStreak": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lastHard": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
    }
   }
  ]

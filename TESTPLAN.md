@@ -1,6 +1,6 @@
 # Dredfit — manual QA checklist
 
-Automated coverage (1 135 tests: 125 core + 926 app units + 84 UI tests; core and app units confirmed green on this wave's run, the full UI suite on the 2.7.0 tree, run locally on 12.12.2026: 84 tests, 0 failures, no retry, and its plan-sheet, short-workout, hold-timer and release-smoke tests again after the last change: 16 tests, 0 failures, no retry; the full run on the 2.6.1 tree, nightly CI 44856457555, took 82 runs = 80 methods + 2 retries of `testCooldownRunsBetweenLastExerciseAndRating`) is described in [README.md](README.md#testing). This document covers what a simulator or a device has to be driven by hand to confirm: system integrations, wall-clock behavior, locale passes, and anything that only misbehaves on a real screen.
+Automated coverage (1 136 tests: 125 core + 927 app units + 84 UI tests; core and app units confirmed green on this wave's run, the full UI suite on the 2.7.0 tree, run locally on 12.12.2026: 84 tests, 0 failures, no retry, and its plan-sheet, short-workout, hold-timer and release-smoke tests again after the last change: 16 tests, 0 failures, no retry; the full run on the 2.6.1 tree, nightly CI 44856457555, took 82 runs = 80 methods + 2 retries of `testCooldownRunsBetweenLastExerciseAndRating`) is described in [README.md](README.md#testing). This document covers what a simulator or a device has to be driven by hand to confirm: system integrations, wall-clock behavior, locale passes, and anything that only misbehaves on a real screen.
 
 **How to use.** Run the *Release smoke* block before every release. Run *Full pass* when the engine, persistence or an integration changed. Device-only rows cannot pass on a simulator and are marked ⌚. Record anything that fails in the [Issue registry](#issue-registry) at the bottom rather than fixing it silently.
 
@@ -497,7 +497,7 @@ Simulate process death by swipe-killing the app from the app switcher (or `termi
 | 29.2 | Tap it | The workout opens on the warm-up as usual; then the header reads **"Short workout · 1 / 3"** with three capsules; the three exercises carry the same variation, sets and dose as their rows on Today |
 | 29.3 | The three chosen | The pull slot (the vertical pull when the pull-up bar is on), the rotation's lead movement, and of the rest the one with the **least progress**; a tie goes to the one the rotation reaches first. Shown in the session's own order |
 | 29.4 | Finish and rate | The rating screen lists the three left out under **Skipped**, and the line "Your rating applies to 3 of 6" (fewer if something was adjusted). The skipped movements stay as they were; the cool-down ran as in the full workout |
-| 29.5 | Progress after it | The three trained moved by the rating; the three left out keep the **same plan**, variation, sets and dose; the workout counter advanced by one. (Inside the engine an unnamed "tough" still enters the recent history of every movement of the session, the skipped ones included, as it always has) |
+| 29.5 | Progress after it | The three trained moved by the rating; the three left out keep the **same plan**, variation, sets and dose; the workout counter advanced by one. An unnamed "tough" enters the recent history of the three done only; the three left out keep theirs exactly as it was (engine 3.11.0, §41.21 — any skipped movement, in a short or a full workout) |
 | 29.6 | History for that day | Six exercises, three marked skipped |
 | 29.7 | Kill the app mid-short (swipe up) and relaunch | "Continue the workout?" says "exercise N of **3**"; Continue resumes the **short** flow, the header still "Short workout · N / 3", not the full six |
 | 29.8 | "Start over" from that card | The full session, warm-up included, header "1 / 6" — starting over is not starting short |
@@ -508,8 +508,9 @@ Simulate process death by swipe-killing the app from the app switcher (or `termi
 | 29.13 | After a short workout, rate | **"Easy, could do more"** is dimmed, with the line "“Easy, could do more” is for a workout done in full." — the plan was not done in full. "On plan" and "Tough" are enabled |
 | 29.14 | In the short workout, below the plan sheet (§60) | One line: **"Not in today's short workout: …"** with the three names, no reproach; none of the three has a row |
 | 29.15 | Skip an exercise (any workout) | The question reads: "It waits for next time — its progress pauses, nothing is lost. Sets already done and any number you entered for it are not counted." No "counts as not trained" anywhere, in any language |
-| 29.16 | "Tough workouts keep landing on …" | A "tough" after a workout that left a movement out is **not** counted against that movement: nobody did it. The workout still counts as its latest appearance, so the question goes away by itself when the movement stays out |
+| 29.16 | "Tough workouts keep landing on …" | A workout that left a movement out is **not** one of its appearances, as in the engine: its "tough" is not counted against the movement, and it does not push the earlier ones out. The question stays while the movement stays out, and goes on the workout the engine stops reading it as failing: after four "tough"s, the second one done "on plan" (`WeakLinkPromptTests.testTheQuestionGoesWithTheEngineNotWithSkippedWorkouts`) |
 | 29.17 | "How it works", "Too much today" | Mentions that when time is short Today also offers a short version of three of six, about 16 minutes at its shortest |
+| 29.18 | A short workout that leaves out the first movement listed on Today | The warm-up's last move prepares the first of the three, not the movement left out: a short workout that opens on the pull ends its warm-up on **Reach and pull back** (`WorkoutSessionTests.testTheWarmUpLeadsIntoTheFirstMovementWalked`) |
 
 ### 30. Cool-down (1.8.0, issue #28)
 
@@ -1139,7 +1140,7 @@ floor cat-cow are gone.
 | # | Check | Expected |
 |---|---|---|
 | 57.1 | Walk a whole warm-up | Nobody goes down to the floor: every transition is 8 s, none is 12 s |
-| 57.2 | Look at the offer screen across several sessions | The names change from session to session; the last one matches the first exercise on Today (a squat session ends on **Half squats**) |
+| 57.2 | Look at the offer screen across several sessions | The names change from session to session; the last one matches the first exercise on Today (a squat session ends on **Half squats**); in a short workout, the first of its three (29.18) |
 | 57.3 | A session that opens on horizontal push or on a row | The warm-up ends on **Arm swings** or **Reach and pull back**, and that move is not also drawn earlier in the same block |
 | 57.4 | Set aside the move on screen, then bring it back from another one's sheet | The block stays six, never shows a set-aside move, and never reopens a move already done — the rebase lands forward, after the last move behind the athlete |
 | 57.5 | Update from a build that had cat-cow, bird dog or Y-T-W set aside | Those ids no longer appear under "Not shown any more", and they do **not** count against the three: three moves of the new pool can still be set aside |
@@ -1226,8 +1227,8 @@ the repository, like `reference/` itself.
 | Command | Must print | Clean means |
 |---|---|---|
 | `python3 scripts/update_reference_manifest.py --check` | `OK:` | the local `reference/` really is the one that produced the fixture. It is not versioned, so it goes stale silently |
-| `node verify2.js` | `провалов: 0` | every block of the verifier — 1 762 739 checks on engine 3.10.0 |
-| `node accept.js` | `ПРИЁМКА ЧИСТА` | not one `ПРОВАЛ` line across the thirty-four wave-acceptance blocks below. It is the wave's own gate: every wave replaces the copy in `reference/` with the one written for it |
+| `node verify2.js` | `провалов: 0` | every block of the verifier — 1 762 739 checks on engine 3.11.0 |
+| `node accept.js` | `ПРИЁМКА ЧИСТА` | not one `ПРОВАЛ` line across the thirty-five wave-acceptance blocks below. It is the wave's own gate: every wave replaces the copy in `reference/` with the one written for it |
 | `node passcheck_v3.js` | `Провалов всего: 0` | П1 and П2 both PASS — the two passability claims of §40, that every variation can be reached and that entering one never lengthens the session |
 | `node audit_static.js` | `НОВЫХ СРАБАТЫВАНИЙ НЕТ` | no new hit of the "fix applied to one branch of two" class |
 
@@ -1325,6 +1326,7 @@ last block instead of printing "no failures" and reading as a pass.
 | Т4 | A state written before 3.8 is released once: the frozen 4×15 shows 5×15, and that showing writes the cap memory; the same state with a memory saying the cap has not risen stays on 4×15 | The pushes frozen today have to get their sets back with the update, and only once (§41.17) |
 | Т5 | A lifted cap returns exactly what the cap took, not the repair's hold for a skipped set: band 4, where the cap never cut, gets nothing back; band 5, where it cut one set, gets one — against a whole release and a full hold as controls | The wave's skeptic found the literal rule ("the slot rose, no set skipped, no fewer own sets") releasing whole holds: two sets back where the cap had taken one (§41.17) |
 | Т6 | §41.18: резерв разминки и заминки 9:00: каждая сессия — её работа плюс девять минут, ровно на минуту короче прежнего (60 сессий) | `ok   [Т6] резерв 9:00 … — 60 сессий, расхождений 0` |
+| Т7 | A skipped movement leaves its "tough" window exactly as it was — a sweep of 252 skips, 231 of them on a non-empty window — and in the short-workout story the vertical push, left out of three unnamed "tough"s, keeps a window of `1` and takes no step down on its first appearance, while the horizontal push takes the double step; the control runs the same six workouts without skips: window `1111`, and the double step goes to the vertical push. Both a 1 and a 0 for a skip fail it | A short workout skips three movements every time, and an unnamed "tough" counted against all six: a movement nobody did collected three of them and, the first time it was done, got the double step meant for a movement that keeps failing (§41.21, engine 3.11.0) |
 
 Two things this table deliberately does not claim. Ф1 and П12 are bounded by
 what the engine already accepted rather than by zero, so they detect a

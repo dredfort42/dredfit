@@ -15,9 +15,10 @@ cells) the full plan's minimum is 23.0 minutes and the short version's
 16.0. In 1.9 the figure was 20.5, on another library. The full plan's own
 floor does not move: a first workout is still about 31 minutes, about 23 cut
 to the floor, as in 2.6.1. This release also adds a plan inside the workout.
-The engine and the golden trace do not change (reference 3.10.0); one pure
-function was exposed (`Engine.rotationWindow`) and the app reads it. No new
-permission, no network.
+The engine moves to reference 3.11.0 for one rule: a "tough" is recorded only
+for the movements that were in the workout. One pure function was exposed
+(`Engine.rotationWindow`) and the app reads it. No new permission, no
+network.
 
 ### The short workout (iOS and Android)
 
@@ -25,7 +26,8 @@ permission, no network.
   rotation's lead movement and, of the rest, the one with the least
   progress. Over any eight short workouts in a row every movement comes
   round at least once (measured). The warm-up and the cool-down are the full
-  ones.
+  ones, and the warm-up's last move prepares the first of the three, not a
+  movement the short workout left out.
 - **The other three wait.** They are recorded as skipped, so their plan does
   not move and nothing is lost.
 - **Nothing is remembered.** The next time Today opens on the full plan. The
@@ -56,21 +58,35 @@ permission, no network.
   button is hidden then: a hold under the sheet would run to its end and be
   recorded as fully held.
 
+### The engine (reference 3.11.0)
+
+- **A "tough" is recorded only for the movements that were in the
+  workout.** A workout rated "tough" without naming a movement used to count
+  against the movements it skipped too, and the short workout skips three
+  every time. A movement left out of three such workouts collected all three,
+  and if the first workout that included it was rated "tough" too, it could
+  take the double step down meant for a movement that keeps failing. A
+  skipped movement's record now stays exactly as it was, whether the short
+  workout left it out or "Skip exercise" did.
+- The golden trace gains a scenario for it (50 scenarios, 419 steps). Of the
+  49 old ones two change, and only in that record: no plan moves.
+
 ### Smaller changes
 
 - **The question before "Skip exercise" no longer says "counts as not
   trained".** It reads: "It waits for next time — its progress pauses,
   nothing is lost. Sets already done and any number you entered for it are
   not counted."
-- **"Tough workouts keep landing on …" no longer holds a "tough" against a
-  movement that workout skipped.** The question is about a movement somebody
-  did, and a short workout lists the three it left out.
+- **"Tough workouts keep landing on …" no longer counts a workout that
+  skipped the movement.** As in the engine, such a workout is not one of the
+  movement's appearances: its "tough" is not held against the movement, and
+  it does not push the movement's earlier "tough"s out either.
 - **"How it works" says** that when time is short Today also offers a short
   version, about 16 minutes at its shortest. Seven languages.
 
 ### What this release does not touch
 
-The engine and the golden trace, the exercises and their ladders, the
+The engine beyond the one rule above, the exercises and their ladders, the
 Health permissions and data types, the App Privacy answers, the network. The
 unfinished-workout snapshot gains one optional field, the list of the three
 movements. Nothing migrates. A build older than 2.7.0 that opens the
@@ -79,7 +95,7 @@ a full workout, counting the exercise number against all six.
 
 ### Housekeeping
 
-- 1 094 → 1 135 automated tests: 121 → 125 core, 893 → 926 app units,
+- 1 094 → 1 136 automated tests: 121 → 125 core, 893 → 927 app units,
   80 → 84 UI. Both floors are pinned: `ShortWorkoutTests` fails if the first
   workout, with every movement on the sets floor, stops being 23 minutes in
   full and 16 in the short version. `scripts/session_floor` sweeps the
@@ -94,20 +110,22 @@ behaviour: the short version of three of the six movements under Start, about
 20 minutes on a fresh install and about 16 at its shortest, the other three
 recorded as skipped and waiting with their plan unchanged, nothing remembered,
 not offered on a rest day or beside "Continue the workout?", continued as a
-short one if the app is closed mid-way, "Easy, could do more" dimmed after it.
+short one if the app is closed mid-way, its warm-up leading into the first of
+the three, "Easy, could do more" dimmed after it.
 It also gets the plan inside the workout (a "Plan" button in the header, or a
 tap on the step bar), which holds still only the rest that would start the
 next hold and a warm-up or cool-down position and cannot be opened during
 a hold, the new wording of the
-question before "Skip exercise", and the repeated-"tough" question that no
-longer counts a movement the workout skipped. The full plan's floor stays
-about 23 minutes. The engine's Kotlin port stays on reference 3.10.0, held to
-the same golden trace. No new permission, no network permission. The Play
+question before "Skip exercise", and the repeated-"tough" question that, like
+the engine, does not count a workout that skipped the movement. The full plan's floor stays
+about 23 minutes. The engine's Kotlin port moves to reference 3.11.0 with
+the iPhone — a "tough" is recorded only for the movements that were in the
+workout — held to the same golden trace. No new permission, no network permission. The Play
 version code moves from 4 to 5.
 
 ### Housekeeping
 
-- 132 → 136 core and 1 027 → 1 060 app unit tests, and 101 on an
+- 132 → 136 core and 1 027 → 1 061 app unit tests, and 101 on an
   emulator.
 - The unfinished-workout snapshot carries the same optional field under the
   same key as on iOS, and the cross-platform fixtures now hold a short

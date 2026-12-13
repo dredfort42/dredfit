@@ -65,8 +65,8 @@ fun Engine.applyFeedback(
 
     val named = namedMovements(session = session, overrides = cleanOverrides)
     val unnamedLess = result == FeedbackResult.less && named.isEmpty()
-    val chronic = rollChronicWindow(next, session = session, unnamedLess = unnamedLess,
-                                    splitPullSlot = clean.hasBar)
+    val chronic = rollChronicWindow(next, session = session, skipped = skipped,
+                                    unnamedLess = unnamedLess, splitPullSlot = clean.hasBar)
     val targeted = lessTargets(LessAim(
         entryPos = entryPos, session = session, result = result, named = named,
         overrides = cleanOverrides, skipped = skipped, chronic = chronic,
@@ -295,11 +295,14 @@ private fun namedMovements(session: Session, overrides: Map<Pattern, Double>): S
     return named
 }
 
-/** The window of appearances (#137). Returns the patterns the chronic signal
- *  fires for, IN SESSION ORDER. */
-private fun rollChronicWindow(next: EngineState, session: Session, unnamedLess: Boolean,
-                              splitPullSlot: Boolean): List<Pattern> {
+/** The window of appearances (#137). A skipped exercise is not an appearance and
+ *  does not shift at all: a 1 would charge a "less" to a movement that was
+ *  not done — a short workout skips three at a time — and a 0 would push its own
+ *  history out. Returns the patterns the chronic signal fires for, IN SESSION ORDER. */
+private fun rollChronicWindow(next: EngineState, session: Session, skipped: Set<Pattern>,
+                              unnamedLess: Boolean, splitPullSlot: Boolean): List<Pattern> {
     for (ex in session.exercises) {
+        if (ex.pattern in skipped) continue
         val shifted = (((next.lessHist[ex.pattern] ?: 0) shl 1) or (if (unnamedLess) 1 else 0)) and
             EngineState.chronicMaskMax
         if (shifted > 0) next.lessHist[ex.pattern] = shifted else next.lessHist.remove(ex.pattern)
