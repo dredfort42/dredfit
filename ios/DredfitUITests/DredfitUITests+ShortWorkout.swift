@@ -123,4 +123,78 @@ extension DredfitUITests {
                        "the plan opened over a running hold")
         XCTAssertTrue(app.buttons[AX.holdStop].exists, "and the hold runs on")
     }
+
+    // MARK: - The largest text size
+
+    /// At the accessibility text sizes the work screen came out taller than
+    /// the phone and was centred on it, so the header — Exit and Plan — went
+    /// up under the status bar and then past the top edge, out of reach, and
+    /// Done went down past the bottom. At the largest size the rest screen
+    /// outgrows the phone as well.
+    ///
+    /// Frames, not `isHittable` or `.tap()`: inside the workout's cover those
+    /// fail on the CI simulator (`WorkoutDriver.coordinateTap`).
+    func testAtTheLargestTextSizeTheWorkScreenKeepsItsHeaderAndItsButton() {
+        seed("-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        app.launch()
+        startWorkout(short: true)
+        let done = app.buttons[AX.exerciseDone]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "the work screen did not open")
+        let exit = app.buttons[AX.workoutExit], plan = app.buttons[AX.workoutPlan]
+        // A null frame has an infinite origin, and "at or below 0" would pass on it.
+        XCTAssertTrue(driver.settled(exit) && driver.settled(plan), "the header must have finished laying out")
+        let headerTop = exit.frame.minY
+        XCTAssertGreaterThanOrEqual(min(headerTop, plan.frame.minY), 0, "Exit and Plan must stay on the screen")
+
+        scrollUp(toReach: done)
+        XCTAssertLessThanOrEqual(done.frame.maxY, app.frame.maxY, "Done must be within reach by scrolling")
+        XCTAssertEqual(exit.frame.minY, headerTop, accuracy: 1, "the header does not scroll with the screen")
+        coordinateTap(done)
+        XCTAssertTrue(app.buttons[AX.skipRest].waitForExistence(timeout: 5), "Done must log the set")
+        XCTAssertEqual(exit.frame.minY, headerTop, accuracy: 1,
+                       "the rest screen keeps the header where the work screen has it")
+    }
+
+    /// A screen that moves on in place kept the scroll the last one was left
+    /// at, and the controls that move it on are at the bottom: a skip opened
+    /// the next set or exercise with its name above the header, and a hold
+    /// started from the bottom of its intro ran with its name up there — on a
+    /// smaller phone its count too — while the person was on the floor.
+    func testAtTheLargestTextSizeAScreenThatMovesOnOpensAtItsTop() {
+        app.seedLaunchArguments("--uitest-session2", "--uitest-hold-long", "-UIPreferredContentSizeCategoryName",
+                                "UICTContentSizeCategoryAccessibilityXXXL")
+        app.launch()
+        startWorkout()
+        let header = app.staticTexts[AX.timeLeft], name = app.staticTexts[AX.exerciseName]
+        let start = app.buttons[AX.holdStartExercise]
+        XCTAssertTrue(app.buttons[AX.exerciseSkip].waitForExistence(timeout: 10), "the work screen did not open")
+        // The premise each time: the control is reached by scrolling the name away.
+        func reachFromTheBottom(_ control: XCUIElement) {
+            scrollUp(toReach: control)
+            XCTAssertLessThan(name.frame.minY, header.frame.maxY, "the premise: the control is past the name")
+        }
+
+        reachFromTheBottom(app.buttons[AX.exerciseSkipSet])
+        XCTAssertTrue(driver.skip(control: AX.exerciseSkipSet), "the set skip never asked its question")
+        let secondSet = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "set 2 of")).firstMatch
+        XCTAssertTrue(secondSet.exists, "the premise: a set skip stays on the exercise")
+        XCTAssertGreaterThanOrEqual(name.frame.minY, header.frame.maxY, "the next set must open with the name in view")
+        for _ in 0..<6 where !start.exists {
+            reachFromTheBottom(app.buttons[AX.exerciseSkip])
+            XCTAssertTrue(driver.skip(control: AX.exerciseSkip), "the exercise skip never asked its question")
+            XCTAssertGreaterThanOrEqual(name.frame.minY, header.frame.maxY,
+                                        "the next exercise must open with its name under the header")
+        }
+        XCTAssertTrue(start.exists, "the walk never reached a hold")
+        reachFromTheBottom(start)
+        coordinateTap(start)
+        XCTAssertTrue(app.buttons[AX.holdStop].waitForExistence(timeout: 12), "the count-in never handed over")
+        XCTAssertGreaterThanOrEqual(name.frame.minY, header.frame.maxY,
+                                    "the hold must run with its name and its count under the header")
+    }
+
+    /// Swipes until the element's bottom is on the screen, at most three times.
+    private func scrollUp(toReach element: XCUIElement) {
+        for _ in 0..<3 where element.frame.maxY > app.frame.maxY { app.swipeUp() }
+    }
 }

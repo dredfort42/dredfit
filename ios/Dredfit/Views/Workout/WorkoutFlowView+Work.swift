@@ -44,6 +44,7 @@ extension WorkoutFlowView {
                 // elements of the flow would be the two outside the palette.
                 .foregroundStyle(Theme.ink)
                 .accessibilityLabel(Text(verbatim: flow.current.name))
+                .accessibilityIdentifier("exercise-name")
 
             // On the probe set this opens the technique of the NEW movement:
             // nobody should be asked to try something they cannot read up on

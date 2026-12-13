@@ -151,6 +151,66 @@ struct FlowHeader: View {
     }
 }
 
+/// A timed screen laid out in the room under the header, and scrolled once it
+/// outgrows it. At the accessibility sizes the work and rest screens come out
+/// taller than the phone, and a stack taller than its room is centred on it:
+/// the header went up under the status bar and past the top edge, Exit out of
+/// reach, and the screen's own button down past the bottom.
+///
+/// The blocks' scroll (`BlockLayout`), without their footer: given at least
+/// the whole room, the screen's spacers spread it exactly as they did without
+/// a scroll, and `basedOnSize` leaves a screen that fits nothing to scroll.
+/// Not `ViewThatFits`: SwiftUI measured its candidates on its render thread,
+/// where the set dots' `ForEach` failed the main-actor check and took the app
+/// down while a hold ran.
+///
+/// The scroll spans the margins and gives them back inside: a scroll clips
+/// to its bounds, and the rest ring, 330 pt and its stroke on a 327 pt column
+/// of a 375 pt phone, was cut flat on both sides where it used to reach into
+/// the margin.
+///
+/// Switched off while the screen fits: a live scroll holds a touch back
+/// before it lets a button see it, and the adjuster's press-and-hold, which
+/// starts counting from the touch, made three or four steps in a one-second
+/// press instead of five. Until the first measurement it stays on, so a tall
+/// screen is never left without one.
+///
+/// Back at its top when `scrollsUpOn` changes and when `scrollsUpWhen` turns
+/// true. A screen that moves on in place kept the scroll the last one was left
+/// at, and the controls that move it on are at the bottom: a skip opened the
+/// next exercise with its name above the header, and a hold started from the
+/// bottom of its intro ran with its name up there — on a small phone its count
+/// too — while the person was on the floor, holding it. Not when a hold stops:
+/// whoever scrolled down to Stop is left there, by what follows it.
+struct ScrollsWhenTall<Content: View>: View {
+    let margin: CGFloat
+    var scrollsUpOn: [Int] = []
+    var scrollsUpWhen = false
+    @ViewBuilder var content: Content
+
+    @State private var contentHeight: CGFloat = .infinity
+    private static var top: String { "top" }
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollViewReader { scroll in
+                ScrollView {
+                    content
+                        .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                        .padding(.horizontal, margin)
+                        .id(Self.top)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollDisabled(contentHeight <= geometry.size.height + 0.5)
+                .onChange(of: scrollsUpOn) { scroll.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: scrollsUpWhen) { _, now in if now { scroll.scrollTo(Self.top, anchor: .top) } }
+            }
+        }
+        .padding(.horizontal, -margin)
+    }
+}
+
 /// The big rolling number with the word under it: the unit while a position
 /// is simply running itself down, or the STATE when the screen is doing
 /// something else with the same 112 pt digit.

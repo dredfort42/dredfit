@@ -43,6 +43,9 @@ struct WorkoutFlowView: View {
     /// stands over, so it follows the same setting.
     @ScaledMetric(relativeTo: .caption) var setDotSize: CGFloat = 10
 
+    /// The column's side margin. The scrolled screens take it back (`ScrollsWhenTall`).
+    private static let sideMargin: CGFloat = 24
+
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     /// `settleImmediately` opens straight on the rating — see `WorkoutSession`.
@@ -83,11 +86,12 @@ struct WorkoutFlowView: View {
             case .warmup:
                 warmupView
             case .work:
-                workView
+                ScrollsWhenTall(margin: Self.sideMargin, scrollsUpOn: [flow.exIndex, flow.setIndex],
+                                scrollsUpWhen: flow.holdUnderWay) { workView }
             case .exerciseSummary:
                 exerciseSummaryView
             case .rest:
-                restView
+                ScrollsWhenTall(margin: Self.sideMargin) { restView }
             case .cooldownIntro:
                 cooldownIntroView
             case .cooldown:
@@ -122,7 +126,7 @@ struct WorkoutFlowView: View {
             }
         }
         .settleWindow(after: screen)
-        .padding(.horizontal, 24)
+        .padding(.horizontal, Self.sideMargin)
         .background(Theme.bg.ignoresSafeArea())
         .saveFailureBanner(store)
         .onReceive(timer) { _ in
