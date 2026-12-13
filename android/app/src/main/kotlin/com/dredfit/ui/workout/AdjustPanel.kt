@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +43,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dredfit.core.LoadUnit
 import com.dredfit.ui.theme.MinTarget
 import com.dredfit.ui.theme.Theme
@@ -97,11 +99,18 @@ fun AdjustPanel(value: Int, unit: LoadUnit, range: IntRange?, onChange: (Int) ->
     ) {
         Stepper(minus = true, value, unit, bounds, onChange)
         // ONE line whatever the unit's word is: between two 44 dp targets and
-        // OK, "10 сек" at 26 heavy would otherwise break into two lines.
+        // OK, "10 сек" at 26 heavy would otherwise break into two lines. The
+        // number is the one flexible thing in the row — weighted, it is
+        // measured after OK and shrinks into what is left — so on a narrow
+        // phone at the largest text size it is the number that gives, not the
+        // word on the button: OK came out as "O" there. Further than iOS lets
+        // it: its floor, (26 × 0.6) sp, still cut a hold's "90 сек" to
+        // "90 се" on a 360 dp phone.
         Text(if (unit == LoadUnit.hold) tr("%lld s", value) else "$value",
              style = dredfitFont(26f, Weight.heavy, monospacedDigit = true), color = c.ink,
              maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-             modifier = Modifier.widthIn(min = 76.dp))
+             autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 26.sp),
+             modifier = Modifier.weight(1f, fill = false).widthIn(min = 76.dp).testTag("adjust-value"))
         Stepper(minus = false, value, unit, bounds, onChange)
         // Named, like the steppers: "OK" is also what a system alert calls its
         // button, so a query for the label can resolve to something else.

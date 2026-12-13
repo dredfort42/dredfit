@@ -39,6 +39,8 @@ object AX {
     /** The other end of the header, on every screen that carries one. */
     const val workoutPlan = "workout-plan"
     const val exerciseDone = "exercise-done"
+    /** The top of the work screen, which a screen that moves on opens at. */
+    const val exerciseName = "exercise-name"
     const val holdStartExercise = "hold-start-exercise"
     const val holdStart = "hold-start"
     const val holdStop = "hold-stop"
@@ -67,6 +69,7 @@ object AX {
     const val timeLeft = "time-left"
     const val adjustMinus = "minus"
     const val adjustPlus = "plus"
+    const val adjustValue = "adjust-value"
     const val adjustConfirm = "adjust-confirm"
 
     // The plan, opened from inside the workout
@@ -78,6 +81,7 @@ object AX {
     // Rest
     const val skipRest = "skip-rest"
     const val extendRest = "extend-rest"
+    const val restRing = "rest-ring"
 
     // Blocks
     const val warmupStart = "warmup-start"

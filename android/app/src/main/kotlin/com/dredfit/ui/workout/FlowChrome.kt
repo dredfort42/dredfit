@@ -13,21 +13,27 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -132,6 +138,37 @@ private fun EndButton(title: String, balancing: String, alignment: Alignment, ta
         Text(title, style = dredfitFont(14f), color = Theme.colors.ink2, maxLines = 1)
         Text(balancing, style = dredfitFont(14f), maxLines = 1,
              modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+    }
+}
+
+/**
+ * A timed screen laid out in the room under the header, and scrolled once it
+ * outgrows it. At the largest text size on a 360 dp phone the work screen came
+ * out taller than that room, and a column with no room left hands its last
+ * children what remains: the skips under Done were squeezed below their 44 dp
+ * and drawn under the navigation bar, out of reach.
+ *
+ * The blocks' scroll (`BlockLayout`), without their footer: given at least the
+ * whole room, the screen's spacers share it exactly as they did without one.
+ *
+ * Off while the screen fits, as on iOS: a live scroll takes a finger that
+ * drifts past the touch slop away from the buttons under it — a press on plus
+ * stopped repeating, and Done did not take. On until the first measurement
+ * (`maxValue` starts at Int.MAX_VALUE), so a tall screen is never left without.
+ *
+ * Back at its top when `scrollsUpOn` changes and when `scrollsUpWhen` turns
+ * true: a screen that moves on in place keeps its scroll, and the controls
+ * that move it on are at the bottom (FlowChrome.swift says what that hid).
+ */
+@Composable
+fun ScrollsWhenTall(scrollsUpOn: Any? = null, scrollsUpWhen: Boolean = false,
+                    content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    LaunchedEffect(scrollsUpOn) { scroll.scrollTo(0) }
+    LaunchedEffect(scrollsUpWhen) { if (scrollsUpWhen) scroll.scrollTo(0) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().verticalScroll(scroll, enabled = scroll.maxValue > 0).heightIn(min = maxHeight),
+               horizontalAlignment = Alignment.CenterHorizontally, content = content)
     }
 }
 
