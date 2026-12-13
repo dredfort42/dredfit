@@ -83,6 +83,13 @@ network.
   it does not push the movement's earlier "tough"s out either.
 - **"How it works" says** that when time is short Today also offers a short
   version, about 16 minutes at its shortest. Seven languages.
+- **At the accessibility text sizes the work and rest screens keep the
+  workout's header on the screen.** The work screen came out taller than
+  the phone and was centred on it, so the header went up under the status
+  bar and, at the largest sizes, past the top edge, with Exit out of reach;
+  in German Done went off the bottom as well. 2.6.1 does the same (I-15,
+  open since August). The work and rest screens now scroll under the header
+  when they do not fit, and are laid out as before when they do.
 
 ### What this release does not touch
 
@@ -95,8 +102,8 @@ a full workout, counting the exercise number against all six.
 
 ### Housekeeping
 
-- 1 094 → 1 136 automated tests: 121 → 125 core, 893 → 927 app units,
-  80 → 84 UI. Both floors are pinned: `ShortWorkoutTests` fails if the first
+- 1 094 → 1 138 automated tests: 121 → 125 core, 893 → 927 app units,
+  80 → 86 UI. Both floors are pinned: `ShortWorkoutTests` fails if the first
   workout, with every movement on the sets floor, stops being 23 minutes in
   full and 16 in the short version. `scripts/session_floor` sweeps the
   whole library for the same two numbers.

@@ -89,6 +89,8 @@ enum AX {
     /// The kicker. Named because `.textCase(.uppercase)` folds the string the
     /// tree carries — a query for "Held" as written matches nothing.
     static let summaryHeld = "summary-held"
+    /// The top of the work screen, which a screen that moves on opens at.
+    static let exerciseName = "exercise-name"
     static let exerciseAdjust = "exercise-adjust"
     static let exerciseSkip = "exercise-skip"
     static let exerciseSkipSet = "exercise-skip-set"
