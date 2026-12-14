@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -52,7 +51,7 @@ fun ExerciseSummaryView(observed: Observed<WorkoutSession>) {
         // Centred while it fits, scrollable once it does not: five cards, a
         // large text size and a small phone are all real at once.
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+            Column(Modifier.fillMaxWidth().verticalScrollWhenTall(rememberScrollState()).heightIn(min = maxHeight),
                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 // Named: the uppercase fold makes the word unfindable by its spelling.
                 Text(tr("Held").uppercase(), style = dredfitFont(11f, Weight.heavy, tracking = 0.6f), color = c.accentText,

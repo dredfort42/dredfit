@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -102,7 +101,7 @@ fun FeedbackView(session: Session, facts: Map<Pattern, List<Int>>, overrides: Ma
     // groups spaced apart — the headline, the cards, the rows — at least 20
     // apart, as SwiftUI's two `Spacer(minLength: 20)`.
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+        Column(Modifier.fillMaxWidth().verticalScrollWhenTall(rememberScrollState()).heightIn(min = maxHeight),
                verticalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Kicker(tr("Workout %lld", session.sessionNumber))
