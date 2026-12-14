@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -134,12 +133,13 @@ private fun SplitStageLine(stage: GuidedStage, halves: WarmupHalves) {
 }
 
 /** Content centred in whatever room is left, escapes pinned under it; it
- *  scrolls rather than clips at the largest text sizes. */
+ *  scrolls rather than clips at the largest text sizes — only once it
+ *  outgrows that room. */
 @Composable
 private fun BlockLayout(content: @Composable ColumnScope.() -> Unit, footer: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+            Column(Modifier.fillMaxWidth().verticalScrollWhenTall(rememberScrollState()).heightIn(min = maxHeight),
                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 content()
             }

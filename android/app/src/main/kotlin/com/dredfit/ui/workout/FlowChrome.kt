@@ -8,6 +8,7 @@
 
 package com.dredfit.ui.workout
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -150,11 +151,7 @@ private fun EndButton(title: String, balancing: String, alignment: Alignment, ta
  *
  * The blocks' scroll (`BlockLayout`), without their footer: given at least the
  * whole room, the screen's spacers share it exactly as they did without one.
- *
- * Off while the screen fits, as on iOS: a live scroll takes a finger that
- * drifts past the touch slop away from the buttons under it — a press on plus
- * stopped repeating, and Done did not take. On until the first measurement
- * (`maxValue` starts at Int.MAX_VALUE), so a tall screen is never left without.
+ * Off while the screen fits, as on iOS (`verticalScrollWhenTall`).
  *
  * Back at its top when `scrollsUpOn` changes and when `scrollsUpWhen` turns
  * true: a screen that moves on in place keeps its scroll, and the controls
@@ -167,10 +164,20 @@ fun ScrollsWhenTall(scrollsUpOn: Any? = null, scrollsUpWhen: Boolean = false,
     LaunchedEffect(scrollsUpOn) { scroll.scrollTo(0) }
     LaunchedEffect(scrollsUpWhen) { if (scrollsUpWhen) scroll.scrollTo(0) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().verticalScroll(scroll, enabled = scroll.maxValue > 0).heightIn(min = maxHeight),
+        Column(Modifier.fillMaxWidth().verticalScrollWhenTall(scroll).heightIn(min = maxHeight),
                horizontalAlignment = Alignment.CenterHorizontally, content = content)
     }
 }
+
+/**
+ * A vertical scroll that is live only while its content outgrows the room. A
+ * live one takes a finger that drifts past the touch slop away from the
+ * buttons under it, with nothing to scroll: a press on plus stopped
+ * repeating, and Done, a block's Start and its Pause did not take. Live until
+ * the first measurement (`maxValue` starts at Int.MAX_VALUE), so a tall
+ * screen is never left without.
+ */
+fun Modifier.verticalScrollWhenTall(state: ScrollState): Modifier = verticalScroll(state, enabled = state.maxValue > 0)
 
 /** A dot that follows the reader's text size, as `@ScaledMetric(relativeTo:
  *  .caption)` does: 10 dp at the default size. */

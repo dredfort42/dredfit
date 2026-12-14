@@ -64,7 +64,8 @@ fun BlockPauseButton(paused: Boolean, onClick: () -> Unit) {
 /** The per-position escape both guided blocks carry. */
 @Composable
 fun PositionSkipButton(onClick: () -> Unit) {
-    Box(Modifier.heightIn(min = MinTarget).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 8.dp),
+    Box(Modifier.heightIn(min = MinTarget).clickable(role = Role.Button, onClick = onClick).testTag("skip-position")
+            .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center) {
         Text(tr("Skip this position"), style = dredfitFont(14f, Weight.medium), color = Theme.colors.ink2)
     }

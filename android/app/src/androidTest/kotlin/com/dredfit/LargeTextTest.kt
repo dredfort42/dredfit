@@ -8,7 +8,8 @@
 //  The font and the screen width are the PHONE's (font_scale, wm density),
 //  set for the one test and put back after it: a 360 dp phone at the largest
 //  font is where the work screen outgrows its room, and a 308 dp one is
-//  where, in German, a running hold does.
+//  where, in German, a running hold and the warm-up do. Where a screen
+//  fits, its scroll is off — the drift tests at the default size.
 //
 
 package com.dredfit
@@ -116,21 +117,44 @@ class LargeTextTest : DredfitUITest() {
 
     private fun nameUnderTheHeader(): Boolean = frame(AX.exerciseName).top >= frame(AX.timeLeft).bottom - 1
 
+    /** Whole in view where it is now: not cut off by the scroll it is in. */
+    private fun inView(tag: String): Boolean = node(tag).boundsInWindow.height >= frame(tag).height - 1
+
     /**
-     * Scrolled to, the control lies whole between the header and the
-     * navigation bar, at its full 44 dp target at least: a column with no
-     * room left hands its last children what remains, down to nothing, and a
-     * control squeezed that way still lies "between" the two.
+     * Scrolled to, the control lies whole between the header's time line
+     * (`under`; the warm-up's header has none) and the navigation bar, at its
+     * full 44 dp target at least: a column with no room left hands its last
+     * children what remains, down to nothing, and a control squeezed that way
+     * still lies "between" the two.
      */
-    private fun assertWithinReach(tag: String) {
+    private fun assertWithinReach(tag: String, under: String? = AX.timeLeft) {
         scrollTo(tag)
         val control = frame(tag)
         val target = with(compose.density) { MinTarget.toPx() }
         assertTrue("$tag must keep its target, not be squeezed: ${control.height} < $target",
                    control.height >= target - 1)
-        assertTrue("$tag must not be laid out under the header: $control", control.top >= frame(AX.timeLeft).bottom - 1)
+        assertTrue("$tag must be whole in view, not cut off by its scroll: $control shows ${node(tag).boundsInWindow}",
+                   inView(tag))
+        if (under != null) {
+            assertTrue("$tag must not be laid out under the header: $control", control.top >= frame(under).bottom - 1)
+        }
         assertTrue("$tag must be reachable above the navigation bar: ${control.bottom} > ${safeBottom()}",
                    control.bottom <= safeBottom() + 1)
+    }
+
+    /** A tap whose finger drifts 15 dp, past the touch slop, before it lifts.
+     *  Retried, as every driver tap is: one inside a fresh screen's settle
+     *  window does nothing. */
+    private fun driftTapUntil(tag: String, took: () -> Boolean) {
+        assertFalse("the premise: what $tag does has not happened before its tap", took())
+        repeat(8) {
+            if (!took() && exists(tag)) {
+                compose.onAllNodesWithTag(tag)[0].performTouchInput {
+                    down(center); moveBy(Offset(0f, 15.dp.toPx())); up()
+                }
+                runCatching { compose.waitUntil(1_500) { took() } }
+            }
+        }
     }
 
     /** Whether a text is laid out as wide as it reads on one line. Not the
@@ -278,15 +302,55 @@ class LargeTextTest : DredfitUITest() {
         assertTrue("a press on plus that drifts must still count up", enabled(AX.adjustMinus))
         driver.tapUntilGone(AX.adjustConfirm)
 
-        // Retried, as every driver tap is: one inside the screen's settle window does nothing.
-        repeat(8) {
-            if (exists(AX.exerciseDone)) {
-                compose.onAllNodesWithTag(AX.exerciseDone)[0].performTouchInput {
-                    down(center); moveBy(Offset(0f, 15.dp.toPx())); up()
-                }
-                runCatching { compose.waitUntil(1_500) { !exists(AX.exerciseDone) } }
-            }
-        }
+        driftTapUntil(AX.exerciseDone) { !exists(AX.exerciseDone) }
         assertTrue("Done must take a tap whose finger drifted", exists(AX.skipRest))
+    }
+
+    /**
+     * The warm-up's screens scroll at the largest font as well: on a 308 dp
+     * phone in German its offer and the position's own skip are past the
+     * fold. The cool-down's screens are the same two layouts.
+     */
+    @Test
+    fun atTheLargestFontTheWarmUpsControlsAreWithinReach() = atTheLargestFont(density = 560) { inLanguage("de") {
+        launch(Seed.Session2, fast = false, keepLanguage = true)
+        val driver = WorkoutDriver(this)
+        driver.tapUntilGone(AX.startWorkout)
+        await(AX.warmupStart)
+        assertFalse("the premise: the offer outgrows the phone", inView(AX.warmupStart))
+        for (tag in listOf(AX.warmupStart, AX.warmupIntroSkip)) assertWithinReach(tag, under = null)
+
+        driver.tapUntilGone(AX.warmupStart)
+        // The checks need a transition, paused: the running screen has no slot
+        // for "I'm ready" and fits. Not the first one — Start opens it on a
+        // 4 s count-in, which a pause tap retried past the settle window can
+        // miss — but the next, a full 8 s, reached by the running position's skip.
+        compose.waitUntil(10_000) { !exists(AX.getReadyCountdown) }
+        driver.tapUntilGone(AX.skipPosition) { exists(AX.getReadyCountdown) }
+        driver.tapUntilGone(AX.blockPause)
+        assertTrue("the premise: paused on Get ready", exists(AX.getReadyCountdown))
+        assertFalse("the premise: the position's own skip is past the fold", inView(AX.skipPosition))
+        for (tag in listOf(AX.technique, AX.blockResume, AX.skipPosition, AX.skipWarmup)) {
+            assertWithinReach(tag, under = null)
+        }
+    } }
+
+    /**
+     * Where the warm-up's screens fit, a finger that drifts past the touch
+     * slop still taps through them: a live scroll took it from Start and from
+     * Pause. The cool-down's screens are the same two layouts.
+     */
+    @Test
+    fun whereTheWarmUpFitsAFingerThatDriftsStillTaps() {
+        launch(Seed.Session2, fast = false)
+        WorkoutDriver(this).tapUntilGone(AX.startWorkout)
+        await(AX.warmupStart)
+        assertTrue("the premise: the offer fits", inView(AX.warmupIntroSkip))
+        driftTapUntil(AX.warmupStart) { exists(AX.blockPause) }
+        assertTrue("Start must take a tap whose finger drifted", exists(AX.blockPause))
+
+        assertTrue("the premise: the position fits", inView(AX.skipPosition))
+        driftTapUntil(AX.blockPause) { exists(AX.blockResume) }
+        assertTrue("Pause must take a tap whose finger drifted", exists(AX.blockResume))
     }
 }
