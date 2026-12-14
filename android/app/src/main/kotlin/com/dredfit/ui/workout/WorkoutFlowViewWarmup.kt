@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,13 +74,14 @@ fun WarmupIntroView(observed: Observed<WorkoutSession>) {
 }
 
 /** The offer screen both blocks share: centred while it fits, scrolling at
- *  the largest text sizes so the decline never leaves the bottom. */
+ *  the largest text sizes so the decline never leaves the bottom — only once
+ *  it outgrows its room. */
 @Composable
 fun BlockOffer(title: String, lines: @Composable ColumnScope.() -> Unit, start: String, startTag: String,
                onStart: () -> Unit, decline: String, declineTag: String, onDecline: () -> Unit) {
     val c = Theme.colors
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+        Column(Modifier.fillMaxWidth().verticalScrollWhenTall(rememberScrollState()).heightIn(min = maxHeight)
                    .padding(horizontal = 20.dp),
                verticalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.padding(top = 40.dp)) {

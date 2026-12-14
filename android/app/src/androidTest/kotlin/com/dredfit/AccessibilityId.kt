@@ -131,6 +131,8 @@ object AX {
     fun tab(name: String) = "tab-$name"
     const val onboardingCare = "onboarding-care"
     const val todayRecord = "today-record"
+    /** The position's own skip, the lowest control a block's screen scrolls to. */
+    const val skipPosition = "skip-position"
     const val historyEarlier = "history-earlier"
     const val historyLater = "history-later"
     const val showAll = "show-all"
