@@ -51,6 +51,7 @@ object AX {
     // Exercise summary
     fun summarySet(number: Int) = "summary-set-$number"
     const val summaryCounted = "summary-counted"
+    const val summaryPanelLine = "summary-panel-line"
     const val summaryNextPlan = "summary-next-plan"
     const val raisePlus = "raise-plus"
     const val raiseMinus = "raise-minus"
