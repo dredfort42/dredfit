@@ -42,8 +42,9 @@ network.
 
 ### The plan inside the workout
 
-- **A "Plan" button in the header, or a tap on the step bar**, on the
-  warm-up, work, rest and cool-down screens. It opens a read-only sheet:
+- **A "Plan" button in the header** of every screen from the warm-up to the
+  cool-down, or a tap on the step bar under it (the warm-up has no bar, so
+  the button alone opens it there). It opens a read-only sheet:
   every exercise in order with its variation and plan, marked done, now,
   ahead or skipped, and the minutes to the end. In a short workout it shows
   three rows and one line naming what is not in it.
@@ -120,9 +121,10 @@ not offered on a rest day or beside "Continue the workout?", continued as a
 short one if the app is closed mid-way, its warm-up leading into the first of
 the three, "Easy, could do more" dimmed after it.
 It also gets the plan inside the workout (a "Plan" button in the header, or a
-tap on the step bar), which holds still only the rest that would start the
-next hold and a warm-up or cool-down position and cannot be opened during
-a hold, the new wording of the
+tap on the step bar under it, on the same screens as on iOS), which holds
+still only the rest that would start the next hold and a warm-up or cool-down
+position and cannot be opened during a hold, the line about the short version
+in "How it works", the new wording of the
 question before "Skip exercise", and the repeated-"tough" question that, like
 the engine, does not count a workout that skipped the movement. The full plan's floor stays
 about 23 minutes. The engine's Kotlin port moves to reference 3.11.0 with
@@ -130,9 +132,25 @@ the iPhone — a "tough" is recorded only for the movements that were in the
 workout — held to the same golden trace. No new permission, no network permission. The Play
 version code moves from 4 to 5.
 
+### The largest font and sloppy taps (Android only)
+
+- **The work and rest screens stay usable at the largest font.** On a 360 dp
+  phone the work screen outgrew its room: the skips under Done were squeezed
+  and drawn under the navigation bar, OK in the number panel read "O", and
+  the rest ring was an oval. Both screens now scroll under the header when
+  they do not fit, as on iOS, and open at their top when they move on.
+- **OK and the number beside it both stay readable.** The number used to keep
+  its full size and squeeze OK out. Now it shrinks to make room, but never
+  below 60 % of its size; where that is not enough, as for the Russian
+  "90 сек" on a 360 dp phone, OK moves under the row.
+- **A tap that drifts a little still counts.** The warm-up and cool-down
+  screens, a hold's summary and the rating kept their scroll live even when
+  everything fit, so a slightly sloppy tap on Start, Pause or a rating card
+  did nothing. They now scroll only when there is something to scroll to.
+
 ### Housekeeping
 
-- 132 → 136 core and 1 027 → 1 061 app unit tests, and 101 on an
+- 132 → 136 core and 1 027 → 1 061 app unit tests, and 113 on an
   emulator.
 - The unfinished-workout snapshot carries the same optional field under the
   same key as on iOS, and the cross-platform fixtures now hold a short

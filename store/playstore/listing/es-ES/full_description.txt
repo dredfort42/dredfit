@@ -22,7 +22,7 @@ Qué incluye
 • Cada movimiento tiene su propia escalera, más gráfico por sesiones y calendario.
 
 Tú decides cuánto dura
-• «Hoy» muestra un rango antes de empezar: el entrenamiento completo y el más corto posible. Dentro puedes quitar una serie o el resto de un ejercicio; los minutos bajan según avanzas. Además, «Hoy» ofrece una versión corta: tres de seis movimientos, unos 16 minutos como mínimo.
+• «Hoy» muestra un rango antes de empezar: el entrenamiento completo y el más corto en que se puede convertir. Dentro puedes quitar una serie o el resto de un ejercicio; los minutos bajan según avanzas. Además, «Hoy» ofrece una versión corta: tres de seis movimientos, unos 16 minutos como mínimo.
 • Un entrenamiento interrumpido se retoma, aunque hayas cerrado la app. ¿Sin tiempo? «Terminar ahora» guarda y registra lo hecho con honestidad.
 • Tras una pausa, el plan ofrece empezar más abajo —cuanto más larga la pausa, más abajo— y te alcanza rápido, porque sigue lo que muestras.
 • Eliges los días de descanso, hay recordatorio en días de entrenamiento, exportas e importas tu historial en JSON, y, si lo activas, los entrenamientos quedan en Salud conectada (Health Connect), con una estimación de energía cuando se conoce tu peso.
