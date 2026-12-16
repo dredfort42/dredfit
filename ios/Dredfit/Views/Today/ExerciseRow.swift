@@ -1,9 +1,9 @@
 //
 // One line of a plan: the movement, its number, and the sentences that say why
 // the number is what it is — including the one that says the number does not
-// count the last set at all, because that set is a probe. Shared by Today and
-// the next-workout sheet, so both draw the same card and cannot drift into two
-// different explanations of the same plan.
+// count the last set at all, because that set is a probe. Shared by Today, the
+// next-workout sheet and the plan inside the workout, so all three draw the
+// same card and cannot drift into different explanations of the same plan.
 //
 
 import SwiftUI
@@ -26,6 +26,9 @@ struct ExerciseRow: View {
     /// set the number does not count at all. Joined into one sentence they
     /// would read as one fact in several halves.
     var notes: [String] = []
+    /// False where the row is only read: a chevron promises a screen behind
+    /// the tap.
+    var opensSheet = true
     @Environment(\.displayScale) private var displayScale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Both feed the cache key: the pill is a bitmap, so what the palette
@@ -42,9 +45,11 @@ struct ExerciseRow: View {
                     .dredfitFont(15.5)
                     .monospacedDigit()
                     .foregroundStyle(Theme.ink2)
-                Image(systemName: "chevron.right")
-                    .dredfitFont(12, weight: .semibold)
-                    .foregroundStyle(Theme.ink3.opacity(0.7))
+                if opensSheet {
+                    Image(systemName: "chevron.right")
+                        .dredfitFont(12, weight: .semibold)
+                        .foregroundStyle(Theme.ink3.opacity(0.7))
+                }
             }
             ForEach(notes, id: \.self) { note in
                 Text(note)

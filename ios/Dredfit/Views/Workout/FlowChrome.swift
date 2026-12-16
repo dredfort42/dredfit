@@ -10,9 +10,9 @@
 import SwiftUI
 
 /// The bar every timed phase wears: the way out on the left, what the screen
-/// is in the middle, and the per-exercise capsules underneath. The rating and
-/// milestone screens carry no header at all, so this view never knows about
-/// them.
+/// is in the middle, the plan on the right, and the per-exercise capsules
+/// underneath. The rating and milestone screens carry no header at all, so
+/// this view never knows about them.
 struct FlowHeader: View {
     let title: String
     /// 0 hides the capsule row — the warm-up is not an exercise yet.
@@ -32,25 +32,37 @@ struct FlowHeader: View {
     /// taken inside it, so the number has to follow the decision: it drops
     /// the moment a set is skipped.
     var minutesLeft: Int?
+    /// False while a hold is under way (`holdUnderWay`): the plan stands down
+    /// with the technique button, for the same reason — a sheet over a clock
+    /// that is on the person would let the hold run out under it and be
+    /// credited in full.
+    let planEnabled: Bool
+    var onPlan: () -> Void
     var onExit: () -> Void
 
     var body: some View {
+        let exit = String(localized: "Exit")
+        let plan = String(localized: "flow.plan", defaultValue: "Plan",
+                          comment: "Button in the workout's header: the list of its exercises. One short word, like “Exit” opposite.")
         VStack(spacing: 10) {
             HStack {
-                exitButton(identifier: "workout-exit", action: onExit)
+                endButton(exit, balancing: plan, alignment: .leading,
+                          identifier: "workout-exit", enabled: true, action: onExit)
                 Spacer()
                 Text(title)
                     .dredfitFont(13, weight: .semibold)
                     .kerning(0.5)
                     // ink2, not ink3: this is information, not decoration.
                     .foregroundStyle(Theme.ink2)
+                    // One line at any text size: "Short workout · 1 / 3"
+                    // wrapped to three pushes the work screen's own buttons
+                    // off it. Shrunk this far it is still no smaller than at
+                    // the default size.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.35)
                 Spacer()
-                // Symmetry: the title is centred by two equal ends, so the
-                // right one has to measure the same — including the 44 pt.
-                // Its OWN identifier, because it is a second control reading
-                // "Exit": a name is a stronger guard than `.firstMatch` and an
-                // ordering assumption.
-                exitButton(identifier: "workout-exit-spacer", action: { }).hidden()
+                endButton(plan, balancing: exit, alignment: .trailing,
+                          identifier: "workout-plan", enabled: planEnabled, action: onPlan)
             }
             if steps > 0 {
                 HStack(spacing: 5) {
@@ -78,6 +90,20 @@ struct FlowHeader: View {
                     }
                 }
                 .frame(width: 200)
+                // Dimmed with the button it stands for; a tap on it then
+                // reaches `openPlan`, which turns it away.
+                .opacity(planEnabled ? 1 : 0.3)
+                // The bar IS the plan, so a tap on it opens the plan. 44 pt to
+                // the finger and 4 to the layout: the padding is taken back,
+                // and `zIndex` keeps the reach over the texts beside it.
+                // Hidden from VoiceOver, where the button above already does
+                // this and the capsules say nothing.
+                .padding(.vertical, 20)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onPlan)
+                .padding(.vertical, -20)
+                .zIndex(1)
+                .accessibilityHidden(true)
             }
             if let minutesLeft {
                 // ink2 and 12 pt: an answer to "how much longer", not a
@@ -94,23 +120,94 @@ struct FlowHeader: View {
         .padding(.top, 12)
     }
 
-    /// The way out of a workout in progress, and the hidden twin that keeps
-    /// the title centred. 44 pt: a bare 14 pt label is about 17, and this is
-    /// the control someone reaches for when a set has gone wrong.
-    private func exitButton(identifier: String, action: @escaping () -> Void) -> some View {
+    /// One end of the top row. The title is centred by two equal ends, so each
+    /// lays the other's word out invisibly under its own and both come out as
+    /// wide as the wider of the two, in any language and at any text size.
+    /// 44 pt: a bare 14 pt label is about 17, and "Exit" is the control
+    /// someone reaches for when a set has gone wrong.
+    private func endButton(_ title: String, balancing other: String, // swiftlint:disable:this function_parameter_count
+                           alignment: Alignment, identifier: String, enabled: Bool,
+                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
+            ZStack(alignment: alignment) {
+                Text(title)
+                Text(other).hidden().accessibilityHidden(true)
+            }
+            .dredfitFont(14)
             // ink2, not ink3: ink3 (~2.4:1) fails contrast for
             // interactive text.
-            Text("Exit")
-                .dredfitFont(14)
-                .foregroundStyle(Theme.ink2)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+            .foregroundStyle(Theme.ink2)
+            .frame(minWidth: 44, minHeight: 44, alignment: alignment)
+            .contentShape(Rectangle())
         }
-        // No default: both call sites are one screen apart and one of them is
-        // a placeholder, so an omitted argument would silently give the two
-        // the same name.
+        // Dimmed AND disabled, as the adjuster's ends at a bound: the place
+        // stays, the tap goes nowhere, and VoiceOver hears "dimmed".
+        .opacity(enabled ? 1 : 0.3)
+        .disabled(!enabled)
+        // Ahead of the title, which shrinks to one line: at the largest text
+        // sizes the ends were narrowed first and "Exit" broke mid-word.
+        .layoutPriority(1)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+/// A timed screen laid out in the room under the header, and scrolled once it
+/// outgrows it. At the accessibility sizes the work and rest screens come out
+/// taller than the phone, and a stack taller than its room is centred on it:
+/// the header went up under the status bar and past the top edge, Exit out of
+/// reach, and the screen's own button down past the bottom.
+///
+/// The blocks' scroll (`BlockLayout`), without their footer: given at least
+/// the whole room, the screen's spacers spread it exactly as they did without
+/// a scroll, and `basedOnSize` leaves a screen that fits nothing to scroll.
+/// Not `ViewThatFits`: SwiftUI measured its candidates on its render thread,
+/// where the set dots' `ForEach` failed the main-actor check and took the app
+/// down while a hold ran.
+///
+/// The scroll spans the margins and gives them back inside: a scroll clips
+/// to its bounds, and the rest ring, 330 pt and its stroke on a 327 pt column
+/// of a 375 pt phone, was cut flat on both sides where it used to reach into
+/// the margin.
+///
+/// Switched off while the screen fits: a live scroll holds a touch back
+/// before it lets a button see it, and the adjuster's press-and-hold, which
+/// starts counting from the touch, made three or four steps in a one-second
+/// press instead of five. Until the first measurement it stays on, so a tall
+/// screen is never left without one.
+///
+/// Back at its top when `scrollsUpOn` changes and when `scrollsUpWhen` turns
+/// true. A screen that moves on in place kept the scroll the last one was left
+/// at, and the controls that move it on are at the bottom: a skip opened the
+/// next exercise with its name above the header, and a hold started from the
+/// bottom of its intro ran with its name up there — on a small phone its count
+/// too — while the person was on the floor, holding it. Not when a hold stops:
+/// whoever scrolled down to Stop is left there, by what follows it.
+struct ScrollsWhenTall<Content: View>: View {
+    let margin: CGFloat
+    var scrollsUpOn: [Int] = []
+    var scrollsUpWhen = false
+    @ViewBuilder var content: Content
+
+    @State private var contentHeight: CGFloat = .infinity
+    private static var top: String { "top" }
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollViewReader { scroll in
+                ScrollView {
+                    content
+                        .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                        .padding(.horizontal, margin)
+                        .id(Self.top)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollDisabled(contentHeight <= geometry.size.height + 0.5)
+                .onChange(of: scrollsUpOn) { scroll.scrollTo(Self.top, anchor: .top) }
+                .onChange(of: scrollsUpWhen) { _, now in if now { scroll.scrollTo(Self.top, anchor: .top) } }
+            }
+        }
+        .padding(.horizontal, -margin)
     }
 }
 

@@ -92,14 +92,17 @@ object ExerciseRow {
  * the notes under the number, one line each, in reading order.
  */
 @Composable
-fun ExerciseRowView(exercise: SessionExercise, badge: String?, notes: List<Words>, modifier: Modifier = Modifier) {
+fun ExerciseRowView(exercise: SessionExercise, badge: String?, notes: List<Words>, modifier: Modifier = Modifier,
+                    /** False where the row is only read: a chevron promises a
+                     *  screen behind the tap. */
+                    opensSheet: Boolean = true) {
     val c = Theme.colors
     Column(modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             NameWithBadge(tr(exercise.name), badge, Modifier.weight(1f))
             Text(shortLoad(exercise), style = dredfitFont(15.5f, monospacedDigit = true), color = c.ink2,
                  modifier = Modifier.padding(start = 8.dp))
-            Box(Modifier.padding(start = 6.dp)) { ChevronGlyph(c.ink3.copy(alpha = 0.7f), 12.dp) }
+            if (opensSheet) Box(Modifier.padding(start = 6.dp)) { ChevronGlyph(c.ink3.copy(alpha = 0.7f), 12.dp) }
         }
         for (note in notes) {
             Text(tr(note), style = dredfitFont(12.5f), color = c.ink2, modifier = Modifier.fillMaxWidth())

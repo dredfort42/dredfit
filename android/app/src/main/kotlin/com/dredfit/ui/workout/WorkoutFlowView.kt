@@ -45,6 +45,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.dredfit.core.FeedbackResult
+import com.dredfit.core.Pattern
 import com.dredfit.core.Session
 import com.dredfit.journal.WorkoutSnapshot
 import com.dredfit.signals.DeviceSignals
@@ -72,16 +73,20 @@ import com.dredfit.workout.WorkoutBeat
 import com.dredfit.workout.WorkoutSession
 import com.dredfit.workout.WorkoutSession.Phase
 import com.dredfit.workout.canExtendRest
+import com.dredfit.workout.closePlan
 import com.dredfit.workout.discard
 import com.dredfit.workout.extendRest
 import com.dredfit.workout.finishNow
 import com.dredfit.workout.nextLabel
+import com.dredfit.workout.notTrained
+import com.dredfit.workout.openPlan
 import com.dredfit.workout.restStartsTheNextSet
 import com.dredfit.workout.skipRest
 import com.dredfit.workout.toggleBlockPause
 import com.dredfit.workout.freezeForPositionTechnique
 import com.dredfit.workout.freezeRestForTechnique
 import com.dredfit.workout.hasProgress
+import com.dredfit.workout.holdUnderWay
 import com.dredfit.workout.isWarmingUp
 import com.dredfit.workout.minutesLeft
 import com.dredfit.workout.reentering
@@ -112,10 +117,12 @@ class ActiveWorkout(val session: Session, val flow: Observed<WorkoutSession>, va
 
     companion object {
         fun start(session: Session, store: AppStore, signals: DeviceSignals, ongoing: OngoingHost,
-                  resume: WorkoutSnapshot? = null, settleImmediately: Boolean = false): ActiveWorkout {
+                  resume: WorkoutSnapshot? = null, settleImmediately: Boolean = false,
+                  shortPlan: List<Pattern>? = null): ActiveWorkout {
             val tile = OngoingWorkout(ongoing, Instant::now)
             val flow = Observed(WorkoutSession(
-                session = session, store = store, resume = resume, settleImmediately = settleImmediately,
+                session = session, store = store, resume = resume, shortPlan = shortPlan,
+                settleImmediately = settleImmediately,
                 liveActivity = tile, signals = signals, now = Instant::now))
             return ActiveWorkout(session, flow, signals, WorkoutBeat(flow.value, tile, MainLooperBeat(), flow::act))
         }
@@ -277,7 +284,8 @@ fun WorkoutFlowView(active: ActiveWorkout, observedStore: Observed<AppStore>, re
                            // The cool-down is past the LAST exercise, not on it.
                            doneIndex = if (phase == Phase.Cooldown || phase == Phase.CooldownIntro) flow.exercises.size
                                        else flow.exIndex,
-                           minutesLeft = flow.minutesLeft, onExit = ::exit)
+                           minutesLeft = flow.minutesLeft, planEnabled = !flow.holdUnderWay,
+                           onPlan = { observed.act { openPlan() } }, onExit = ::exit)
             }
             Box(Modifier.weight(1f)) {
                 when (phase) {
@@ -304,7 +312,7 @@ fun WorkoutFlowView(active: ActiveWorkout, observedStore: Observed<AppStore>, re
                     )
                     Phase.Feedback -> FeedbackView(
                         session = active.session, facts = flow.actuals, overrides = flow.overrides,
-                        actualSets = flow.actualSets, setsSkipped = flow.setsSkipped, skipped = flow.skippedPatterns,
+                        actualSets = flow.actualSets, setsSkipped = flow.setsSkipped, skipped = flow.notTrained,
                         raised = flow.raisedSteps, interrupted = flow.interruptedPattern,
                     ) { result ->
                         val earned = flow.rate(result)
@@ -343,6 +351,11 @@ fun WorkoutFlowView(active: ActiveWorkout, observedStore: Observed<AppStore>, re
             observed.act { resumePositionCountdown() }
         }
     }
+    // Back over the sheet is the sheet's: it is a window of its own and takes
+    // the key before this screen's BackHandler. Shown from the flow's own
+    // flag (`planOpen`), not from state of this screen's: what the sheet froze
+    // outlives a recreated activity, and so must the sheet that unfreezes it.
+    if (flow.planOpen) WorkoutPlanSheet(observed) { observed.act { closePlan() } }
     if (exitConfirmShown) {
         DredfitAlert(
             title = tr("Leave the workout?"),
@@ -421,7 +434,9 @@ private fun FlowRestView(observed: Observed<WorkoutSession>, rest: Phase.Rest, o
 
 @Composable
 private fun headerTitle(flow: WorkoutSession): String = when (flow.phase) {
-    Phase.Work, Phase.ExerciseSummary -> tr("%lld / %lld", flow.exIndex + 1, flow.exercises.size)
+    Phase.Work, Phase.ExerciseSummary ->
+        if (flow.omitted.isEmpty()) tr("%lld / %lld", flow.exIndex + 1, flow.exercises.size)
+        else tr("Short workout · %lld / %lld", flow.exIndex + 1, flow.exercises.size)
     Phase.Warmup, Phase.WarmupIntro -> tr("WARM-UP")
     Phase.CooldownIntro, Phase.Cooldown -> tr("COOL-DOWN")
     else -> tr("REST")

@@ -1,5 +1,162 @@
 # Changelog
 
+## 2.7.0
+
+The short workout is back. 1.8.0 introduced it and 2.0.0 took it out, saying
+there was no smaller version coming; that sentence was wrong. People who have
+a short day asked for it, and a range on Today that says how short a workout
+can be is not the same as a way to start one. What comes back is the offer
+1.8.0 made: under Start, a quiet button reads "Short on time? Short version ·
+≈ N min" and runs three of the six movements, picked by the same rule. A fresh
+install reads about 20 minutes there (19.5 measured). Cut to the sets floor
+from inside the workout, the short version takes about 16 (16.0), and that is
+the new shortest workout the app can build: over the whole library (8 672
+cells) the full plan's minimum is 23.0 minutes and the short version's
+16.0. In 1.9 the figure was 20.5, on another library. The full plan's own
+floor does not move: a first workout is still about 31 minutes, about 23 cut
+to the floor, as in 2.6.1. This release also adds a plan inside the workout.
+The engine moves to reference 3.11.0 for one rule: a "tough" is recorded only
+for the movements that were in the workout. One pure function was exposed
+(`Engine.rotationWindow`) and the app reads it. No new permission, no
+network.
+
+### The short workout (iOS and Android)
+
+- **Three of six, chosen so none is left out for good.** The pull slot, the
+  rotation's lead movement and, of the rest, the one with the least
+  progress. Over any eight short workouts in a row every movement comes
+  round at least once (measured). The warm-up and the cool-down are the full
+  ones, and the warm-up's last move prepares the first of the three, not a
+  movement the short workout left out.
+- **The other three wait.** They are recorded as skipped, so their plan does
+  not move and nothing is lost.
+- **Nothing is remembered.** The next time Today opens on the full plan. The
+  button is not offered on a rest day, nor beside "Continue the workout?".
+- **Killed and reopened, it continues as a short one**, "exercise N of 3";
+  "Start over" is the full workout.
+- **"Easy, could do more" stays dimmed after it**, because the plan was not
+  done in full.
+- **What did not come back:** the session handle on the plan, with its
+  preview of the minutes, and the choice of a length in minutes. The six rows
+  on Today stay as they are whichever way the workout is started.
+
+### The plan inside the workout
+
+- **A "Plan" button in the header** of every screen from the warm-up to the
+  cool-down, or a tap on the step bar under it (the warm-up has no bar, so
+  the button alone opens it there). It opens a read-only sheet:
+  every exercise in order with its variation and plan, marked done, now,
+  ahead or skipped, and the minutes to the end. In a short workout it shows
+  three rows and one line naming what is not in it.
+- **It holds still only what would start without you**, as the technique
+  sheet does: the rest of a hands-free hold run, which would otherwise start
+  the next hold by itself, and a warm-up or cool-down position. Both go on
+  when it closes, the rest with at least four seconds left so its 3-2-1 is
+  heard. Everything else goes on: an ordinary rest keeps counting, with its
+  sounds and haptics. The sheet changes nothing in the workout.
+- **Not during a hold.** While a hold counts in, runs or pauses to switch
+  sides, the button and the bar are dimmed and do nothing, as the technique
+  button is hidden then: a hold under the sheet would run to its end and be
+  recorded as fully held.
+
+### The engine (reference 3.11.0)
+
+- **A "tough" is recorded only for the movements that were in the
+  workout.** A workout rated "tough" without naming a movement used to count
+  against the movements it skipped too, and the short workout skips three
+  every time. A movement left out of three such workouts collected all three,
+  and if the first workout that included it was rated "tough" too, it could
+  take the double step down meant for a movement that keeps failing. A
+  skipped movement's record now stays exactly as it was, whether the short
+  workout left it out or "Skip exercise" did.
+- The golden trace gains a scenario for it (50 scenarios, 419 steps). Of the
+  49 old ones two change, and only in that record: no plan moves.
+
+### Smaller changes
+
+- **The question before "Skip exercise" no longer says "counts as not
+  trained".** It reads: "It waits for next time — its progress pauses,
+  nothing is lost. Sets already done and any number you entered for it are
+  not counted."
+- **"Tough workouts keep landing on …" no longer counts a workout that
+  skipped the movement.** As in the engine, such a workout is not one of the
+  movement's appearances: its "tough" is not held against the movement, and
+  it does not push the movement's earlier "tough"s out either.
+- **"How it works" says** that when time is short Today also offers a short
+  version, about 16 minutes at its shortest. Seven languages.
+- **At the accessibility text sizes the work and rest screens keep the
+  workout's header on the screen.** The work screen came out taller than
+  the phone and was centred on it, so the header went up under the status
+  bar and, at the largest sizes, past the top edge, with Exit out of reach;
+  in German Done went off the bottom as well. 2.6.1 does the same (I-15,
+  open since August). The work and rest screens now scroll under the header
+  when they do not fit, and are laid out as before when they do.
+
+### What this release does not touch
+
+The engine beyond the one rule above, the exercises and their ladders, the
+Health permissions and data types, the App Privacy answers, the network. The
+unfinished-workout snapshot gains one optional field, the list of the three
+movements. Nothing migrates. A build older than 2.7.0 that opens the
+snapshot of a short workout does not know the field: it would continue it as
+a full workout, counting the exercise number against all six.
+
+### Housekeeping
+
+- 1 094 → 1 138 automated tests: 121 → 125 core, 893 → 927 app units,
+  80 → 86 UI. Both floors are pinned: `ShortWorkoutTests` fails if the first
+  workout, with every movement on the sets floor, stops being 23 minutes in
+  full and 16 in the short version. `scripts/session_floor` sweeps the
+  whole library for the same two numbers.
+- The String Catalogs gain 9 keys net (506 in the app catalog, 841 in all
+  four), complete in the six shipping languages.
+
+## 2.7.0 (Android)
+
+The Android app follows iOS 2.7.0 in the same release, with the same
+behaviour: the short version of three of the six movements under Start, about
+20 minutes on a fresh install and about 16 at its shortest, the other three
+recorded as skipped and waiting with their plan unchanged, nothing remembered,
+not offered on a rest day or beside "Continue the workout?", continued as a
+short one if the app is closed mid-way, its warm-up leading into the first of
+the three, "Easy, could do more" dimmed after it.
+It also gets the plan inside the workout (a "Plan" button in the header, or a
+tap on the step bar under it, on the same screens as on iOS), which holds
+still only the rest that would start the next hold and a warm-up or cool-down
+position and cannot be opened during a hold, the line about the short version
+in "How it works", the new wording of the
+question before "Skip exercise", and the repeated-"tough" question that, like
+the engine, does not count a workout that skipped the movement. The full plan's floor stays
+about 23 minutes. The engine's Kotlin port moves to reference 3.11.0 with
+the iPhone — a "tough" is recorded only for the movements that were in the
+workout — held to the same golden trace. No new permission, no network permission. The Play
+version code moves from 4 to 5.
+
+### The largest font and sloppy taps (Android only)
+
+- **The work and rest screens stay usable at the largest font.** On a 360 dp
+  phone the work screen outgrew its room: the skips under Done were squeezed
+  and drawn under the navigation bar, OK in the number panel read "O", and
+  the rest ring was an oval. Both screens now scroll under the header when
+  they do not fit, as on iOS, and open at their top when they move on.
+- **OK and the number beside it both stay readable.** The number used to keep
+  its full size and squeeze OK out. Now it shrinks to make room, but never
+  below 60 % of its size; where that is not enough, as for the Russian
+  "90 сек" on a 360 dp phone, OK moves under the row.
+- **A tap that drifts a little still counts.** The warm-up and cool-down
+  screens, a hold's summary and the rating kept their scroll live even when
+  everything fit, so a slightly sloppy tap on Start, Pause or a rating card
+  did nothing. They now scroll only when there is something to scroll to.
+
+### Housekeeping
+
+- 132 → 136 core and 1 027 → 1 061 app unit tests, and 113 on an
+  emulator.
+- The unfinished-workout snapshot carries the same optional field under the
+  same key as on iOS, and the cross-platform fixtures now hold a short
+  workout written by each side and read by the other. A build older than
+  2.7.0 ignores the field and would continue that workout as a full one.
+
 ## 2.6.1
 
 This release takes back one decision of 2.6.0. That release had the

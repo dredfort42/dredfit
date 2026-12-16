@@ -14,6 +14,7 @@ package com.dredfit
 object AX {
     // Today
     const val startWorkout = "start-workout"
+    const val startShort = "start-short"
     const val trainAnyway = "train-anyway"
     const val planLength = "plan-length"
     const val settings = "settings"
@@ -35,7 +36,11 @@ object AX {
 
     // Work screen
     const val workoutExit = "workout-exit"
+    /** The other end of the header, on every screen that carries one. */
+    const val workoutPlan = "workout-plan"
     const val exerciseDone = "exercise-done"
+    /** The top of the work screen, which a screen that moves on opens at. */
+    const val exerciseName = "exercise-name"
     const val holdStartExercise = "hold-start-exercise"
     const val holdStart = "hold-start"
     const val holdStop = "hold-stop"
@@ -46,6 +51,7 @@ object AX {
     // Exercise summary
     fun summarySet(number: Int) = "summary-set-$number"
     const val summaryCounted = "summary-counted"
+    const val summaryPanelLine = "summary-panel-line"
     const val summaryNextPlan = "summary-next-plan"
     const val raisePlus = "raise-plus"
     const val raiseMinus = "raise-minus"
@@ -64,11 +70,19 @@ object AX {
     const val timeLeft = "time-left"
     const val adjustMinus = "minus"
     const val adjustPlus = "plus"
+    const val adjustValue = "adjust-value"
     const val adjustConfirm = "adjust-confirm"
+
+    // The plan, opened from inside the workout
+    const val workoutPlanRowPrefix = "workout-plan-row-"
+    const val workoutPlanTimeLeft = "workout-plan-time-left"
+    const val workoutPlanOmitted = "workout-plan-omitted"
+    const val workoutPlanDone = "workout-plan-done"
 
     // Rest
     const val skipRest = "skip-rest"
     const val extendRest = "extend-rest"
+    const val restRing = "rest-ring"
 
     // Blocks
     const val warmupStart = "warmup-start"
@@ -118,6 +132,8 @@ object AX {
     fun tab(name: String) = "tab-$name"
     const val onboardingCare = "onboarding-care"
     const val todayRecord = "today-record"
+    /** The position's own skip, the lowest control a block's screen scrolls to. */
+    const val skipPosition = "skip-position"
     const val historyEarlier = "history-earlier"
     const val historyLater = "history-later"
     const val showAll = "show-all"

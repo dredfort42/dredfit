@@ -263,6 +263,13 @@ data class WorkoutSnapshot(
     val cooldownSec: Int? = null,
     val awaySec: Int? = null,
     val raisedSteps: Map<Pattern, Int>? = null,
+    /** The movements a SHORT workout walks, in the session's order; null in a
+     *  full one, and in a snapshot from a build without the short version.
+     *  `exIndex` counts in this list, so whoever reads the index reads it
+     *  through `ShortWorkout.exercises`, which is also where the list is
+     *  sanitized. Not part of the fingerprint: the session is the same one
+     *  either way. */
+    val shortPlan: List<Pattern>? = null,
 ) {
     /** What the flow restores into; an older snapshot's one number per
      *  exercise is a one-element array. Sanitized: this came off disk. */
@@ -338,6 +345,8 @@ data class WorkoutSnapshot(
         cooldownSec?.let { out["cooldownSec"] = JsonPrimitive(it) }
         awaySec?.let { out["awaySec"] = JsonPrimitive(it) }
         raisedSteps?.let { out["raisedSteps"] = SwiftJson.encodePatternMap(it) }
+        // A LIST: the order is the session's, as Swift's `[Pattern]` keeps it.
+        shortPlan?.let { plan -> out["shortPlan"] = JsonArray(plan.map { JsonPrimitive(it.rawValue) }) }
         return JsonObject(out)
     }
 
@@ -375,7 +384,8 @@ data class WorkoutSnapshot(
                 warmupSec = int("warmupSec"),
                 cooldownSec = int("cooldownSec"),
                 awaySec = int("awaySec"),
-                raisedSteps = intMap("raisedSteps"))
+                raisedSteps = intMap("raisedSteps"),
+                shortPlan = SwiftJson.optional(c, "shortPlan", SwiftJson::patternList))
         }
 
         /** The identity of the plan a snapshot was taken from — see

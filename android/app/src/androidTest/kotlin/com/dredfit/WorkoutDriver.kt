@@ -15,6 +15,7 @@ package com.dredfit
 import android.util.Log
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 
 class WorkoutDriver(private val test: DredfitUITest) {
 
@@ -32,6 +33,10 @@ class WorkoutDriver(private val test: DredfitUITest) {
         val nodes = test.compose.onAllNodesWithTag(tag)
         if (nodes.fetchSemanticsNodes().isEmpty()) return false
         Log.i(LOG, "tap $tag")
+        // At the largest text size a screen scrolls, and a control below its
+        // fold is tapped where it is laid out — under the navigation bar —
+        // unless it is scrolled to first. One outside any scroll stays put.
+        runCatching { nodes[0].performScrollTo() }
         nodes[0].performClick()
         return runCatching { test.compose.waitUntil(timeoutMs) { gone() } }.isSuccess
     }
@@ -47,6 +52,13 @@ class WorkoutDriver(private val test: DredfitUITest) {
         check(took()) { "$tag did not take through $attempts taps" }
     }
 
+    /** Past the warm-up's offer by its own skip, to the first set. The short
+     *  version is the same walk behind another button. */
+    fun startWorkout(short: Boolean = false) {
+        tapUntilGone(if (short) AX.startShort else AX.startWorkout)
+        tapUntilGone(AX.warmupIntroSkip)
+    }
+
     /**
      * Start → the warm-up (begun, then left by its footer escape, so both of
      * its screens are walked) → every set, holds included → the cool-down
@@ -54,9 +66,9 @@ class WorkoutDriver(private val test: DredfitUITest) {
      *
      * `skipRests`: tap "Skip rest" when a rest shows — the screenshot run,
      * which walks at real speed. `observe` sees each kind of screen once,
-     * the first time it is up.
+     * the first time it is up. `short` starts Today's short version.
      */
-    fun completeWorkout(skipRests: Boolean = false, deadlineMs: Long = 420_000,
+    fun completeWorkout(skipRests: Boolean = false, short: Boolean = false, deadlineMs: Long = 420_000,
                         observe: (Screen) -> Unit = {}): Set<Screen> {
         val seen = mutableSetOf<Screen>()
         fun saw(screen: Screen) {
@@ -67,7 +79,7 @@ class WorkoutDriver(private val test: DredfitUITest) {
         }
         test.await(AX.startWorkout)
         saw(Screen.Today)
-        tapUntilGone(AX.startWorkout)
+        tapUntilGone(if (short) AX.startShort else AX.startWorkout)
 
         // The warm-up is offered; taking it and leaving it by the block's
         // own escape walks the offer, the transition and the footer. The

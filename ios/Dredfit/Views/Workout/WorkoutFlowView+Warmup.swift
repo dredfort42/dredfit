@@ -67,7 +67,7 @@ extension WorkoutFlowView {
     ///
     /// This is the screen where "do it or not" is decided, and the composition
     /// changes from session to session (six out of a pool of fourteen, the
-    /// last one chosen by the session's first exercise) — without the list it
+    /// last one chosen by the first exercise walked) — without the list it
     /// could be read only one name at a time
     /// INSIDE the block being decided about. The names are already localized
     /// — they are the same strings the running screen shows — and the list

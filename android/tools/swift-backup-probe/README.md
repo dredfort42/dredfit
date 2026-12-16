@@ -46,5 +46,13 @@ cd tools/swift-backup-probe && DEVELOPER_DIR=/Applications/Xcode.app/Contents/De
 
 It prints `{"ok":true,…}` with `droppedRecordCount` 0 and the three flags
 false when Swift reads the whole file; `{"ok":false,"error":…}` otherwise.
+
+A workout in progress never travels in a backup, but both ports write it to
+the state file in one shape. `WorkoutSessionTestShort` leaves one with a SHORT
+workout in `android/app/build/cross-platform/android-state-short.json`:
+`roundtrip` it the same way, and Swift's copy must carry the same
+`pendingWorkout`, `shortPlan` included — a snapshot Swift cannot read comes
+back without one.
+
 The other commands: `sessions <out>`, `backup <out> <pending-out>`,
 `decode-session <in>`, `roundtrip <in> <out>`.

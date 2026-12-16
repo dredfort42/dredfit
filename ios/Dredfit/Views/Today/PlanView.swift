@@ -38,12 +38,12 @@ struct PlanView: View {
                     // word on the screen would be one of the few outside the
                     // palette.
                     .foregroundStyle(Theme.ink)
-                // A RANGE, and it is the whole of what this screen says
-                // about length: the full plan, and the shortest the session
-                // can be made from inside it. "Will this fit today" is
-                // answered here without asking anyone to decide anything
-                // first. One number only when the plan is already on the
-                // floor and the two ends have met.
+                // A RANGE: the full plan, and the shortest the session can be
+                // made from inside it. "Will this fit today" is answered here
+                // without asking anyone to decide anything first; the short
+                // version states its own number on its own button. One number
+                // only when the plan is already on the floor and the two ends
+                // have met.
                 //
                 // No "Why this plan?" beside it: that reads as an answer about
                 // THIS plan — these six movements, these numbers — while the
@@ -62,8 +62,9 @@ struct PlanView: View {
             }
             .padding(.top, 18)
 
-            // Six rows, all of them the plan: nothing on this screen sets a
-            // movement aside.
+            // Six rows, all of them the plan, whichever way it is started:
+            // the rows do not change for the short version, which is three of
+            // them and is never chosen before its button is tapped.
             List(session.exercises) { ex in
                 planRow(ex, debuts: debuts)
                     .listRowSeparatorTint(Theme.hairline)
@@ -158,8 +159,8 @@ struct PlanView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 14)
             } else {
-                // One Start, and it runs the plan above it. There is nothing
-                // left on this screen to agree to first.
+                // Start runs the plan above it. The one other way in, under
+                // it, runs the short version of the same plan.
                 //
                 // Quiet while the comeback card is up, and only then: that
                 // card is a question with two answers, neither of which is
@@ -171,6 +172,9 @@ struct PlanView: View {
                 // earns. It blocks nothing: one tap, same place, same word.
                 startButton(quiet: store.shouldOfferComeback())
                     .padding(.top, 10)
+                if let short = ShortWorkout.plan(for: session, state: store.engineState) {
+                    shortStartButton(session, plan: short)
+                }
             }
             Spacer(minLength: 0).frame(height: 14)   // breathing room above the tab bar
         }
@@ -306,6 +310,29 @@ struct PlanView: View {
             // file.
             .accessibilityIdentifier("start-workout")
         }
+    }
+
+    /// The short version, quieter than Start and never in its place: the
+    /// choice belongs to this one tap. Nothing remembers it, so every day
+    /// opens on the full plan and nobody is told they shortened again.
+    private func shortStartButton(_ session: Session, plan: [Pattern]) -> some View {
+        Button {
+            activeWorkout = ActiveWorkout(session: session, shortPlan: plan)
+        } label: {
+            Text("Short on time? Short version · ≈ \(ShortWorkout.minutes(of: session, plan: plan)) min",
+                 comment: "Quiet button under “Start”: the same workout with three exercises of the six. An offer, not a lesser choice.")
+                // Capped: at the largest text sizes three lines of this took
+                // the whole of the plan's list off the screen.
+                .dredfitFont(14, cap: 24)
+                .foregroundStyle(Theme.ink2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                // Outside the frame, or a full screen at the largest text
+                // sizes squeezes the frame to 44 and lays the text over Start.
+                .fixedSize(horizontal: false, vertical: true)
+                .contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("start-short")
     }
 
     // MARK: - The suspect question

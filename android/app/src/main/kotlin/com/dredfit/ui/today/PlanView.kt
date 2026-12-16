@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -61,6 +62,7 @@ import com.dredfit.ui.theme.Theme
 import com.dredfit.ui.theme.Weight
 import com.dredfit.ui.theme.dredfitFont
 import com.dredfit.ui.tr
+import com.dredfit.workout.ShortWorkout
 import com.dredfit.workout.TechniqueTarget
 
 /** What one plan row says, read off the store — Today and the next-workout
@@ -90,8 +92,9 @@ fun PlanView(observedStore: Observed<AppStore>, start: (WorkoutRequest) -> Unit,
             PlanEndsNote(session.warmupMin, session.cooldownMin)
         }
 
-        // Six rows, all of them the plan: nothing on this screen sets a
-        // movement aside.
+        // Six rows, all of them the plan, whichever way it is started: the
+        // rows do not change for the short version, which is three of them
+        // and is never chosen before its button is tapped.
         LazyColumn(Modifier.weight(1f).padding(top = 8.dp)) {
             items(session.exercises, key = { it.pattern.rawValue }) { ex ->
                 // The whole row is the target: a tap into the gap between the
@@ -138,16 +141,39 @@ fun PlanView(observedStore: Observed<AppStore>, start: (WorkoutRequest) -> Unit,
             pending != null -> Box(Modifier.padding(top = 10.dp, bottom = 14.dp)) {
                 ResumeCard(observedStore, pending, start, today.startOverConfirmShown) { today.startOverConfirmShown = it }
             }
-            // Quiet while the comeback card is up: its filled "Start easier"
-            // must not lose a question about the plan to geometry.
-            store.shouldOfferComeback() -> QuietButton(tr("Start"), tag = "start-workout", Modifier.padding(top = 10.dp)) {
-                start(WorkoutRequest(store.nextSession))
-            }
-            else -> PrimaryButton(tr("Start"), tag = "start-workout", modifier = Modifier.padding(top = 10.dp)) {
-                start(WorkoutRequest(store.nextSession))
+            else -> {
+                // Quiet while the comeback card is up: its filled "Start easier"
+                // must not lose a question about the plan to geometry.
+                if (store.shouldOfferComeback()) {
+                    QuietButton(tr("Start"), tag = "start-workout", Modifier.padding(top = 10.dp)) {
+                        start(WorkoutRequest(store.nextSession))
+                    }
+                } else {
+                    PrimaryButton(tr("Start"), tag = "start-workout", modifier = Modifier.padding(top = 10.dp)) {
+                        start(WorkoutRequest(store.nextSession))
+                    }
+                }
+                ShortWorkout.plan(session, store.engineState)?.let { short ->
+                    ShortStartButton(ShortWorkout.minutes(session, short)) {
+                        start(WorkoutRequest(session, shortPlan = short))
+                    }
+                }
             }
         }
         Box(Modifier.heightIn(min = 14.dp))
+    }
+}
+
+/** The short version, quieter than Start and never in its place: the choice
+ *  belongs to this one tap. Nothing remembers it, so every day opens on the
+ *  full plan and nobody is told they shortened again. */
+@Composable
+private fun ShortStartButton(minutes: Int, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().heightIn(min = MinTarget).clickable(role = Role.Button, onClick = onClick)
+            .testTag("start-short"),
+        contentAlignment = Alignment.Center) {
+        Text(tr("Short on time? Short version · ≈ %lld min", minutes), style = dredfitFont(14f),
+             color = Theme.colors.ink2, textAlign = TextAlign.Center)
     }
 }
 
@@ -183,7 +209,7 @@ private fun SuspectPrompt(suspect: Pattern, onEasier: () -> Unit, onFine: () -> 
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             for ((title, action) in listOf(tr("Make it easier") to onEasier, tr("It's fine") to onFine)) {
                 Box(Modifier.heightIn(min = MinTarget).clickable(role = Role.Button, onClick = action),
-                    contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    contentAlignment = Alignment.Center) {
                     Text(title, style = dredfitFont(13.5f, Weight.medium), color = c.accentText)
                 }
             }

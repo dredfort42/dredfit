@@ -37,8 +37,8 @@ final class DredfitUITests: XCTestCase {
     // DredfitUITests+Cooldown.swift extends this class from another file.
     var driver: WorkoutDriver { WorkoutDriver(app: app) }
 
-    func startWorkout() {
-        driver.startWorkout()
+    func startWorkout(short: Bool = false) {
+        driver.startWorkout(short: short)
     }
 
     /// Adds seed flags to the clean-state launch `setUp` prepared instead of
@@ -58,9 +58,9 @@ final class DredfitUITests: XCTestCase {
 
     /// A workout interrupted mid-rest, then cold-started: the arrange of the
     /// resume tests, which differ only in what they then answer.
-    func relaunchOnAnInterruptedWorkout() -> XCUIApplication {
+    func relaunchOnAnInterruptedWorkout(short: Bool = false) -> XCUIApplication {
         app.launch()
-        startWorkout()
+        startWorkout(short: short)
         app.buttons[AX.exerciseDone].tap()          // set 1 done → rest (snapshot written)
         XCTAssertTrue(app.buttons[AX.skipRest].waitForExistence(timeout: 3),
                       "the set has to be logged before the kill, or there is nothing to resume")
@@ -480,6 +480,7 @@ extension DredfitUITests {
                       "a rest day must say so on Today")
         XCTAssertFalse(app.buttons[AX.startWorkout].exists,
                        "a rest day must not offer a live workout as the main action")
+        XCTAssertFalse(app.buttons[AX.startShort].exists, "nor a short one")
         XCTAssertTrue(app.buttons[AX.trainAnyway].exists,
                       "rest is a plan, not a lockout — training anyway stays available")
     }

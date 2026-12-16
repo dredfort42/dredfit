@@ -136,6 +136,7 @@
     <string name="app_finish_now_a0588207">Termina ora</string>
     <string name="app_finish_now_goes_to_the_rating_and_marks__3f5a20b5">“Termina ora” passa alla valutazione e segna gli esercizi rimanenti come saltati. “Termina dopo” conserva il punto in cui sei – la schermata Oggi ti propone di riprenderlo.</string>
     <string name="app_finish_now_keeps_what_you_ve_done_and_go_2e8ac014">“Termina ora” conserva quello che hai fatto e passa alla valutazione – gli esercizi rimanenti vengono segnati come saltati.</string>
+    <string name="app_flow_plan_8c6a5482">Piano</string>
     <string name="app_from_health_a_newer_weight_typed_here_or_afb67bdd">Da Salute, %s – un peso più recente, digitato qui o registrato lì, prende il sopravvento.</string>
     <string name="app_get_ready_70c1b9f2">Preparati</string>
     <string name="app_get_ready_b6a6166c">Preparati: %s</string>
@@ -179,8 +180,8 @@
     <string name="app_in_silent_mode_the_tones_go_quiet_the_vi_3f68fbcd">In modalità Silenzioso i suoni si spengono – la vibrazione continua.</string>
     <string name="app_includes_about_lld_min_of_warm_up_and_co_11c9cc95">Include circa %d min di riscaldamento e defaticamento.</string>
     <string name="app_it_adjusts_like_a_thermostat_1266d628">Si regola come un termostato.</string>
-    <string name="app_it_counts_as_not_trained_and_any_number__0ab892db">Conta come non allenato e i numeri che hai inserito per questo esercizio non vengono conservati. Il suo piano resta esattamente com’è.</string>
     <string name="app_it_s_fine_94150c3d">Va bene così</string>
+    <string name="app_it_waits_for_next_time_its_progress_paus_abf853d2">Aspetta la prossima volta: il suo piano resta com’è e non si perde nulla. Le serie già fatte e i numeri che hai inserito per questo esercizio non contano.</string>
     <string name="app_keep_going_6902b083">Continua</string>
     <string name="app_keep_my_history_420655a0">Mantieni il mio storico</string>
     <string name="app_keep_my_progress_7c1eee32">Mantieni i miei progressi</string>
@@ -284,7 +285,7 @@
     <string name="app_more_4bab2d8f">Più</string>
     <string name="app_more_or_fewer_than_planned_tap_went_diff_069dc741">Hai fatto di più o di meno del previsto? Tocca “È andata diversamente” – il piano successivo parte dal tuo numero.</string>
     <string name="app_more_sets_6dec13dd">Più serie</string>
-    <string name="app_muscles_giving_out_and_a_joint_hurting_a_848c0de4">Muscoli che cedono e un’articolazione che fa male sono cose diverse, e l’app non chiede quale delle due sia. Se oggi un movimento è troppo, rispondi con il piano e non con una diagnosi: lo stesso movimento in una variante più leggera, oppure una serie saltata mentre ti alleni. Non c’è niente da decidere prima: il piano dice quanto dura l’allenamento completo e quanto può accorciarsi, il resto lo sistemi serie dopo serie. Un dolore acuto è sempre un motivo per fermarsi.</string>
+    <string name="app_muscles_giving_out_and_a_joint_hurting_a_f38b27b4">Muscoli che cedono e un’articolazione che fa male sono cose diverse, e l’app non chiede quale delle due sia. Se oggi un movimento è troppo, rispondi con il piano e non con una diagnosi: lo stesso movimento in una variante più leggera, oppure una serie saltata mentre ti alleni. Non c’è niente da decidere prima: il piano dice quanto dura l’allenamento completo e quanto può accorciarsi, il resto lo sistemi serie dopo serie. Se è il tempo a mancare, Oggi propone anche una versione breve: tre dei sei movimenti, circa 16 minuti al minimo. Un dolore acuto è sempre un motivo per fermarsi.</string>
     <string name="app_new_variation_820bcf2f">Nuova variante</string>
     <string name="app_new_variation_e71fe652">nuova variante</string>
     <string name="app_next_bc981983">Prossimo</string>
@@ -300,6 +301,7 @@
     <string name="app_no_questions_about_your_goal_your_level__c2625a93">Niente domande su obiettivo, livello o quanto tempo hai. Apri l’app e allenati: il primo allenamento ti aspetta già. Circa mezz’ora, senza attrezzi.</string>
     <string name="app_not_finished_19487de3">%s, esercizio non completato</string>
     <string name="app_not_finished_ad55fa62">non completato</string>
+    <string name="app_not_in_today_s_short_workout_af8e981e">Non nell’allenamento breve di oggi: %s</string>
     <string name="app_not_set_93039e60">Non indicato</string>
     <string name="app_not_shown_any_more_2102a243">Da non mostrare più</string>
     <string name="app_not_this_time_the_plan_stays_as_it_is_6a8fbd07">Non stavolta: il piano resta com’è.</string>
@@ -334,6 +336,10 @@
     <string name="app_plan_persethold_60cd9822">%1$s s%2$s</string>
     <string name="app_plan_probenote_99dde718">Poi una prova: una serie di %1$s · %2$s</string>
     <string name="app_plan_raised_b3a75d19">%s – la tua aggiunta</string>
+    <string name="app_plan_status_ahead_8ecd6602">Da fare</string>
+    <string name="app_plan_status_done_e14b0e26">Fatto</string>
+    <string name="app_plan_status_now_90392ea6">Ora</string>
+    <string name="app_plan_status_skipped_9884e88c">Saltato</string>
     <string name="app_plan_techniquehint_7ec01840">Tocca un movimento: lì trovi la tecnica e la variante più facile.</string>
     <string name="app_plan_techniquehintnostep_c479517b">Tocca un movimento: lì trovi la tecnica.</string>
     <string name="app_plan_then_your_actual_result_then_the_ne_ece4e98e">Il piano, poi il tuo risultato effettivo, poi il piano successivo</string>
@@ -398,6 +404,9 @@
     <string name="app_settings_done_9ff5076d">Fine</string>
     <string name="app_share_09ca55ca">Condividi</string>
     <string name="app_share_progress_e6d7f35b">Condividi i progressi</string>
+    <string name="app_short_on_time_short_version_lld_min_a09db652">Poco tempo? Versione breve · ≈ %d min</string>
+    <string name="app_short_workout_a0a1ae5e">Allenamento breve</string>
+    <string name="app_short_workout_lld_lld_6f9f7f0a">Allenamento breve · %1$d / %2$d</string>
     <string name="app_show_all_50a279de">Mostra tutto</string>
     <string name="app_side_bends_ac48d84b">Inclinazioni laterali</string>
     <string name="app_side_d5265d9a">\u0020/lato</string>

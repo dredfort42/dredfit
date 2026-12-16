@@ -72,8 +72,8 @@ extension Engine {
 
         let named = namedMovements(session: session, overrides: overrides)
         let unnamedLess = result == .less && named.isEmpty
-        let chronic = rollChronicWindow(&next, session: session, unnamedLess: unnamedLess,
-                                        splitPullSlot: state.hasBar)
+        let chronic = rollChronicWindow(&next, session: session, skipped: skipped,
+                                        unnamedLess: unnamedLess, splitPullSlot: state.hasBar)
         let targeted = lessTargets(LessAim(
             entryPos: entryPos, session: session, result: result, named: named,
             overrides: overrides, skipped: skipped, chronic: chronic,
@@ -367,12 +367,15 @@ extension Engine {
 
     /// The window of appearances (#137). Every exercise of the session
     /// shifts its own mask: 1 when the session was rated an unnamed "less".
+    /// A skipped one is not an appearance and does not shift at all:
+    /// a 1 would charge a "less" to a movement that was not done — a short
+    /// workout skips three at a time — and a 0 would push its own history out.
     /// Returns the patterns the chronic signal fires for, IN SESSION ORDER —
     /// a Swift `Set` has none, and the reference's object literal does.
     private static func rollChronicWindow(_ next: inout EngineState, session: Session,
-                                          unnamedLess: Bool,
+                                          skipped: Set<Pattern>, unnamedLess: Bool,
                                           splitPullSlot: Bool) -> [Pattern] {
-        for ex in session.exercises {
+        for ex in session.exercises where !skipped.contains(ex.pattern) {
             let shifted = (((next.lessHist[ex.pattern] ?? 0) << 1) | (unnamedLess ? 1 : 0))
                 & EngineState.chronicMaskMax
             next.lessHist[ex.pattern] = shifted > 0 ? shifted : nil

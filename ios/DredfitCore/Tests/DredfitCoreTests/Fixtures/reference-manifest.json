@@ -1,10 +1,10 @@
 {
-  "generator": "adaptive_engine.js v3.10.0",
-  "golden.json": "3dd742149da4e9e3b9fb9a019f808e1b9f8e523af4459ec78a7df7f22bd00656",
+  "generator": "adaptive_engine.js v3.11.0",
+  "golden.json": "08ce15673dbdd23c451ab72e2003dc4861eb73bf430020cb6e3586243bb72f19",
   "reference": {
-    "SPEC-v2.md": "4ea99dbb740609ddb2acf3daa1942b3b4b60b37e41fab5eb43609cee9cf4708e",
-    "adaptive_engine.js": "18ff862b346196057f8ccfec7dbf927e313903721830d21812610728fef45552",
-    "make_golden.js": "d3173780557f871127a03ee94e3915c98f1b29a5ed695488715d51c5de22f1f5",
+    "SPEC-v2.md": "ee814cdf07ddbc9a4b0bc7cf538d5e90e568ea8b6ea6522e0874aa764105a1f9",
+    "adaptive_engine.js": "1af8c91412a8d0f22ae5415e1a549cef9ad66d94c4e391337a0b718a621e2c40",
+    "make_golden.js": "fd780fb9f14979019d54d601272c08162c2e55c234ab8af6c0d28d7523a153f9",
     "verify2.js": "621eb239714c170663d8fbb24be967a41e0aba769d78301d0762c16f3f7fff2c"
   }
 }

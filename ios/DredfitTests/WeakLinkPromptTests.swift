@@ -28,7 +28,7 @@ final class WeakLinkPromptTests: AppStoreTestCase {
     /// Someone whose shoulder keeps failing is somewhere up the scale, with
     /// the handle still live, and that is who is seeded here.
     private func naiveStore(sessions count: Int, culprit: Pattern = .pushV,
-                            variation: Int = 3) -> AppStore {
+                            variation: Int = 3, leftOut: Bool = false) -> AppStore {
         func at(_ p: Pattern) -> Int { min(variation, Library.count(p)) }
         let vars = Pattern.allCases
             .map { "\"\($0.rawValue)\",\(at($0))" }.joined(separator: ",")
@@ -56,9 +56,47 @@ final class WeakLinkPromptTests: AppStoreTestCase {
         for _ in 0..<count {
             let session = store.nextSession
             let carries = session.exercises.contains { $0.pattern == culprit }
-            _ = store.completeWorkout(session: session, result: carries ? .less : .plan)
+            _ = store.completeWorkout(session: session, result: carries ? .less : .plan,
+                                      skipped: leftOut && carries ? [culprit] : [])
         }
         return store
+    }
+
+    /// A short workout lists the movements it left out, and a "tough" after it
+    /// is not about them: the question would name a movement nobody did.
+    func testAMovementLeftOutOfToughWorkoutsIsNotTheSuspect() {
+        XCTAssertNotEqual(naiveStore(sessions: 12, leftOut: true).unnamedLessSuspect(), .pushV)
+    }
+
+    /// The question reads the movement's appearances as the engine does: a
+    /// workout that skipped it is not one, so skipping it keeps the question
+    /// for as long as the engine reads the movement as failing, and doing it
+    /// "on plan" lets the question go on the same workout the engine lets go.
+    func testTheQuestionGoesWithTheEngineNotWithSkippedWorkouts() {
+        let store = naiveStore(sessions: 12)
+        XCTAssertEqual(store.unnamedLessSuspect(), .pushV, "the premise")
+        func engineFires() -> Bool {
+            (store.engineState.lessHist[.pushV] ?? 0).nonzeroBitCount >= EngineConfig.chronicHits
+        }
+        for _ in 0..<8 {
+            _ = store.completeWorkout(session: store.nextSession, result: .plan, skipped: [.pushV])
+        }
+        XCTAssertTrue(engineFires(), "skipped, the movement is still failing to the engine")
+        XCTAssertEqual(store.unnamedLessSuspect(), .pushV)
+
+        // Done "on plan": one appearance leaves 3 "tough"s of the last 4,
+        // the second leaves 2.
+        for expected in [true, false] {
+            var done = false
+            for _ in 0..<EngineConfig.chronicWindow * 4 where !done {
+                let session = store.nextSession
+                done = session.exercises.contains { $0.pattern == .pushV }
+                _ = store.completeWorkout(session: session, result: .plan)
+            }
+            XCTAssertTrue(done, "the rotation brings the movement back")
+            XCTAssertEqual(engineFires(), expected)
+            XCTAssertEqual(store.unnamedLessSuspect(), expected ? .pushV : nil)
+        }
     }
 
     func testThePromptNamesTheMovementThatKeepsLandingUnderTough() {

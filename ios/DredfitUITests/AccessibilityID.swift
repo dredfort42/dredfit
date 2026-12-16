@@ -25,6 +25,7 @@ enum AX {
     // MARK: - Today
 
     static let startWorkout = "start-workout"
+    static let startShort = "start-short"
     static let trainAnyway = "train-anyway"
     static let planLength = "plan-length"
     static let settings = "settings"
@@ -52,11 +53,9 @@ enum AX {
 
     // MARK: - Work screen
 
-    /// The exit control, and the hidden twin that only balances the header.
-    /// Both are named so a query cannot pick the placeholder — a name is a
-    /// stronger guard than `.firstMatch` and an ordering assumption.
     static let workoutExit = "workout-exit"
-    static let workoutExitSpacer = "workout-exit-spacer"
+    /// The other end of the header, on every screen that carries one.
+    static let workoutPlan = "workout-plan"
     static let exerciseDone = "exercise-done"
     /// The tap that buys the WHOLE hold exercise — the control a hold opens
     /// on. `holdStart` below re-arms ONE set and is a different screen state:
@@ -90,6 +89,8 @@ enum AX {
     /// The kicker. Named because `.textCase(.uppercase)` folds the string the
     /// tree carries — a query for "Held" as written matches nothing.
     static let summaryHeld = "summary-held"
+    /// The top of the work screen, which a screen that moves on opens at.
+    static let exerciseName = "exercise-name"
     static let exerciseAdjust = "exercise-adjust"
     static let exerciseSkip = "exercise-skip"
     static let exerciseSkipSet = "exercise-skip-set"
@@ -107,6 +108,13 @@ enum AX {
     static let adjustMinus = "minus"
     static let adjustPlus = "plus"
     static let adjustConfirm = "adjust-confirm"
+
+    // MARK: - The plan, opened from inside the workout
+
+    static let workoutPlanRowPrefix = "workout-plan-row-"
+    static let workoutPlanTimeLeft = "workout-plan-time-left"
+    static let workoutPlanOmitted = "workout-plan-omitted"
+    static let workoutPlanDone = "workout-plan-done"
 
     // MARK: - Rest
 

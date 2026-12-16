@@ -140,6 +140,7 @@
     <string name="app_finish_now_a0588207">Завершить сейчас</string>
     <string name="app_finish_now_goes_to_the_rating_and_marks__3f5a20b5">«Завершить сейчас» откроет оценку, а остальные упражнения отметит как пропущенные. «Завершить позже» сохранит место в тренировке — вкладка «Сегодня» предложит продолжить.</string>
     <string name="app_finish_now_keeps_what_you_ve_done_and_go_2e8ac014">«Завершить сейчас» сохранит сделанное и откроет оценку — оставшиеся упражнения будут отмечены как пропущенные.</string>
+    <string name="app_flow_plan_8c6a5482">План</string>
     <string name="app_from_health_a_newer_weight_typed_here_or_afb67bdd">Из «Здоровья», %s. Более позднее значение — введенное здесь или записанное там — становится основным.</string>
     <string name="app_get_ready_70c1b9f2">Приготовься</string>
     <string name="app_get_ready_b6a6166c">Приготовься: %s</string>
@@ -183,8 +184,8 @@
     <string name="app_in_silent_mode_the_tones_go_quiet_the_vi_3f68fbcd">В бесшумном режиме звуки молчат — вибрация продолжает работать.</string>
     <string name="app_includes_about_lld_min_of_warm_up_and_co_11c9cc95">Из них около %d мин — разминка и заминка.</string>
     <string name="app_it_adjusts_like_a_thermostat_1266d628">Подстраивается, как термостат.</string>
-    <string name="app_it_counts_as_not_trained_and_any_number__0ab892db">Считается несделанным, и введенные по нему числа не сохранятся. План по нему останется ровно таким же.</string>
     <string name="app_it_s_fine_94150c3d">Все в порядке</string>
+    <string name="app_it_waits_for_next_time_its_progress_paus_abf853d2">Оно подождет до следующего раза — план по нему остается как есть, ничего не потеряно. Уже сделанные подходы и введенные по нему числа не засчитываются.</string>
     <string name="app_keep_going_6902b083">Остаться</string>
     <string name="app_keep_my_history_420655a0">Оставить мою историю</string>
     <string name="app_keep_my_progress_7c1eee32">Оставить мой прогресс</string>
@@ -300,7 +301,7 @@
     <string name="app_more_4bab2d8f">Больше</string>
     <string name="app_more_or_fewer_than_planned_tap_went_diff_069dc741">Больше или меньше плана? Нажми «Получилось иначе» — следующий план начнется от твоего числа.</string>
     <string name="app_more_sets_6dec13dd">Больше подходов</string>
-    <string name="app_muscles_giving_out_and_a_joint_hurting_a_848c0de4">«Мышцы кончились» и «болит сустав» — разные вещи, и приложение не спрашивает, что именно. Если движение сегодня дается слишком тяжело, ты отвечаешь планом, а не диагнозом: то же движение в вариации полегче или пропущенный подход прямо по ходу. Решать заранее ничего не нужно — план говорит, сколько занимает тренировка целиком и насколько ее можно укоротить, а остальное ты решаешь от подхода к подходу. Острая боль — всегда повод остановиться.</string>
+    <string name="app_muscles_giving_out_and_a_joint_hurting_a_f38b27b4">«Мышцы кончились» и «болит сустав» — разные вещи, и приложение не спрашивает, что именно. Если движение сегодня дается слишком тяжело, ты отвечаешь планом, а не диагнозом: то же движение в вариации полегче или пропущенный подход прямо по ходу. Решать заранее ничего не нужно — план говорит, сколько занимает тренировка целиком и насколько ее можно укоротить, а остальное ты решаешь от подхода к подходу. Если не хватает времени, на экране «Сегодня» есть и короткая версия: три движения из шести, около 16 минут в самом коротком виде. Острая боль — всегда повод остановиться.</string>
     <string name="app_new_variation_820bcf2f">Новая вариация</string>
     <string name="app_new_variation_e71fe652">новая вариация</string>
     <string name="app_next_bc981983">Следующая</string>
@@ -316,6 +317,7 @@
     <string name="app_no_questions_about_your_goal_your_level__c2625a93">Никаких вопросов про цель, уровень и свободное время. Открывай и тренируйся: первая тренировка уже готова. Около получаса, без инвентаря.</string>
     <string name="app_not_finished_19487de3">%s, не завершено</string>
     <string name="app_not_finished_ad55fa62">не завершено</string>
+    <string name="app_not_in_today_s_short_workout_af8e981e">Не вошло в сегодняшнюю короткую тренировку: %s</string>
     <string name="app_not_set_93039e60">Не указан</string>
     <string name="app_not_shown_any_more_2102a243">Больше не показываются</string>
     <string name="app_not_this_time_the_plan_stays_as_it_is_6a8fbd07">Не в этот раз — план не меняется.</string>
@@ -350,6 +352,10 @@
     <string name="app_plan_persethold_60cd9822">%1$s сек%2$s</string>
     <string name="app_plan_probenote_99dde718">Потом проба: один подход — %1$s · %2$s</string>
     <string name="app_plan_raised_b3a75d19">%s — твоя прибавка</string>
+    <string name="app_plan_status_ahead_8ecd6602">Впереди</string>
+    <string name="app_plan_status_done_e14b0e26">Готово</string>
+    <string name="app_plan_status_now_90392ea6">Сейчас</string>
+    <string name="app_plan_status_skipped_9884e88c">Пропущено</string>
     <string name="app_plan_techniquehint_7ec01840">Нажми на движение — там техника и вариация полегче.</string>
     <string name="app_plan_techniquehintnostep_c479517b">Нажми на движение — там техника.</string>
     <string name="app_plan_then_your_actual_result_then_the_ne_ece4e98e">План, затем твой результат, затем следующий план</string>
@@ -414,6 +420,9 @@
     <string name="app_settings_done_9ff5076d">Готово</string>
     <string name="app_share_09ca55ca">Поделиться</string>
     <string name="app_share_progress_e6d7f35b">Поделиться прогрессом</string>
+    <string name="app_short_on_time_short_version_lld_min_a09db652">Мало времени? Короткая версия · ≈ %d мин</string>
+    <string name="app_short_workout_a0a1ae5e">Короткая тренировка</string>
+    <string name="app_short_workout_lld_lld_6f9f7f0a">Короткая тренировка · %1$d / %2$d</string>
     <string name="app_show_all_50a279de">Показать все</string>
     <string name="app_side_bends_ac48d84b">Наклоны в стороны</string>
     <string name="app_side_d5265d9a">\u0020на стор.</string>

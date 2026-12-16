@@ -9,6 +9,7 @@ package com.dredfit
 
 import com.dredfit.core.Dose
 import com.dredfit.core.Engine
+import com.dredfit.core.EngineConfig
 import com.dredfit.core.FeedbackResult
 import com.dredfit.core.Library
 import com.dredfit.core.Pattern
@@ -21,6 +22,7 @@ import com.dredfit.store.unnamedLessSuspect
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -31,7 +33,8 @@ class WeakLinkPromptTest : AppStoreTestCase() {
      *  and "on plan" otherwise — seeded UP THE SCALE on purpose: the prompt
      *  routes into the easier-variation handle and stays silent where that
      *  handle could do nothing (`aMovementWithNoHandleLeftIsNotSuggested`). */
-    private fun naiveStore(sessions: Int, culprit: Pattern = Pattern.pushV, variation: Int = 3): AppStore {
+    private fun naiveStore(sessions: Int, culprit: Pattern = Pattern.pushV, variation: Int = 3,
+                           leftOut: Boolean = false): AppStore {
         fun at(p: Pattern) = minOf(variation, Library.count(p))
         // The journal of what was shown: the handle lands under it, and a
         // persona without one would find an easier variation that offers 3×4.
@@ -50,9 +53,50 @@ class WeakLinkPromptTest : AppStoreTestCase() {
         repeat(sessions) {
             val session = store.nextSession
             val carries = session.exercises.any { it.pattern == culprit }
-            store.completeWorkout(session = session, result = if (carries) FeedbackResult.less else FeedbackResult.plan)
+            store.completeWorkout(session = session, result = if (carries) FeedbackResult.less else FeedbackResult.plan,
+                                  skipped = if (leftOut && carries) setOf(culprit) else emptySet())
         }
         return store
+    }
+
+    /** A short workout lists the movements it left out, and a "tough" after it
+     *  is not about them: the question would name a movement nobody did. */
+    @Test
+    fun aMovementLeftOutOfToughWorkoutsIsNotTheSuspect() {
+        assertNotEquals(Pattern.pushV, naiveStore(sessions = 12, leftOut = true).unnamedLessSuspect())
+    }
+
+    /** The question reads the movement's appearances as the engine does: a
+     *  workout that skipped it is not one, so skipping it keeps the question
+     *  for as long as the engine reads the movement as failing, and doing it
+     *  "on plan" lets the question go on the same workout the engine lets go. */
+    @Test
+    fun theQuestionGoesWithTheEngineNotWithSkippedWorkouts() {
+        val store = naiveStore(sessions = 12)
+        assertEquals(Pattern.pushV, store.unnamedLessSuspect(), "the premise")
+        fun engineFires() =
+            (store.engineState.lessHist[Pattern.pushV] ?: 0).countOneBits() >= EngineConfig.chronicHits
+        repeat(8) {
+            store.completeWorkout(session = store.nextSession, result = FeedbackResult.plan,
+                                  skipped = setOf(Pattern.pushV))
+        }
+        assertTrue(engineFires(), "skipped, the movement is still failing to the engine")
+        assertEquals(Pattern.pushV, store.unnamedLessSuspect())
+
+        // Done "on plan": one appearance leaves 3 "tough"s of the last 4,
+        // the second leaves 2.
+        for (expected in listOf(true, false)) {
+            var done = false
+            repeat(EngineConfig.chronicWindow * 4) {
+                if (done) return@repeat
+                val session = store.nextSession
+                done = session.exercises.any { it.pattern == Pattern.pushV }
+                store.completeWorkout(session = session, result = FeedbackResult.plan)
+            }
+            assertTrue(done, "the rotation brings the movement back")
+            assertEquals(expected, engineFires())
+            assertEquals(if (expected) Pattern.pushV else null, store.unnamedLessSuspect())
+        }
     }
 
     @Test

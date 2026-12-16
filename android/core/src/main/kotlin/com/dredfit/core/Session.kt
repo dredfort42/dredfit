@@ -289,16 +289,28 @@ fun Engine.probe(p: Pattern, at: Position, lastHard: Set<Pattern>,
                         load = Dose.grid(nUnit).min, perSide = Library.sides(p, nv) == 2)
 }
 
+/**
+ * The rotating patterns of the session at `counter`, in the window's own
+ * order: the first is the one the rotation starts from, and over any eight
+ * sessions in a row it visits all eight of them. The session itself lists its
+ * movements in `Pattern.ordered`, so this order cannot be read back off a
+ * plan — the app's short workout needs it and must not keep a copy of the
+ * formula.
+ *
+ * Clamped like every public entry: the product below overflows near
+ * `Int.MAX_VALUE`.
+ */
+fun Engine.rotationWindow(counter: Int): List<Pattern> {
+    val n = rotating.size
+    val start = (EngineState.clamped(counter, 0, EngineConfig.countMax) * EngineConfig.rotationStep) % n
+    return (0 until EngineConfig.patternsPerSession - 1).map { rotating[(start + it) % n] }
+}
+
 /** A pure function: the only input is the state. */
 fun Engine.generateSession(state: EngineState): Session {
     // Every public entry heals its input first. Identity on the valid domain.
     val clean = state.sanitized()
-    val n = rotating.size
-    // Nonnegative modulo: `%` is a remainder and goes negative with a
-    // negative counter.
-    val start = (((clean.counter * EngineConfig.rotationStep) % n) + n) % n
-    val five = (0 until EngineConfig.patternsPerSession - 1).map { rotating[(start + it) % n] }
-    val chosen = (listOf(Pattern.pull) + five).toSet()
+    val chosen = (listOf(Pattern.pull) + rotationWindow(clean.counter)).toSet()
     val useBar = clean.hasBar && clean.counter % 2 == 1
     val patterns = Pattern.ordered.filter { it in chosen }
         .map { if (it == Pattern.pull && useBar) Pattern.pullBar else it }

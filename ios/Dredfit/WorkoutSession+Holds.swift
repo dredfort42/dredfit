@@ -53,7 +53,10 @@ extension WorkoutSession {
     /// ready" and being counted in. That is why a rest cut short by Skip
     /// arrives here with `autoContinued: false`.
     func startHold(autoContinued: Bool = false) {
-        guard phase == .work else { return }
+        // Nothing starts under the plan sheet, which in turn will not open
+        // over a hold (`openPlan`): between them they close the two-finger
+        // tap that lands on both in one pass, whichever runs first.
+        guard phase == .work, !planOpen else { return }
         editing = nil
         // Read where the screen reads it, so the number named before the tap
         // is the one counted — `targetInForce` says what that is on the probe
@@ -375,6 +378,7 @@ extension WorkoutSession {
 
     /// "Start exercise": one tap buys every set of the hold.
     func startHoldExercise() {
+        guard !planOpen else { return }
         holdAutoRun = true
         startHold()
     }
@@ -403,9 +407,10 @@ extension WorkoutSession {
     }
 
     /// The clock is on the person: a hold is running, counting them in, or
-    /// holding the pause between sides. Named once because four things on
-    /// this screen stand down for exactly this, and three flags spelled out by
-    /// hand at each is how they drift apart — escapes dimmed and disabled but
+    /// holding the pause between sides. Named once because everything that
+    /// stands down for this reads it — four things on this screen, hidden,
+    /// and the plan in the header, dimmed — and three flags spelled out by
+    /// hand at each is how they drift apart: escapes dimmed and disabled but
     /// still in the accessibility tree, a technique button neither.
     var holdUnderWay: Bool { holding || holdCountingIn || holdSwitchPausing }
 

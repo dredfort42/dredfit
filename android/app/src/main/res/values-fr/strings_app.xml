@@ -136,6 +136,7 @@
     <string name="app_finish_now_a0588207">Terminer maintenant</string>
     <string name="app_finish_now_goes_to_the_rating_and_marks__3f5a20b5">« Terminer maintenant » passe au ressenti et marque le reste comme ignoré. « Terminer plus tard » garde ta place — Aujourd’hui te propose de reprendre.</string>
     <string name="app_finish_now_keeps_what_you_ve_done_and_go_2e8ac014">« Terminer maintenant » garde ce que tu as fait et passe au ressenti — les exercices restants sont marqués comme ignorés.</string>
+    <string name="app_flow_plan_8c6a5482">Plan</string>
     <string name="app_from_health_a_newer_weight_typed_here_or_afb67bdd">Depuis l’app Santé, %s. Un poids plus récent — saisi ici ou noté là-bas — prend le relais.</string>
     <string name="app_get_ready_70c1b9f2">Prépare-toi</string>
     <string name="app_get_ready_b6a6166c">Prépare-toi : %s</string>
@@ -179,8 +180,8 @@
     <string name="app_in_silent_mode_the_tones_go_quiet_the_vi_3f68fbcd">En mode Silencieux, les sons se taisent — la vibration continue.</string>
     <string name="app_includes_about_lld_min_of_warm_up_and_co_11c9cc95">Dont environ %d min d’échauffement et de retour au calme.</string>
     <string name="app_it_adjusts_like_a_thermostat_1266d628">Ça s’ajuste comme un thermostat.</string>
-    <string name="app_it_counts_as_not_trained_and_any_number__0ab892db">Il compte comme non entraîné, et aucun nombre saisi pour lui n’est conservé. Son plan reste exactement tel quel.</string>
     <string name="app_it_s_fine_94150c3d">Tout va bien</string>
+    <string name="app_it_waits_for_next_time_its_progress_paus_abf853d2">Il attend la prochaine fois : son plan reste tel quel, rien n’est perdu. Les séries déjà faites et les nombres saisis pour lui ne comptent pas.</string>
     <string name="app_keep_going_6902b083">Continuer</string>
     <string name="app_keep_my_history_420655a0">Garder mon historique</string>
     <string name="app_keep_my_progress_7c1eee32">Garder ma progression</string>
@@ -284,7 +285,7 @@
     <string name="app_more_4bab2d8f">Plus</string>
     <string name="app_more_or_fewer_than_planned_tap_went_diff_069dc741">Plus ou moins que prévu ? Touche « Ça s’est passé autrement » — le plan suivant part de ton chiffre.</string>
     <string name="app_more_sets_6dec13dd">Plus de séries</string>
-    <string name="app_muscles_giving_out_and_a_joint_hurting_a_848c0de4">Des muscles qui lâchent et une articulation qui fait mal, ce n’est pas la même chose — et l’app ne demande pas laquelle des deux. Si un mouvement est trop dur aujourd’hui, tu réponds par le plan et non par un diagnostic : prendre le même mouvement dans une variante plus facile, ou passer une série en cours d’exercice. Rien ne se décide à l’avance : le plan dit combien de temps prend la séance complète et jusqu’où elle peut être raccourcie, le reste se règle série après série. Une douleur vive, c’est toujours une raison de s’arrêter.</string>
+    <string name="app_muscles_giving_out_and_a_joint_hurting_a_f38b27b4">Des muscles qui lâchent et une articulation qui fait mal, ce n’est pas la même chose — et l’app ne demande pas laquelle des deux. Si un mouvement est trop dur aujourd’hui, tu réponds par le plan et non par un diagnostic : prendre le même mouvement dans une variante plus facile, ou passer une série en cours d’exercice. Rien ne se décide à l’avance : le plan dit combien de temps prend la séance complète et jusqu’où elle peut être raccourcie, le reste se règle série après série. Si c’est le temps qui manque, Aujourd’hui propose aussi une version courte : trois des six mouvements, environ 16 minutes au plus court. Une douleur vive, c’est toujours une raison de s’arrêter.</string>
     <string name="app_new_variation_820bcf2f">Nouvelle variante</string>
     <string name="app_new_variation_e71fe652">nouvelle variante</string>
     <string name="app_next_bc981983">Prochaine</string>
@@ -300,6 +301,7 @@
     <string name="app_no_questions_about_your_goal_your_level__c2625a93">Aucune question sur ton objectif, ton niveau ou le temps que tu as. Ouvre l’app et entraîne-toi : la première séance t’attend déjà. Environ une demi-heure, sans matériel.</string>
     <string name="app_not_finished_19487de3">%s, exercice inachevé</string>
     <string name="app_not_finished_ad55fa62">inachevé</string>
+    <string name="app_not_in_today_s_short_workout_af8e981e">Hors de la séance courte d’aujourd’hui : %s</string>
     <string name="app_not_set_93039e60">Non renseigné</string>
     <string name="app_not_shown_any_more_2102a243">Ne s’affichent plus</string>
     <string name="app_not_this_time_the_plan_stays_as_it_is_6a8fbd07">Pas cette fois — le plan ne change pas.</string>
@@ -334,6 +336,10 @@
     <string name="app_plan_persethold_60cd9822">%1$s s%2$s</string>
     <string name="app_plan_probenote_99dde718">Ensuite un essai : une série de %1$s · %2$s</string>
     <string name="app_plan_raised_b3a75d19">%s — ton ajout</string>
+    <string name="app_plan_status_ahead_8ecd6602">À venir</string>
+    <string name="app_plan_status_done_e14b0e26">Terminé</string>
+    <string name="app_plan_status_now_90392ea6">En cours</string>
+    <string name="app_plan_status_skipped_9884e88c">Ignoré</string>
     <string name="app_plan_techniquehint_7ec01840">Touche un mouvement : la technique s’y trouve, et la variante plus facile aussi.</string>
     <string name="app_plan_techniquehintnostep_c479517b">Touche un mouvement : la technique s’y trouve.</string>
     <string name="app_plan_then_your_actual_result_then_the_ne_ece4e98e">Le plan, puis ton résultat réel, puis le plan suivant</string>
@@ -398,6 +404,9 @@
     <string name="app_settings_done_9ff5076d">OK</string>
     <string name="app_share_09ca55ca">Partager</string>
     <string name="app_share_progress_e6d7f35b">Partager ta progression</string>
+    <string name="app_short_on_time_short_version_lld_min_a09db652">Peu de temps ? Version courte · ≈ %d min</string>
+    <string name="app_short_workout_a0a1ae5e">Séance courte</string>
+    <string name="app_short_workout_lld_lld_6f9f7f0a">Séance courte · %1$d / %2$d</string>
     <string name="app_show_all_50a279de">Tout afficher</string>
     <string name="app_side_bends_ac48d84b">Inclinaisons latérales</string>
     <string name="app_side_d5265d9a">\u0020/côté</string>

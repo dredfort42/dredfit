@@ -148,7 +148,7 @@ extension WorkoutSession {
         return store.previewPlan(after: session, pattern: exercise.pattern,
                                  overrides: SetFacts.overrides(actuals, skipping: leftOutSets,
                                                                in: exercises),
-                                 skipped: skippedPatterns, setsSkipped: setsSkipped,
+                                 skipped: notTrained, setsSkipped: setsSkipped,
                                  probes: probeActuals, raised: raised)
     }
 

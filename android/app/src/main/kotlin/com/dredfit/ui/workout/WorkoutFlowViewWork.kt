@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -124,7 +123,7 @@ fun WorkView(observed: Observed<WorkoutSession>, observedStore: Observed<AppStor
     val c = Theme.colors
     val current = flow.current
     val underWay = flow.holdUnderWay
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    ScrollsWhenTall(scrollsUpOn = flow.exIndex to flow.setIndex, scrollsUpWhen = underWay) {
         Spacer(Modifier.weight(1f))
         if (current.isProbe) {
             // The badge is the whole announcement. ink on accentSoft: the
@@ -134,7 +133,7 @@ fun WorkView(observed: Observed<WorkoutSession>, observedStore: Observed<AppStor
                      .padding(horizontal = 10.dp, vertical = 4.dp).testTag("probe-badge"))
         }
         Text(tr(current.name), style = dredfitFont(23f, Weight.bold), color = c.ink, textAlign = TextAlign.Center,
-             modifier = Modifier.widthIn(max = 300.dp))
+             modifier = Modifier.widthIn(max = 300.dp).testTag("exercise-name"))
         // Never while the clock is on the person: the sheet would cost the set
         // it describes. Hidden with its height kept, so nothing jumps.
         TechniqueButton(Modifier.padding(top = 10.dp).alpha(if (underWay) 0f else 1f)

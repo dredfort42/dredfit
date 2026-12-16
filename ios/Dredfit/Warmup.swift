@@ -13,8 +13,8 @@
 //
 //  Six SLOTS, each drawn from its own group: two to raise the pulse (marching
 //  always opens), two for the shoulders and arms, one for the trunk, and a
-//  last one chosen by the session's FIRST exercise — half squats before a
-//  squat, hip hinges before a hinge. One rotation window over one list keeps
+//  last one chosen by the FIRST exercise the workout walks — half squats
+//  before a squat, hip hinges before a hinge. One rotation window over one list keeps
 //  a composition balanced only while the list's order is intact, and a move
 //  set aside breaks the order; a group per slot cannot lose one.
 //
@@ -236,7 +236,7 @@ enum Warmup {
         (["torso-rotations", "side-bends", "hip-circles", "standing-cat-cow"], 1),
     ]
 
-    /// The last slot: the move that prepares the session's first exercise —
+    /// The last slot: the move that prepares the workout's first exercise —
     /// the block's one specific part, and the reason half squats do not
     /// precede a session that opens on a push.
     ///
@@ -331,16 +331,20 @@ enum Warmup {
         return Set(whole.map(\.id).filter(hidden.contains).prefix(affordable))
     }
 
-    /// The composition of the session in front of the person — the block
-    /// screens read this and nothing else.
+    /// The composition of the workout in front of the person — the block
+    /// screens read this and nothing else. The lead-in prepares the first
+    /// movement the workout WALKS, not the session's: a short workout can
+    /// leave that one out, and a lead-in for a movement left out prepares
+    /// nothing that follows.
     ///
     /// No default for `hiding`, deliberately, and for the reason `move(id:...)`
     /// above gives about `reverses`: an omitted argument here is a control the
     /// athlete used that the block ignores, which is worse than not offering
     /// it. One caller, and a compile error is a stronger guard than a grep.
-    static func moves(for session: Session, hiding hidden: Set<String>) -> [WarmupMove] {
+    static func moves(for session: Session, walking exercises: [SessionExercise],
+                      hiding hidden: Set<String>) -> [WarmupMove] {
         moves(sessionNumber: session.sessionNumber,
-              opening: session.exercises.first?.pattern, hiding: hidden)
+              opening: exercises.first?.pattern, hiding: hidden)
     }
 
     /// The name behind an id, for the sheet's list of what has been set aside:

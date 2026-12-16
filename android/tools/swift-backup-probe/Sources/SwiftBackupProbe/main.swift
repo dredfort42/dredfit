@@ -220,7 +220,9 @@ func backup(_ out: String, _ pendingPath: String) {
         fingerprint: WorkoutSnapshot.fingerprint(of: next), atFeedback: false,
         atExerciseSummary: true, holdDeclaredSec: 35, approxSets: [0, 2], tapEndedSets: [2],
         holdMeasuredSec: [0: 30, 2: 25], interrupted: p1, warmupSec: 365, cooldownSec: 0,
-        awaySec: 42, raisedSteps: [p0: 1])
+        awaySec: 42, raisedSteps: [p0: 1],
+        // A short workout: three of the session's movements, in its order.
+        shortPlan: [0, 1, 3].map { next.exercises[$0].pattern })
     let pending = AppData(engineState: state, records: records, settings: settings,
                           pendingWorkout: snapshot)
     do { write(try JSONEncoder().encode(pending), to: pendingPath) } catch { fail("encode: \(error)") }

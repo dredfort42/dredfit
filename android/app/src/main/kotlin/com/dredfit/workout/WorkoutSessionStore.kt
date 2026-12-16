@@ -51,14 +51,15 @@ object WorkoutSessionStore {
      *  never now. */
     fun settlement(snap: WorkoutSnapshot, session: Session): Settlement {
         val settled = SetFacts.settlement(
-            session.exercises,
+            // The list `exIndex` counts in: the three of a short workout.
+            ShortWorkout.exercises(session, snap.shortPlan),
             exIndex = snap.exIndex,
             // In rest the set that just ended is still `setIndex`; capped
             // before the `+ 1`, the index comes off disk.
             setsBehind = if (snap.restEndDate != null) minOf(snap.setIndex, Int.MAX_VALUE - 1) + 1 else snap.setIndex,
             currentIsDone = snap.atFeedback == true || snap.atExerciseSummary == true,
             alreadySkipped = snap.skips)
-        val skipped = settled.skipped + snap.skipped
+        val skipped = settled.skipped + snap.skipped + ShortWorkout.omitted(session, snap.shortPlan).map { it.pattern }
         // A skip wins over an actual, the same way it does in the flow.
         val facts = snap.facts - skipped
         val probes = snap.probeFacts - skipped

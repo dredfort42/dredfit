@@ -10,16 +10,14 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -40,8 +39,11 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dredfit.core.LoadUnit
 import com.dredfit.ui.theme.MinTarget
 import com.dredfit.ui.theme.Theme
@@ -61,6 +63,9 @@ object AdjustPanel {
     /** After a second of holding the person is travelling, not picking. */
     const val repeatFastIntervalMs = 60L
     const val stepsBeforeFast = 8
+    /** How far the number may shrink beside OK, of the size it is drawn at:
+     *  iOS's `minimumScaleFactor`. */
+    const val numberFloor = 0.6f
 
     /** One rep, or FIVE seconds: a hold is set on the grid it is planned on.
      *  A number off the grid — a hand-stopped 38 s — moves to the next grid
@@ -87,32 +92,82 @@ object AdjustPanel {
 fun AdjustPanel(value: Int, unit: LoadUnit, range: IntRange?, onChange: (Int) -> Unit, onConfirm: () -> Unit) {
     val c = Theme.colors
     val bounds = range ?: SetFacts.corridor(unit)
-    Row(
-        Modifier
+    @Composable
+    fun words(number: Int) = if (unit == LoadUnit.hold) tr("%lld s", number) else "$number"
+    val style = dredfitFont(26f, Weight.heavy, monospacedDigit = true)
+    // The widest number of the range, not the one shown: the panel must not
+    // rearrange itself under a finger holding plus.
+    val ends = listOf(words(bounds.first), words(bounds.last))
+    val measurer = rememberTextMeasurer()
+    val widest = remember(ends, style, measurer) {
+        ends.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }
+    }
+    Layout(
+        content = {
+            Stepper(minus = true, value, unit, bounds, onChange)
+            // ONE line whatever the unit's word is: between two 44 dp targets
+            // and OK, "10 сек" at 26 heavy would otherwise break into two
+            // lines. The number is the one flexible thing in the row — measured
+            // after OK, it shrinks into what is left — so on a narrow phone at
+            // the largest text size it is the number that gives, not the word
+            // on the button: OK came out as "O" there. But no further than
+            // iOS lets it, give or take one of autoSize's 0.25 sp steps: beside
+            // OK a hold's "90 сек" shrank to half its size on a 360 dp phone
+            // and was cut to "90" on a 320 dp one. Where the widest number of
+            // the range would go past the floor, OK goes under the row instead
+            // — Android's own: iOS keeps the row and truncates. The 8 sp is for
+            // a phone narrower still.
+            Text(words(value), style = style, color = c.ink,
+                 maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                 autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 26.sp),
+                 modifier = Modifier.testTag("adjust-value"))
+            Stepper(minus = false, value, unit, bounds, onChange)
+            // Named, like the steppers: "OK" is also what a system alert calls its
+            // button, so a query for the label can resolve to something else.
+            Box(
+                Modifier
+                    .background(c.ink, CircleShape)
+                    .clickable(role = Role.Button, onClick = onConfirm)
+                    .padding(horizontal = 22.dp, vertical = 10.dp)
+                    .testTag("adjust-confirm"),
+            ) {
+                Text(tr("OK"), style = dredfitFont(15f, Weight.semibold), color = c.bg, maxLines = 1)
+            }
+        },
+        modifier = Modifier
             .fillMaxWidth()
             .background(c.cardBG, RoundedCornerShape(18.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Stepper(minus = true, value, unit, bounds, onChange)
-        // ONE line whatever the unit's word is: between two 44 dp targets and
-        // OK, "10 сек" at 26 heavy would otherwise break into two lines.
-        Text(if (unit == LoadUnit.hold) tr("%lld s", value) else "$value",
-             style = dredfitFont(26f, Weight.heavy, monospacedDigit = true), color = c.ink,
-             maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-             modifier = Modifier.widthIn(min = 76.dp))
-        Stepper(minus = false, value, unit, bounds, onChange)
-        // Named, like the steppers: "OK" is also what a system alert calls its
-        // button, so a query for the label can resolve to something else.
-        Box(
-            Modifier
-                .background(c.ink, CircleShape)
-                .clickable(role = Role.Button, onClick = onConfirm)
-                .padding(horizontal = 22.dp, vertical = 10.dp)
-                .testTag("adjust-confirm"),
-        ) {
-            Text(tr("OK"), style = dredfitFont(15f, Weight.semibold), color = c.bg, maxLines = 1)
+    ) { (minusIn, numberIn, plusIn, okIn), constraints ->
+        val gap = 18.dp.roundToPx()
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val minus = minusIn.measure(loose)
+        val plus = plusIn.measure(loose)
+        val ok = okIn.measure(loose)
+        val besideTheNumber = minus.width + plus.width + 2 * gap
+        // A width left open (no caller leaves it open today) gets the row
+        // with the widest number whole beside OK.
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth
+                    else besideTheNumber + gap + ok.width + widest
+        // The floor of the drawn width, not of the sp: Compose scales a large
+        // sp less than a small one, so (26 × 0.6) sp is three quarters of
+        // 26 sp at font 2.0.
+        val stacked = widest * AdjustPanel.numberFloor > width - besideTheNumber - gap - ok.width
+        val room = (width - besideTheNumber - if (stacked) 0 else gap + ok.width).coerceAtLeast(0)
+        // As wide as the range's widest number where there is room, and never
+        // under iOS's 76 dp: the steppers stay where they are as the digits
+        // change, under a finger holding one.
+        val number = numberIn.measure(
+            Constraints(minWidth = minOf(maxOf(76.dp.roundToPx(), widest), room), maxWidth = room))
+        val row = if (stacked) listOf(minus, number, plus) else listOf(minus, number, plus, ok)
+        val line = row.maxOf { it.height }
+        layout(width, if (stacked) line + gap + ok.height else line) {
+            var x = (width - row.sumOf { it.width } - gap * (row.size - 1)) / 2
+            for (part in row) {
+                part.placeRelative(x, (line - part.height) / 2)
+                x += part.width + gap
+            }
+            if (stacked) ok.placeRelative((width - ok.width) / 2, line + gap)
         }
     }
 }

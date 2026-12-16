@@ -69,7 +69,8 @@ fun WorkoutSession.persistProgress() {
         // From the offer the block can no longer begin: zero.
         cooldownSec = if (phase == Phase.CooldownIntro) 0 else cooldownSec,
         awaySec = if (awaySec == 0) null else awaySec,
-        raisedSteps = raisedSteps.ifEmpty { null }))
+        raisedSteps = raisedSteps.ifEmpty { null },
+        shortPlan = if (omitted.isEmpty()) null else exercises.map { it.pattern }))
 }
 
 /**

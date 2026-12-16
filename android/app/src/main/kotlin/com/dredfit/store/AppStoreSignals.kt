@@ -131,7 +131,13 @@ fun AppStore.unnamedLessSuspect(): Pattern? {
         var seen = 0
         for (record in records.asReversed()) {
             val exercises = record.exercises ?: break
-            if (exercises.none { it.pattern == pattern }) continue
+            // A skipped movement is not an appearance, as in the engine's
+            // own window: a "tough" cannot be about a movement nobody
+            // did, and a workout without it does not push its "tough"s out.
+            // Read as an appearance rated "on plan", it let the question go
+            // while the engine still read the movement as failing, ready to
+            // take it down two steps on the next unnamed "tough".
+            if (exercises.none { it.pattern == pattern } || record.skipped?.contains(pattern) == true) continue
             seen += 1
             if (record.result == FeedbackResult.less && namesNothing(record)) hits += 1
             if (seen == EngineConfig.chronicWindow) break
